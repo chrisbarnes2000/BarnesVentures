@@ -1,24 +1,17 @@
 import React, { useState } from 'react';
 import { 
-  Terminal, ShieldCheck, Mail, Phone, Github, Linkedin, 
-  MapPin, Award, CheckCircle2, BookOpen, Sparkles, Cpu,
-  Server, Activity, ExternalLink, Zap, Gamepad2, Play, MessageSquare, Swords
+  ShieldCheck, Mail, Phone, Github, Linkedin, 
+  MapPin, Sparkles, ExternalLink, Gamepad2, Play, MessageSquare
 } from 'lucide-react';
 import { FounderProfile } from '../types';
 
 interface ProfileHeroCardProps {
   profile: FounderProfile;
-  chrisReadingMode: boolean;
-  onToggleReadingMode: () => void;
-  onOpenAiConsult?: (initialPrompt?: string) => void;
   onNavigateToSection?: (sectionId: string) => void;
 }
 
 export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
   profile,
-  chrisReadingMode,
-  onToggleReadingMode,
-  onOpenAiConsult,
   onNavigateToSection
 }) => {
   const [activePersona, setActivePersona] = useState<'astronight' | 'christopher'>('christopher');
@@ -321,30 +314,6 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
             </div>
           )}
 
-          {/* Dyslexia reading mode toggle card */}
-          <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-              <div>
-                <div className="text-xs font-semibold text-slate-200">Chris's Reading Mode</div>
-                <div className="text-[11px] text-slate-400">Georgia font + #E2F0D9 soft green</div>
-              </div>
-            </div>
-
-            <button
-              id="btn-toggle-chris-reading"
-              type="button"
-              onClick={onToggleReadingMode}
-              aria-pressed={chrisReadingMode}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-emerald-400 outline-none ${
-                chrisReadingMode
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              <span>{chrisReadingMode ? 'Active' : 'Enable'}</span>
-            </button>
-          </div>
         </div>
       </div>
 
@@ -374,18 +343,6 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          {onOpenAiConsult && (
-            <button
-              id="btn-ask-sre-ai-quick"
-              type="button"
-              onClick={() => onOpenAiConsult(isAstro ? "What is AstroNight's focus in Hytale, Minecraft, and Chess?" : "How did Chris maintain 99.98% uptime at Citi?")}
-              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 transition-all flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-indigo-400 outline-none"
-            >
-              <Zap className="w-3.5 h-3.5 text-indigo-400" aria-hidden="true" />
-              <span>Ask AI Avatar</span>
-            </button>
-          )}
-
           {onNavigateToSection && (
             <button
               id="btn-inquire-consult-quick"

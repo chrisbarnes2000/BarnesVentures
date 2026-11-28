@@ -4,12 +4,10 @@ import { mirrorReviewFeature } from '../data/mirrorReviewData';
 
 interface MirrorReviewLandingSectionProps {
   onNavigate: (path: string) => void;
-  onOpenAiConsult?: (initialPrompt?: string) => void;
 }
 
 export const MirrorReviewLandingSection: React.FC<MirrorReviewLandingSectionProps> = ({
-  onNavigate,
-  onOpenAiConsult
+  onNavigate
 }) => {
   const coverPdf = mirrorReviewFeature.documents[0];
   const storyPdf = mirrorReviewFeature.documents[1];
@@ -124,19 +122,6 @@ export const MirrorReviewLandingSection: React.FC<MirrorReviewLandingSectionProp
           </p>
           <footer className="text-xs text-slate-400 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
             <span>Christopher Barnes · Cover Story Pull Quote</span>
-            {onOpenAiConsult && (
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenAiConsult(
-                    'Summarize the Mirror Review 2026 Cover Story and how Barnes Ventures connects fintech, climate-tech, and legal-tech.'
-                  )
-                }
-                className="text-sky-400 hover:text-sky-300 font-semibold whitespace-nowrap focus-visible:ring-2 focus-visible:ring-sky-400 rounded outline-none"
-              >
-                Ask AI Summary
-              </button>
-            )}
           </footer>
         </blockquote>
 

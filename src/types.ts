@@ -1,9 +1,17 @@
+export interface ExternalResourceLink {
+  label: string;
+  url: string;
+  kind: 'profile' | 'pdf';
+}
+
 export interface WorkExperienceItem {
   role: string;
   company: string;
   location: string;
   period: string;
   bullets: string[];
+  profileUrl?: string;
+  resources?: ExternalResourceLink[];
 }
 
 export interface EducationItem {
@@ -17,6 +25,8 @@ export interface VolunteerLeadershipItem {
   organization: string;
   period: string;
   details: string;
+  profileUrl?: string;
+  resources?: ExternalResourceLink[];
 }
 
 export interface CompetencyCategory {

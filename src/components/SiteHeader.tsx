@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Sparkles, Sliders } from 'lucide-react';
+import { Sliders } from 'lucide-react';
 import { AppRoute } from '../utils/routing';
 
 export interface NavSection {
@@ -21,31 +21,25 @@ export const NAV_SECTIONS: readonly NavSection[] = [
 interface SiteHeaderProps {
   activeSection: string;
   activeRoute: AppRoute;
-  chrisReadingMode: boolean;
   largeText: boolean;
   sensoryMenuOpen: boolean;
   onSelectSection: (sectionId: string) => void;
   onNavigateHome: () => void;
-  onToggleReadingMode: () => void;
   onToggleLargeText: () => void;
   onToggleSensoryMenu: () => void;
   onCloseSensoryMenu: () => void;
-  onOpenAiConsult: () => void;
 }
 
 export const SiteHeader: React.FC<SiteHeaderProps> = ({
   activeSection,
   activeRoute,
-  chrisReadingMode,
   largeText,
   sensoryMenuOpen,
   onSelectSection,
   onNavigateHome,
-  onToggleReadingMode,
   onToggleLargeText,
   onToggleSensoryMenu,
-  onCloseSensoryMenu,
-  onOpenAiConsult
+  onCloseSensoryMenu
 }) => {
   const isNavItemActive = (sectionId: string): boolean => {
     if (activeRoute.page === 'mirror-review') return sectionId === 'mirror-review';
@@ -81,11 +75,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
         <nav
           id="header-nav-bar"
           aria-label="Main Portfolio Navigation"
-          className={`hidden lg:flex items-center gap-1 text-xs font-semibold p-1 rounded-xl transition-colors duration-200 ${
-            chrisReadingMode
-              ? 'bg-slate-800/80 border border-emerald-800/40 text-slate-200 shadow-inner'
-              : 'bg-slate-950/70 border border-slate-800/90 text-slate-300 shadow-inner backdrop-blur-sm'
-          }`}
+          className="hidden lg:flex items-center gap-1 text-xs font-semibold p-1 rounded-xl transition-colors duration-200 bg-slate-950/70 border border-slate-800/90 text-slate-300 shadow-inner backdrop-blur-sm"
         >
           {NAV_SECTIONS.map((section) => {
             const active = isNavItemActive(section.id);
@@ -98,9 +88,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
                 aria-current={active ? 'page' : undefined}
                 className={`px-2.5 py-1.5 rounded-lg transition-colors duration-200 whitespace-nowrap shrink-0 border focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-900 outline-none ${
                   active
-                    ? chrisReadingMode
-                      ? 'bg-emerald-700/30 text-emerald-200 border-emerald-500/50 shadow-sm font-bold'
-                      : 'bg-sky-500/20 text-sky-300 border-sky-500/40 shadow-sm font-bold'
+                    ? 'bg-sky-500/20 text-sky-300 border-sky-500/40 shadow-sm font-bold'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border-transparent'
                 }`}
               >
@@ -112,33 +100,6 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
 
         {/* Quick Actions */}
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            id="btn-nav-ask-ai"
-            type="button"
-            onClick={onOpenAiConsult}
-            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
-            title="Ask Chris's SRE AI Avatar (Gemini 2.5 Flash)"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-indigo-400" aria-hidden="true" />
-            <span className="hidden sm:inline">Ask SRE AI</span>
-          </button>
-
-          <button
-            id="btn-nav-toggle-chris-reading"
-            type="button"
-            aria-pressed={chrisReadingMode}
-            onClick={onToggleReadingMode}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-emerald-400 outline-none ${
-              chrisReadingMode
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
-            }`}
-            title="Toggle Chris's Reading Mode (Georgia font & soft-green #E2F0D9 overlay)"
-          >
-            <BookOpen className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-            <span className="hidden md:inline">Chris Reading</span>
-          </button>
-
           <div className="relative">
             <button
               type="button"
@@ -167,22 +128,6 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
                     className="text-slate-400 hover:text-slate-200 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none rounded p-0.5"
                   >
                     ✕
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-slate-300">Chris&apos;s Reading Theme</span>
-                  <button
-                    type="button"
-                    aria-pressed={chrisReadingMode}
-                    onClick={onToggleReadingMode}
-                    className={`px-2 py-1 rounded font-semibold text-[11px] focus-visible:ring-2 focus-visible:ring-emerald-400 outline-none ${
-                      chrisReadingMode
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-slate-800 text-slate-400'
-                    }`}
-                  >
-                    {chrisReadingMode ? 'Active' : 'Off'}
                   </button>
                 </div>
 

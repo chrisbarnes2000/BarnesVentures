@@ -2,6 +2,12 @@
 
 All notable changes to BarnesVentures / Christopher Barnes portfolio are documented here.
 
+## [2.3.0] - 2026-11-27
+### Changed - UI Streamlining, Ask SRE AI Removal & Reading Preference Clarity
+- **Removed Ask SRE AI Advisor**: Removed `AskSreAiModal`, UI triggers, and `/api/gemini/consult` endpoint ahead of a future AidBase integration.
+- **Removed Webpage Reading Mode Overlay**: Removed `.chris-reading-mode` webpage theme switching from the site to keep the high-contrast dark-slate Bento layout clean, while retaining large-text sizing in the header menu and clarifying that `#E2F0D9` soft-green + Georgia serif reflect PDF/DOCX reading preferences.
+- **Resume Deduplication & Favicon**: Kept BarnesVentures ventures exclusively in the Founder Portfolio section and wired `/favicon.ico` in `index.html`.
+
 ## [2.2.0] - 2026-11-27
 ### Changed - BarnesVentures Domain Rebrand & Reviewed MirrorReview Coverage
 - **Domain & Brand Alignment**: Rebranded the portfolio platform from `StrayStromStudios` / `StrayStrom` to **BarnesVentures** (`BarnesVentures.site`).

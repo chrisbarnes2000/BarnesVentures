@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import {
   ArrowLeft,
-  BookOpen,
   ExternalLink,
   FileText,
   ArrowRight,
-  Sparkles,
   ShieldCheck,
   Download
 } from 'lucide-react';
@@ -14,20 +12,14 @@ import { mirrorReviewFeature } from '../data/mirrorReviewData';
 
 interface MirrorReviewPageProps {
   ventures: FoundingVenture[];
-  chrisReadingMode: boolean;
-  onToggleReadingMode: () => void;
   onNavigate: (path: string) => void;
   onNavigateHomeSection: (sectionId: string) => void;
-  onOpenAiConsult?: (initialPrompt?: string) => void;
 }
 
 export const MirrorReviewPage: React.FC<MirrorReviewPageProps> = ({
   ventures,
-  chrisReadingMode,
-  onToggleReadingMode,
   onNavigate,
-  onNavigateHomeSection,
-  onOpenAiConsult
+  onNavigateHomeSection
 }) => {
   const [selectedDocId, setSelectedDocId] = useState<MirrorReviewDocument['id']>('cover-page');
 
@@ -48,7 +40,7 @@ export const MirrorReviewPage: React.FC<MirrorReviewPageProps> = ({
       aria-labelledby="mirror-review-page-title"
       className="space-y-10"
     >
-      {/* Top Breadcrumb & Reading Mode Bar */}
+      {/* Top Breadcrumb Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
         <button
           type="button"
@@ -59,32 +51,15 @@ export const MirrorReviewPage: React.FC<MirrorReviewPageProps> = ({
           <span>Return to BarnesVentures Portfolio</span>
         </button>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleReadingMode}
-            aria-pressed={chrisReadingMode}
-            className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-emerald-400 outline-none"
-          >
-            <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{chrisReadingMode ? 'Reading Mode Active' : 'Enable Reading Mode'}</span>
-          </button>
-
-          {onOpenAiConsult && (
-            <button
-              type="button"
-              onClick={() =>
-                onOpenAiConsult(
-                  'Explain the key themes from the Mirror Review 2026 Cover Story and Thought Leadership feature.'
-                )
-              }
-              className="px-3 py-1.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold inline-flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
-            >
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Ask SRE AI</span>
-            </button>
-          )}
-        </div>
+        <a
+          href={mirrorReviewFeature.publicationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-400 rounded outline-none"
+        >
+          <span>Mirror Review Magazines</span>
+          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+        </a>
       </div>
 
       {/* Editorial Masthead */}

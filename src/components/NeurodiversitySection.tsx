@@ -1,19 +1,14 @@
 import React from 'react';
 import { 
-  Sparkles, BookOpen, CheckCircle2, Eye, 
-  HelpCircle, Lightbulb, Compass, HeartHandshake 
+  Sparkles, CheckCircle2, Compass, HeartHandshake 
 } from 'lucide-react';
 
 interface NeurodiversitySectionProps {
   accommodations: string[];
-  chrisReadingMode: boolean;
-  onToggleReadingMode: () => void;
 }
 
 export const NeurodiversitySection: React.FC<NeurodiversitySectionProps> = ({
-  accommodations,
-  chrisReadingMode,
-  onToggleReadingMode
+  accommodations
 }) => {
   return (
     <section id="neurodiversity-section" aria-labelledby="heading-neurodiversity" className="space-y-6">
@@ -29,23 +24,6 @@ export const NeurodiversitySection: React.FC<NeurodiversitySectionProps> = ({
             Transforming Dyslexia and Dyscalculia into holistic architectural pattern recognition and fault-tolerant system design.
           </p>
         </div>
-
-        {/* Live Reading Mode Toggle Button */}
-        <button
-          id="btn-neurodiversity-reading-toggle"
-          type="button"
-          aria-pressed={chrisReadingMode}
-          aria-label={chrisReadingMode ? "Disable Chris Reading Mode (soft green overlay and Georgia font)" : "Enable Chris Reading Mode (soft green overlay and Georgia font)"}
-          onClick={onToggleReadingMode}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shadow-md focus-visible:ring-2 focus-visible:ring-emerald-400 outline-none ${
-            chrisReadingMode
-              ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
-              : 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-          }`}
-        >
-          <BookOpen className="w-4 h-4" aria-hidden="true" />
-          <span>{chrisReadingMode ? 'Disable Chris Reading Mode' : 'Experience Chris Reading Mode'}</span>
-        </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -112,8 +90,8 @@ export const NeurodiversitySection: React.FC<NeurodiversitySectionProps> = ({
           </ul>
 
           <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300">
-            <span className="font-semibold block mb-0.5">Live Accessibility Sandbox:</span>
-            When you toggle "Chris Reading Mode", this application immediately applies Georgia serif typography and the optimal soft green overlay (<code className="font-mono text-emerald-200">#E2F0D9</code>) designed for sustained visual tracking.
+            <span className="font-semibold block mb-0.5">Document Formatting Preference (PDF &amp; DOCX):</span>
+            For long-form written specifications, Word docs, and PDFs, Christopher prefers a soft green page tint (<code className="font-mono text-emerald-200">#E2F0D9</code>) paired with Georgia serif typography for comfortable visual tracking—while keeping this web portal in its high-contrast dark-slate Bento layout.
           </div>
         </section>
       </div>

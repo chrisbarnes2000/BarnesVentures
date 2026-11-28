@@ -4,7 +4,6 @@ import {
   ExternalLink,
   CheckCircle2,
   ShieldCheck,
-  Sparkles,
   BookOpen,
   Layers,
   GitBranch,
@@ -17,14 +16,12 @@ interface VentureDetailPageProps {
   venture: FoundingVenture;
   allVentures: FoundingVenture[];
   onNavigate: (path: string) => void;
-  onOpenAiConsult?: (initialPrompt?: string) => void;
 }
 
 export const VentureDetailPage: React.FC<VentureDetailPageProps> = ({
   venture,
   allVentures,
-  onNavigate,
-  onOpenAiConsult
+  onNavigate
 }) => {
   const siblingVentures = allVentures.filter((v) => v.slug !== venture.slug);
 
@@ -153,20 +150,6 @@ export const VentureDetailPage: React.FC<VentureDetailPageProps> = ({
               </a>
             )}
 
-            {onOpenAiConsult && (
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenAiConsult(
-                    `Walk me through the architecture, reliability invariants, and systems-thinking lessons behind ${venture.project}.`
-                  )
-                }
-                className="px-4 py-2.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
-              >
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Ask SRE AI about {venture.project}</span>
-              </button>
-            )}
           </div>
         </div>
       </header>

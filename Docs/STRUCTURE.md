@@ -2,10 +2,10 @@
 
 ```
 /
-├── server.ts                              # Express server with Vite middleware & Gemini proxy
-├── package.json                           # Package metadata & scripts (barnesventures v2.2.0)
+├── server.ts                              # Express server with Vite middleware & portfolio API
+├── package.json                           # Package metadata & scripts (barnesventures v2.3.0)
 ├── metadata.json                          # AI Studio applet configuration & permissions
-├── index.html                             # HTML entry point with synchronized SEO meta tags
+├── index.html                             # HTML entry point with favicon & synchronized SEO meta tags
 ├── firestore.rules                        # Cloud Firestore security rules
 ├── firebase-applet-config.json            # Firebase client credentials
 ├── AGENTS.md                              # Agent persistent persona, workflow, Power of 10 & WCAG rules
@@ -25,7 +25,7 @@
 └── src/
     ├── main.tsx                           # React client entry point
     ├── App.tsx                            # Master SPA route controller & portfolio shell
-    ├── index.css                          # Global Bento styling & chris-reading-mode definitions
+    ├── index.css                          # Global Bento styling, text scaling & downward flow canvas
     ├── types.ts                           # TypeScript interfaces for profile, ventures & MirrorReview
     ├── data/
     │   ├── mockData.ts                    # Profile datasets, ventures, competencies & metrics
@@ -41,10 +41,12 @@
     │   ├── VentureDetailPage.tsx          # Dedicated /<VentureSlug> monograph & launch pages
     │   ├── ExperienceTimeline.tsx         # Work history, Citi 99.98% uptime & leadership
     │   ├── CompetenciesMatrix.tsx         # SRE, DevOps, FinTech & cloud matrix
-    │   ├── NeurodiversitySection.tsx        # Cognitive superpower & dyslexia accessibility
+    │   ├── NeurodiversitySection.tsx        # Cognitive superpower & PDF/DOCX accessibility prefs
     │   ├── ConsultingSection.tsx          # Advisory services & Firestore inquiry form
-    │   └── AskSreAiModal.tsx              # Gemini 2.5 Flash technical advisor modal
+    │   ├── PageBackgroundFlow.tsx         # Vertical architectural spine & downward flow backdrop
+    │   └── BackToTopButton.tsx            # Accessible floating return-to-top button past Overview
     └── utils/
         ├── firebase.ts                    # Firebase Firestore initialization & error handling
-        └── routing.ts                     # Deterministic History API route resolver & normalizer
+        ├── routing.ts                     # Deterministic History API route resolver & normalizer
+        └── scroll.ts                      # Bounded scroll visibility & progress invariants
 ```

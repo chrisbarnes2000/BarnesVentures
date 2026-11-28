@@ -4,6 +4,56 @@
 
 ---
 
+## [2.3.3] - 2026-11-27
+### Added Revature Profile URL & Portfolio/Ambassador PDF Links (`ExperienceTimeline.tsx`, `mockData.ts`, `types.ts`)
+- **Schema & Data Integration (`src/types.ts`, `src/data/mockData.ts`)**:
+  - Added `ExternalResourceLink` interface and optional `profileUrl` / `resources` arrays to `WorkExperienceItem` and `VolunteerLeadershipItem`.
+  - Linked **`https://app.revature.com/profile/ChrisBarnes`** across `Citi (via Revature)`, `Revature` (`Associate DevOps Engineer`), and `Revature` (`Client & Alumni Ambassador`).
+  - Integrated all 4 Revature PDF attachments (`/assets/aistudio/RevaturePro_-_Portfolio_8da1b603.pdf`, `/assets/aistudio/_AmbassadorAbout-ChrisBarnes_2762c2f5.pdf`, `/assets/aistudio/Revature_Software_Engineer_Client_Ambassador_Program_Briefing_e9b803b3.pdf`, and `/assets/aistudio/RevatureWinterGathering_NY_NJ_20241219_1700-1900_9e63c501.pdf`) plus verified RevaturePro EKS Blue-Green / Head of Monitoring and Client Ambassador highlights.
+- **Accessible Link Presentation (`src/components/ExperienceTimeline.tsx`, `package.json`, `server.ts`)**:
+  - Added compact `ResourceLinksRow` subcomponent rendering accessible external profile and PDF action links (`min-h-[44px]`, `whitespace-nowrap`, descriptive `aria-label`, `focus-visible:ring-2`), replaced pill capsule on company names with clean inline typographic separator (`·`), and bumped `package.json` & `/api/health` to `2.3.3`.
+- **Automated Tests (`tests/unit/portfolio.test.ts`)**:
+  - Added Vitest assertion verifying `https://app.revature.com/profile/ChrisBarnes` and all 4 Revature `/assets/aistudio/...` PDF paths (11/11 passing).
+
+---
+
+## [2.3.2] - 2026-11-27
+### Added Downward Architectural Background Flow & Back-to-Top Control (`PageBackgroundFlow.tsx`, `BackToTopButton.tsx`, `scroll.ts`)
+- **Downward Visual Pull Background (`src/index.css`, `src/components/PageBackgroundFlow.tsx`, `src/App.tsx`)**:
+  - Replaced flat background with `.portfolio-page-canvas` vertical tonal gradient, subtle masked `.portfolio-blueprint-grid`, central architectural spine (`.portfolio-center-spine`) with compositor-only `.portfolio-flow-streak` animation (`prefers-reduced-motion` compliant), spaced downward chevrons, and staggered atmospheric glow pools.
+  - Added `#btn-scroll-past-overview` (`Continue down to MirrorReview & Ventures`) below `ProfileHeroCard` with a downward gradient stem guiding visitors into `#mirror-review-section`.
+- **Back-to-Top Button Past Overview (`src/components/BackToTopButton.tsx`, `src/utils/scroll.ts`, `src/App.tsx`)**:
+  - Added `shouldShowBackToTop` helper detecting when `#astronight-profile-card` scrolls past the sticky header (`bottom <= 88px`) on Home or past `320px` on sub-pages, rendering `#btn-back-to-top` (`min-h-[44px]`, `focus-visible` ring, smooth scroll with reduced-motion fallback and focus restoration).
+- **Tests (`tests/unit/portfolio.test.ts`)**:
+  - Added Vitest boundary coverage for `shouldShowBackToTop` and `computeScrollProgress` (10/10 passing).
+
+---
+
+## [2.3.1] - 2026-11-27
+### Fixed Firestore Database ID Binding (`src/utils/firebase.ts`, `ConsultingSection.tsx`)
+- **Firestore Database Configuration Fix (`src/utils/firebase.ts`)**:
+  - Updated `getFirestore(app, firebaseConfig.firestoreDatabaseId)` so the Firestore client targets the provisioned database (`ai-studio-straystromstudio-e30c3a2b-ed40-479f-8b7c-5a91eeb844a9`) instead of `(default)`, resolving the startup `"Please check your Firebase configuration."` offline error.
+  - Guarded startup `testConnection()` check for browser execution (`typeof window !== 'undefined'`) and pruned unused Auth popup imports.
+- **Form Payload Volumetric Bounds (`src/components/ConsultingSection.tsx`)**:
+  - Added `maxLength` attributes and `.slice(...)` truncation on `fullName`, `email`, `affiliation` (`<= 128`), and `message` (`<= 2000`) matching `firestore.rules`.
+- **Automated Test Verification (`tests/unit/portfolio.test.ts`)**:
+  - Added Vitest assertion verifying `db` binds to `firebaseConfig.firestoreDatabaseId`.
+
+---
+
+## [2.3.0] - 2026-11-27
+### Removed Ask SRE AI Tool & Webpage Chris's Reading Mode Overlay (`v2.3.0`)
+- **Ask SRE AI Removal Ahead of Planned AidBase Integration (`src/components/AskSreAiModal.tsx` deleted, `src/App.tsx`, `server.ts`, Components)**:
+  - Deleted `src/components/AskSreAiModal.tsx` and removed `onOpenAiConsult` triggers across `SiteHeader.tsx`, `ProfileHeroCard.tsx`, `MirrorReviewLandingSection.tsx`, `MirrorReviewPage.tsx`, `VenturesSection.tsx`, and `VentureDetailPage.tsx`.
+  - Removed `/api/gemini/consult`, `aiConsultCache`, and `getGeminiClient` from `server.ts` and updated `/api/health` version to `"2.3.0"`.
+- **Chris's Reading Mode Webpage Removal & PDF/DOCX Clarification (`src/index.css`, `src/App.tsx`, `SiteHeader.tsx`, `ProfileHeroCard.tsx`, `MirrorReviewPage.tsx`, `NeurodiversitySection.tsx`, `src/data/mockData.ts`)**:
+  - Removed the `.chris-reading-mode` CSS block and all webpage reading-theme toggles (`#btn-nav-toggle-chris-reading`, `#btn-toggle-chris-reading`, `#btn-neurodiversity-reading-toggle`, and sensory popover row) that degraded dark-slate Bento readability, while keeping the `Enlarge Text Size` accessibility control in `SiteHeader.tsx`.
+  - Clarified in `NeurodiversitySection.tsx` and `mockData.ts` (`accommodations[0]`) that the soft-green tint (`#E2F0D9`) and Georgia serif typography are Christopher's preference for PDF and DOCX documents rather than a webpage overlay.
+- **Favicon & Verification (`index.html`, `package.json`, `tests/unit/portfolio.test.ts`)**:
+  - Added `<link rel="icon" type="image/x-icon" href="/favicon.ico" />` to `index.html`, bumped `package.json` to `2.3.0`, and added Vitest assertion validating PDF/DOCX document preference wording.
+
+---
+
 ## [2.2.2] - 2026-11-27
 ### Deduplicated Founder Ventures From Resume Section (`ExperienceTimeline.tsx`, `mockData.ts`)
 - **Resume Section Streamlining (`src/data/mockData.ts`, `src/components/ExperienceTimeline.tsx`)**:

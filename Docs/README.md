@@ -20,12 +20,9 @@ The application is architected as a high-availability, modular single-page portf
 4. **Competencies Matrix (`src/components/CompetenciesMatrix.tsx`)**:
    - Interactive categorization across Reliability & SRE, DevOps & IaC, FinTech & FIX protocol, and Distributed Cloud Architecture.
 5. **Neurodiversity & Accessibility Suite (`src/components/NeurodiversitySection.tsx`)**:
-   - Documentation of Chris's system-level cognitive strengths (Dyslexia/Dyscalculia holistic pattern recognition).
-   - Live toggling of `chris-reading-mode` (Georgia serif font + `#E2F0D9` soft green eye-strain reduction overlay).
+   - Documentation of Chris's system-level cognitive strengths (Dyslexia/Dyscalculia holistic pattern recognition), equitable interview standards, and PDF/DOCX reading preferences (`#E2F0D9` soft-green + Georgia serif).
 6. **Consulting Portal (`src/components/ConsultingSection.tsx`)**:
    - Inquiry form writing directly to Cloud Firestore `vetted_requests` collection with attribute-based security compliance.
-7. **Ask SRE AI Advisor (`src/components/AskSreAiModal.tsx`)**:
-   - Powered by Gemini 2.5 Flash via `/api/gemini/consult` to answer technical questions regarding Chris's background and architecture.
 
 ---
 
@@ -64,7 +61,7 @@ All codebase additions and refactoring maintain 100% compliance with the **NASA 
 ## ♿ WCAG 2.1 / 2.2 AA Accessibility Compliance
 
 The application enforces strict accessibility invariants:
-- **Contrast**: >4.5:1 ratio across standard text; eye-strain-free `chris-reading-mode`.
+- **Contrast**: >4.5:1 ratio across standard text on high-contrast dark-slate Bento surfaces with optional `+10%` text scaling.
 - **Keyboard Access**: 100% navigable with focus-visible indicators.
 - **Form Associations**: Explicit labels and contextual validation states.
 - **Robustness**: Semantic HTML elements and live region announcements.

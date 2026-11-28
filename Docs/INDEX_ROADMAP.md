@@ -42,7 +42,15 @@ In accordance with `AGENTS.md` and safety-critical engineering policies:
 
 ---
 
-### Milestone 3: Interactive SRE Runbook Simulator & Venture Sandboxes (Planned - v2.3.0)
+### Milestone 2.6: UI Streamlining & AidBase Preparation (Completed - v2.3.0)
+- [x] **Removed Interim Ask SRE AI Tool**: Deleted `AskSreAiModal.tsx` and `/api/gemini/consult` ahead of a dedicated AidBase integration.
+- [x] **Removed Webpage Reading Mode Overlay**: Removed `.chris-reading-mode` toggles from the dark-slate Bento site while preserving `+10%` text scaling and clarifying `#E2F0D9` + Georgia serif as PDF/DOCX preferences.
+- [x] **Resume Deduplication & Favicon**: Consolidated BarnesVentures exclusively in `#ventures-section` and added `/favicon.ico` support.
+
+---
+
+### Milestone 3: AidBase Integration, SRE Runbook Simulator & Venture Sandboxes (Planned)
+- [ ] **AidBase Knowledge & Support Connection**: Replace the retired interim advisor with a native AidBase support integration.
 - [ ] **Interactive Terminal Sandbox**: Web-based xterm-styled terminal demonstrating automated Python algorithmic trade validation and FIX message parser.
 - [ ] **Simulated Chaos Engineering Scenario**: Interactive failure injection scenario (e.g. simulated exchange disconnect) showing automated failover handling and telemetry alerts.
 - [ ] **Direct Calendar Booking Integration**: Optional modal integration for scheduling direct 30-minute SRE reliability consultations.

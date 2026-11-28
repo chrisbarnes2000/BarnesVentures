@@ -10,7 +10,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ ventures, onNavigate }) 
   return (
     <footer
       role="contentinfo"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 border-t border-slate-800/80 text-xs text-slate-400 space-y-6"
+      className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 border-t border-slate-800/80 text-xs text-slate-400 space-y-6"
     >
       {/* Venture Route Directory & MirrorReview Link */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800/60">

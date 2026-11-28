@@ -3,7 +3,6 @@ import {
   Rocket,
   ExternalLink,
   CheckCircle2,
-  Sparkles,
   User,
   ArrowRight,
   GitBranch
@@ -13,7 +12,6 @@ import { FoundingVenture, VentureBranch } from '../types';
 interface VenturesSectionProps {
   ventures: FoundingVenture[];
   onNavigate: (path: string) => void;
-  onOpenAiConsult?: (initialPrompt?: string) => void;
 }
 
 type BranchFilter = 'all' | VentureBranch;
@@ -28,8 +26,7 @@ const MAX_CARD_CONTRIBUTIONS = 3;
 
 export const VenturesSection: React.FC<VenturesSectionProps> = ({
   ventures,
-  onNavigate,
-  onOpenAiConsult
+  onNavigate
 }) => {
   const [activeBranch, setActiveBranch] = useState<BranchFilter>('all');
 
@@ -99,20 +96,6 @@ export const VenturesSection: React.FC<VenturesSectionProps> = ({
           </p>
         </div>
 
-        {onOpenAiConsult && (
-          <button
-            type="button"
-            onClick={() =>
-              onOpenAiConsult(
-                "Explain the three Barnes Ventures branches (NeuroDiverse Support, Family Ventures, Legal/Educational) and Chris's architectural invariants across all six platforms."
-              )
-            }
-            className="text-xs font-semibold text-indigo-300 hover:text-indigo-200 flex items-center gap-1.5 self-start bg-indigo-500/10 px-3.5 py-2 rounded-xl border border-indigo-500/20 whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
-          >
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Ask AI about Architecture</span>
-          </button>
-        )}
       </div>
 
       {/* Three-Branch Filter Tabs */}

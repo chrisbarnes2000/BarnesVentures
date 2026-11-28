@@ -21,25 +21,22 @@ Chris harnesses neurodivergent cognition (Dyslexia & Dyscalculia) as a system-th
    - **Family Ventures**: **MiniBarnMaster** (operating under **NorthWestSheds**, `NWSheds.com`) and **LifeCreatesArt**.
    - **Legal / Educational**: **ODEN Nexus** (spin-off & enhancement of RedLotus's open-source `OdenSystem.com`).
 4. **High-Availability Experience Timeline**:
-   - Detailed breakdown of Citi Equity Derivatives pricing support, Revature Associate DevOps Engineer CI/CD work, all six BarnesVentures platforms, and New Harmony Cafe.
-4. **Competencies Matrix**:
+   - Detailed breakdown of Citi Equity Derivatives pricing support, Revature Associate DevOps Engineer CI/CD work, and New Harmony Cafe.
+5. **Competencies Matrix**:
    - Structured taxonomy spanning Reliability & SRE, DevOps & IaC, FinTech & Trading Systems, and Distributed Cloud Architecture.
-5. **Cognitive Superpowers & Dyslexia Accessibility**:
-   - Interactive **Chris's Reading Mode** applying Georgia serif typography and a soft green overlay (`#E2F0D9`).
+6. **Cognitive Superpowers & Accessibility**:
+   - Clear text-size scaling controls in the header sensory menu and documentation of Christopher's PDF/DOCX reading preferences (`#E2F0D9` soft-green tint and Georgia serif).
    - Standards for equitable, human-evaluated technical hiring.
-6. **Consulting & Advisory Portal**:
+7. **Consulting & Advisory Portal**:
    - Direct booking for SRE audits, zero-downtime CI/CD modernization, telemetry design, and neurodiversity tech advisory.
    - Persistent Firestore inquiry intake (`vetted_requests`).
-7. **Ask SRE AI Advisor**:
-   - Interactive Gemini 2.5 Flash architectural consultant (`/api/gemini/consult`).
 
 ## 🛠️ Tech Stack & Compliance
 
-- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, Lucide React, Motion.
+- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS, Lucide React, Motion.
 - **Backend**: Express.js with Vite middleware integration.
 - **Database**: Google Cloud Firestore with granular attribute-based `firestore.rules`.
-- **AI Intelligence**: Modern `@google/genai` TypeScript SDK with server-side proxy encapsulation.
-- **Styling**: Bento Grid dark slate aesthetic with WCAG AA compliance and accessible reading themes.
+- **Styling**: Bento Grid dark slate aesthetic with WCAG AA compliance and accessible text scaling.
 
 ## 🚀 Running the Project
 

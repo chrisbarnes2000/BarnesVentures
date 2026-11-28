@@ -122,6 +122,14 @@ export const astroNightProfile: FounderProfile = {
         company: "Citi (via Revature)",
         location: "New York, NY (Hybrid / Remote)",
         period: "Dec 2022 – Oct 2024",
+        profileUrl: "https://app.revature.com/profile/ChrisBarnes",
+        resources: [
+          {
+            label: "Revature Profile",
+            url: "https://app.revature.com/profile/ChrisBarnes",
+            kind: "profile"
+          }
+        ],
         bullets: [
           "Extreme Reliability & Pricing SME: Served as Subject Matter Expert supporting Citi's equity derivatives pricing application, maintaining 99.98% system availability across trading desks processing $2.5M+/day.",
           "High-Pressure Incident Triage: Resolved 95% of critical production incidents within strict 15-minute SLAs and executed automated third-party feed failover in under five seconds.",
@@ -136,10 +144,24 @@ export const astroNightProfile: FounderProfile = {
         company: "Revature",
         location: "Remote",
         period: "Jun 2022 – Oct 2024",
+        profileUrl: "https://app.revature.com/profile/ChrisBarnes",
+        resources: [
+          {
+            label: "Revature Profile",
+            url: "https://app.revature.com/profile/ChrisBarnes",
+            kind: "profile"
+          },
+          {
+            label: "RevaturePro Portfolio PDF",
+            url: "/assets/aistudio/RevaturePro_-_Portfolio_8da1b603.pdf",
+            kind: "pdf"
+          }
+        ],
         bullets: [
           "CI/CD Transformation: Architected Jenkins, GitHub Actions, and Docker pipelines for financial-sector engagements, increasing deployment frequency by 75% at 99.9% pipeline uptime.",
           "Infrastructure as Code (IaC): Authored reusable Terraform configurations and Kubernetes cluster definitions, cutting multi-region infrastructure setup time by 35%.",
-          "Observability & Proactive Telemetry: Deployed unified Grafana, Prometheus, and Splunk/Loki monitoring stacks, reducing application downtime by 80% through predictive anomaly alerts."
+          "Observability & Proactive Telemetry: Deployed unified Grafana, Prometheus, and Splunk/Loki monitoring stacks, reducing application downtime by 80% through predictive anomaly alerts.",
+          "RevaturePro Portfolio & EKS Delivery: Served as Head of Monitoring (Grafana, Loki, Prometheus, Kubernetes State Metrics, Terraform) and Git Master/DevOps Engineer across AWS EKS Blue-Green and Flask CI/CD pipelines with SonarQube, Pytest, and automated smoke/stress tests."
         ]
       },
       {
@@ -174,10 +196,33 @@ export const astroNightProfile: FounderProfile = {
         details: "Taught mechanical automation, systems thinking, sensor integration, and Gracious Professionalism to high school robotics competitors."
       },
       {
-        role: "Alumni Ambassador",
+        role: "Client & Alumni Ambassador",
         organization: "Revature",
         period: "June 2022 – Present",
-        details: "Built community feedback loops, mentored incoming engineering associates, and facilitated transition programs into enterprise production desks."
+        profileUrl: "https://app.revature.com/profile/ChrisBarnes",
+        details: "Mentored incoming Software Engineers on client culture, timesheet workflows, Discord & 1-on-1 check-ins, and issue escalation under the Revature Client Ambassador Program. Featured in Revature's Ambassador Spotlight (Python DevOps, Citi NYC 99.98% uptime, advocating dyslexia as a strategic advantage) and active in NY/NJ Alumni Gatherings ('Together We Thrive', Dec 2024).",
+        resources: [
+          {
+            label: "Revature Profile",
+            url: "https://app.revature.com/profile/ChrisBarnes",
+            kind: "profile"
+          },
+          {
+            label: "Ambassador Spotlight PDF",
+            url: "/assets/aistudio/_AmbassadorAbout-ChrisBarnes_2762c2f5.pdf",
+            kind: "pdf"
+          },
+          {
+            label: "Client Ambassador Briefing PDF",
+            url: "/assets/aistudio/Revature_Software_Engineer_Client_Ambassador_Program_Briefing_e9b803b3.pdf",
+            kind: "pdf"
+          },
+          {
+            label: "NY/NJ Winter Gathering PDF",
+            url: "/assets/aistudio/RevatureWinterGathering_NY_NJ_20241219_1700-1900_9e63c501.pdf",
+            kind: "pdf"
+          }
+        ]
       },
       {
         role: "Computer Science Lab Assistant & Peer Tutor",
@@ -187,7 +232,7 @@ export const astroNightProfile: FounderProfile = {
       }
     ],
     accommodations: [
-      "Document presentation preferences for dyslexia: One-click toggle for soft-green screen theme (#E2F0D9) and serif typography (Georgia).",
+      "Document presentation preferences for dyslexia (PDF & DOCX): Prefer soft-green background (#E2F0D9) and serif typography (Georgia) for long-form downloadable documents and review files.",
       "Human-evaluated interviews and practical demonstrations over automated AI filters.",
       "Scenario-based technical reviews with prep materials provided in advance.",
       "Extended time allowances for timed evaluations."

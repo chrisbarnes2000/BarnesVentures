@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { astroNightProfile, founderVentures } from './data/mockData';
 import { ProfileHeroCard } from './components/ProfileHeroCard';
 import { MirrorReviewLandingSection } from './components/MirrorReviewLandingSection';
@@ -7,12 +8,14 @@ import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { CompetenciesMatrix } from './components/CompetenciesMatrix';
 import { NeurodiversitySection } from './components/NeurodiversitySection';
 import { ConsultingSection } from './components/ConsultingSection';
-import { AskSreAiModal } from './components/AskSreAiModal';
 import { VentureDetailPage } from './components/VentureDetailPage';
 import { MirrorReviewPage } from './components/MirrorReviewPage';
 import { SiteHeader, NAV_SECTIONS } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
+import { PageBackgroundFlow } from './components/PageBackgroundFlow';
+import { BackToTopButton } from './components/BackToTopButton';
 import { AppRoute, resolveRoute } from './utils/routing';
+import { shouldShowBackToTop, prefersReducedMotion } from './utils/scroll';
 
 export { NAV_SECTIONS };
 export type { NavSection } from './components/SiteHeader';
@@ -24,18 +27,11 @@ export default function App() {
     resolveRoute(typeof window !== 'undefined' ? window.location.pathname : '/')
   );
   const [activeSection, setActiveSection] = useState<string>('overview');
-  const [chrisReadingMode, setChrisReadingMode] = useState<boolean>(false);
   const [sensoryMenuOpen, setSensoryMenuOpen] = useState<boolean>(false);
   const [largeText, setLargeText] = useState<boolean>(false);
-  const [aiModalOpen, setAiModalOpen] = useState<boolean>(false);
-  const [aiInitialPrompt, setAiInitialPrompt] = useState<string | undefined>(undefined);
+  const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
 
   const mainRef = useRef<HTMLElement | null>(null);
-
-  const handleOpenAiConsult = (prompt?: string) => {
-    setAiInitialPrompt(prompt);
-    setAiModalOpen(true);
-  };
 
   const scrollToElement = (elementId: string) => {
     const el = document.getElementById(elementId);
@@ -98,16 +94,35 @@ export default function App() {
     };
   }, []);
 
-  // Scrollspy active only on the home portfolio view
-  useEffect(() => {
-    if (activeRoute.page !== 'home') {
-      return undefined;
+  const handleBackToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+    });
+    if (activeRoute.page === 'home') {
+      setActiveSection('overview');
     }
+    window.requestAnimationFrame(() => {
+      mainRef.current?.focus({ preventScroll: true });
+    });
+  };
 
+  // Scrollspy & Back-to-top visibility past Overview
+  useEffect(() => {
     let ticking = false;
 
-    const updateActiveSectionOnScroll = () => {
+    const updateScrollState = () => {
       const scrollY = window.scrollY;
+      const isHome = activeRoute.page === 'home';
+      const overviewEl = isHome ? document.getElementById('astronight-profile-card') : null;
+      const overviewBottom = overviewEl ? overviewEl.getBoundingClientRect().bottom : null;
+
+      setShowBackToTop(shouldShowBackToTop(overviewBottom, scrollY, isHome));
+
+      if (!isHome) {
+        return;
+      }
+
       const windowHeight = window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
 
@@ -149,7 +164,7 @@ export default function App() {
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          updateActiveSectionOnScroll();
+          updateScrollState();
           ticking = false;
         });
         ticking = true;
@@ -157,7 +172,7 @@ export default function App() {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    updateActiveSectionOnScroll();
+    updateScrollState();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -171,9 +186,9 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-200 ${
-        chrisReadingMode ? 'chris-reading-mode' : 'bg-slate-950 text-slate-100'
-      } ${largeText ? 'text-size-large' : ''}`}
+      className={`min-h-screen transition-colors duration-200 portfolio-page-canvas text-slate-100 ${
+        largeText ? 'text-size-large' : ''
+      }`}
     >
       <a
         id="skip-to-content-link"
@@ -186,94 +201,95 @@ export default function App() {
       <SiteHeader
         activeSection={activeSection}
         activeRoute={activeRoute}
-        chrisReadingMode={chrisReadingMode}
         largeText={largeText}
         sensoryMenuOpen={sensoryMenuOpen}
         onSelectSection={handleSelectSection}
         onNavigateHome={() => navigateTo('/')}
-        onToggleReadingMode={() => setChrisReadingMode(!chrisReadingMode)}
         onToggleLargeText={() => setLargeText(!largeText)}
         onToggleSensoryMenu={() => setSensoryMenuOpen(!sensoryMenuOpen)}
         onCloseSensoryMenu={() => setSensoryMenuOpen(false)}
-        onOpenAiConsult={() => handleOpenAiConsult()}
       />
 
-      <main
-        ref={mainRef}
-        id="main-content"
-        role="main"
-        tabIndex={-1}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 outline-none"
-      >
-        {activeRoute.page === 'mirror-review' && (
-          <MirrorReviewPage
-            ventures={founderVentures}
-            chrisReadingMode={chrisReadingMode}
-            onToggleReadingMode={() => setChrisReadingMode(!chrisReadingMode)}
-            onNavigate={navigateTo}
-            onNavigateHomeSection={handleSelectSection}
-            onOpenAiConsult={handleOpenAiConsult}
-          />
-        )}
+      <div className="relative">
+        <PageBackgroundFlow />
 
-        {activeRoute.page === 'venture' && activeVenture && (
-          <VentureDetailPage
-            venture={activeVenture}
-            allVentures={founderVentures}
-            onNavigate={navigateTo}
-            onOpenAiConsult={handleOpenAiConsult}
-          />
-        )}
-
-        {activeRoute.page === 'home' && (
-          <div className="space-y-12">
-            <div>
-              <ProfileHeroCard
-                profile={astroNightProfile}
-                chrisReadingMode={chrisReadingMode}
-                onToggleReadingMode={() => setChrisReadingMode(!chrisReadingMode)}
-                onOpenAiConsult={handleOpenAiConsult}
-                onNavigateToSection={handleSelectSection}
-              />
-            </div>
-
-            <MirrorReviewLandingSection
-              onNavigate={navigateTo}
-              onOpenAiConsult={handleOpenAiConsult}
-            />
-
-            <VenturesSection
+        <main
+          ref={mainRef}
+          id="main-content"
+          role="main"
+          tabIndex={-1}
+          className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 outline-none"
+        >
+          {activeRoute.page === 'mirror-review' && (
+            <MirrorReviewPage
               ventures={founderVentures}
               onNavigate={navigateTo}
-              onOpenAiConsult={handleOpenAiConsult}
+              onNavigateHomeSection={handleSelectSection}
             />
+          )}
 
-            <ExperienceTimeline
-              workExperience={astroNightProfile.cvDetails.workExperience}
-              education={astroNightProfile.cvDetails.education}
-              volunteerLeadership={astroNightProfile.cvDetails.volunteerLeadership}
+          {activeRoute.page === 'venture' && activeVenture && (
+            <VentureDetailPage
+              venture={activeVenture}
+              allVentures={founderVentures}
+              onNavigate={navigateTo}
             />
+          )}
 
-            <CompetenciesMatrix competencies={astroNightProfile.cvDetails.competencies} />
+          {activeRoute.page === 'home' && (
+            <div className="space-y-12">
+              <div className="space-y-4">
+                <ProfileHeroCard
+                  profile={astroNightProfile}
+                  onNavigateToSection={handleSelectSection}
+                />
 
-            <NeurodiversitySection
-              accommodations={astroNightProfile.cvDetails.accommodations}
-              chrisReadingMode={chrisReadingMode}
-              onToggleReadingMode={() => setChrisReadingMode(!chrisReadingMode)}
-            />
+                <div className="flex flex-col items-center pt-1" aria-label="Continue exploring portfolio">
+                  <button
+                    id="btn-scroll-past-overview"
+                    type="button"
+                    onClick={() => handleSelectSection('mirror-review')}
+                    className="group min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-sky-300 hover:text-sky-200 shadow-lg transition-colors whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
+                  >
+                    <span>Continue down to MirrorReview &amp; Ventures</span>
+                    <ChevronDown
+                      className="w-4 h-4 text-sky-400 transition-transform duration-200 group-hover:translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <div
+                    aria-hidden="true"
+                    className="w-px h-6 bg-gradient-to-b from-sky-400/60 to-transparent mt-1"
+                  />
+                </div>
+              </div>
 
-            <ConsultingSection />
-          </div>
-        )}
-      </main>
+              <MirrorReviewLandingSection onNavigate={navigateTo} />
 
-      <SiteFooter ventures={founderVentures} onNavigate={navigateTo} />
+              <VenturesSection
+                ventures={founderVentures}
+                onNavigate={navigateTo}
+              />
 
-      <AskSreAiModal
-        isOpen={aiModalOpen}
-        onClose={() => setAiModalOpen(false)}
-        initialPrompt={aiInitialPrompt}
-      />
+              <ExperienceTimeline
+                workExperience={astroNightProfile.cvDetails.workExperience}
+                education={astroNightProfile.cvDetails.education}
+                volunteerLeadership={astroNightProfile.cvDetails.volunteerLeadership}
+              />
+
+              <CompetenciesMatrix competencies={astroNightProfile.cvDetails.competencies} />
+
+              <NeurodiversitySection accommodations={astroNightProfile.cvDetails.accommodations} />
+
+              <ConsultingSection />
+            </div>
+          )}
+        </main>
+
+        <SiteFooter ventures={founderVentures} onNavigate={navigateTo} />
+      </div>
+
+      <BackToTopButton visible={showBackToTop} onClick={handleBackToTop} />
     </div>
   );
 }

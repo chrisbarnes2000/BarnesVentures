@@ -31,7 +31,7 @@ Today, I’m bringing that exact rigor to the public with BarnesVentures (featur
 🔹 SRE & High-Availability Architecture Advisory
 🔹 Neurodiversity in Engineering: How Dyslexic spatial thinking transforms complex distributed systems
 
-Take a look at the live architecture, toggle into Chris’s Reading Mode (designed for eye-strain reduction & cognitive accessibility), or chat with our live SRE AI advisor powered by Gemini 2.5 Flash.
+Take a look at the live architecture, explore the MirrorReview editorial hub (`/mirror-review`), or launch the dedicated venture pages directly.
 
 I’d love your feedback on the architecture! 🛠️
 
@@ -53,9 +53,9 @@ From maintaining 99.98% uptime on Citi Equity Derivatives desks to founding Rapp
 • Real-world SRE metrics ($2.5M+/day desk coverage, -30% MTTR)
 • Competencies Matrix across FIX protocol, Kubernetes, CI/CD, & Observability
 • Neurodivergent systems thinking: Dyslexia as a systemic superpower
-• Live Gemini 2.5 Flash SRE architecture advisor
+• Dedicated BarnesVentures pages + MirrorReview 2026 editorial hub
 
-3/4 ♿ Built with full WCAG AA compliance + our custom "Chris's Reading Mode" (Georgia serif + #E2F0D9 soft green overlay) to eliminate cognitive fatigue and visual stress.
+3/4 ♿ Built with full WCAG AA compliance, semantic screen-reader landmarks, and high-contrast dark-slate Bento clarity + optional text scaling.
 
 4/4 Check it out and let me know your thoughts on the Bento architecture & telemetry: [Link]
 #SRE #CloudEngineering #DevOps #BuildInPublic
@@ -66,14 +66,14 @@ From maintaining 99.98% uptime on Citi Equity Derivatives desks to founding Rapp
 ### 💬 Discord / Community Broadcast (Builder-Centric)
 
 ```markdown
-Hey everyone! 👋 Just published a major update to **BarnesVentures** (`BarnesVentures.site`, v2.2.0)!
+Hey everyone! 👋 Just published a major update to **BarnesVentures** (`BarnesVentures.site`, v2.3.0)!
 
 For those who don't know me, I'm Chris (**AstroNight**), ex-Citi Equity Derivatives SRE lead and founder of RapportVerse & Ascend ATS.
 
-We just launched our new engineering showcase:
-- Clean Bento Grid UI built with React 18, TypeScript, Tailwind, and Express
-- Live interactive SRE AI advisor running Gemini 2.5 Flash
-- Neurodiversity & Cognitive accessibility mode (`chris-reading-mode`) with soft green overlays and readable typography
+We just streamlined our engineering showcase:
+- Clean Bento Grid UI built with React 19, TypeScript, Tailwind, and Express
+- Dedicated in-app deep dives + live external links for all 6 BarnesVentures platforms
+- Accessible text scaling (`+10%`), keyboard-first focus rings, and clear PDF/DOCX accessibility documentation
 - Full audit adherence to NASA JPL Power of 10 safety-critical rules and WCAG AA standards
 
 Drop in, test out the dual-persona switch (AstroNight vs. Christopher Barnes), and let me know your feedback on the layout and performance! 🚀

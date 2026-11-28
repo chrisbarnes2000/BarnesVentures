@@ -3,6 +3,9 @@ import { astroNightProfile, founderVentures } from '../../src/data/mockData';
 import { mirrorReviewFeature } from '../../src/data/mirrorReviewData';
 import { NAV_SECTIONS } from '../../src/App';
 import { resolveRoute, getCanonicalPath, normalizePathname } from '../../src/utils/routing';
+import { shouldShowBackToTop, computeScrollProgress } from '../../src/utils/scroll';
+import firebaseConfig from '../../firebase-applet-config.json';
+import { db } from '../../src/utils/firebase';
 
 describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
   it('enforces Christopher Barnes ex-Citi SRE identity invariants', () => {
@@ -154,6 +157,67 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
       'competencies-section',
       'neurodiversity-section',
       'consulting-section'
+    ]);
+  });
+
+  it('keeps dyslexia soft-green and Georgia serif scoped to PDF & DOCX document preferences', () => {
+    const firstAccommodation = astroNightProfile.cvDetails.accommodations[0];
+    expect(firstAccommodation).toContain('PDF & DOCX');
+    expect(firstAccommodation).toContain('#E2F0D9');
+    expect(firstAccommodation).toContain('Georgia');
+    expect(firstAccommodation.toLowerCase()).not.toContain('one-click toggle');
+  });
+
+  it('binds Firestore SDK to the provisioned firestoreDatabaseId in firebase-applet-config.json', () => {
+    expect(firebaseConfig.projectId).toBe('straystromstudios');
+    expect(firebaseConfig.firestoreDatabaseId).toBe(
+      'ai-studio-straystromstudio-e30c3a2b-ed40-479f-8b7c-5a91eeb844a9'
+    );
+    expect(db.app.options.projectId).toBe(firebaseConfig.projectId);
+    expect(JSON.stringify(db.toJSON())).toContain(firebaseConfig.firestoreDatabaseId);
+  });
+
+  it('shows Back-to-Top button only after scrolling past Overview on home or down subpages', () => {
+    expect(shouldShowBackToTop(420, 0, true)).toBe(false);
+    expect(shouldShowBackToTop(89, 500, true)).toBe(false);
+    expect(shouldShowBackToTop(88, 520, true)).toBe(true);
+    expect(shouldShowBackToTop(-120, 900, true)).toBe(true);
+    expect(shouldShowBackToTop(null, 300, true)).toBe(false);
+    expect(shouldShowBackToTop(null, 600, true)).toBe(true);
+    expect(shouldShowBackToTop(null, 200, false)).toBe(false);
+    expect(shouldShowBackToTop(null, 400, false)).toBe(true);
+    expect(shouldShowBackToTop(null, -10, false)).toBe(false);
+
+    expect(computeScrollProgress(0, 2000, 800)).toBe(0);
+    expect(computeScrollProgress(600, 2000, 800)).toBe(0.5);
+    expect(computeScrollProgress(2000, 2000, 800)).toBe(1);
+    expect(computeScrollProgress(100, 800, 800)).toBe(0);
+  });
+
+  it('links Revature sections to ChrisBarnes profile URL and all 4 Revature PDF resources', () => {
+    const revatureProfileUrl = 'https://app.revature.com/profile/ChrisBarnes';
+    const citiRole = astroNightProfile.cvDetails.workExperience[0];
+    const revatureRole = astroNightProfile.cvDetails.workExperience[1];
+    const revatureAmbassador = astroNightProfile.cvDetails.volunteerLeadership[1];
+
+    expect(citiRole.profileUrl).toBe(revatureProfileUrl);
+    expect(citiRole.resources?.some(r => r.url === revatureProfileUrl)).toBe(true);
+
+    expect(revatureRole.company).toBe('Revature');
+    expect(revatureRole.profileUrl).toBe(revatureProfileUrl);
+    expect(revatureRole.resources?.map(r => r.url)).toEqual([
+      revatureProfileUrl,
+      '/assets/aistudio/RevaturePro_-_Portfolio_8da1b603.pdf'
+    ]);
+
+    expect(revatureAmbassador.organization).toBe('Revature');
+    expect(revatureAmbassador.role).toBe('Client & Alumni Ambassador');
+    expect(revatureAmbassador.profileUrl).toBe(revatureProfileUrl);
+    expect(revatureAmbassador.resources?.map(r => r.url)).toEqual([
+      revatureProfileUrl,
+      '/assets/aistudio/_AmbassadorAbout-ChrisBarnes_2762c2f5.pdf',
+      '/assets/aistudio/Revature_Software_Engineer_Client_Ambassador_Program_Briefing_e9b803b3.pdf',
+      '/assets/aistudio/RevatureWinterGathering_NY_NJ_20241219_1700-1900_9e63c501.pdf'
     ]);
   });
 });

@@ -20,8 +20,8 @@
 ## 🚀 NASA JPL "Power of 10" Safety-Critical Code Audit
 
 ### Rule 1: Simple Control Flow
-- **Audit**: Verified linear control flow across all components (`ProfileHeroCard`, `VenturesSection`, `ExperienceTimeline`, `CompetenciesMatrix`, `NeurodiversitySection`, `ConsultingSection`, `AskSreAiModal`).
-- **Result**: No recursive calls, no circular dependencies, and all asynchronous actions (`handleAsk`, `handleSubmit`) follow linear async/await pipelines with try/catch/finally handling.
+- **Audit**: Verified linear control flow across all components (`ProfileHeroCard`, `MirrorReviewLandingSection`, `MirrorReviewPage`, `VenturesSection`, `VentureDetailPage`, `ExperienceTimeline`, `CompetenciesMatrix`, `NeurodiversitySection`, `ConsultingSection`, `SiteHeader`, `SiteFooter`).
+- **Result**: No recursive calls, no circular dependencies, and all asynchronous actions (`handleSubmit`) follow linear async/await pipelines with try/catch/finally handling.
 - **Score**: **PASSED (100%)**
 
 ### Rule 2: Fixed Loop & Iteration Bounds
@@ -35,22 +35,22 @@
 - **Score**: **PASSED (100%)**
 
 ### Rule 4: Compact Function Length
-- **Audit**: Individual helper handlers (`handleAsk`, `handleSubmit`, `handleScrollTo`) are between 15 and 45 lines of code, well under the ~60-line single-page limit.
+- **Audit**: Individual helper handlers (`handleSubmit`, `handleSelectSection`, `partitionTimelineEntries`) are between 15 and 45 lines of code, well under the ~60-line single-page limit.
 - **Result**: Sub-components are modularized into single-responsibility units under `/src/components/`.
 - **Score**: **PASSED (100%)**
 
 ### Rule 5: High Assertion & Invariant Density
-- **Audit**: Pre-condition validation guards exist on form submission (`!fullName.trim() || !email.trim() || !affiliation.trim() || !message.trim()`), AI input validation (`!questionText.trim() || loading`), and Firestore payloads.
+- **Audit**: Pre-condition validation guards exist on form submission (`!fullName.trim() || !email.trim() || !affiliation.trim() || !message.trim()`), route normalization, and Firestore payloads.
 - **Result**: Boundary conditions trapped before state mutations.
 - **Score**: **PASSED (100%)**
 
 ### Rule 6: Minimal Data Scope
-- **Audit**: State variables (`activePersona`, `isSubmitting`, `submitted`, `aiModalOpen`) are scoped to the exact component requiring them. No global window pollution.
+- **Audit**: State variables (`activePersona`, `isSubmitting`, `submitted`, `largeText`) are scoped to the exact component requiring them. No global window pollution.
 - **Result**: Clean React local state delegation with minimal prop tunneling.
 - **Score**: **PASSED (100%)**
 
 ### Rule 7: Strict Parameter & Return Value Checking
-- **Audit**: All promises and API returns (`res.json()`, `addDoc()`) are awaited and checked with explicit fallback handlers (`isFallback` flag, centralized `handleFirestoreError`).
+- **Audit**: All promises and API returns (`addDoc()`, `resolveRoute()`) are awaited or checked with explicit fallback handlers (centralized `handleFirestoreError`, safe `/` route fallback).
 - **Result**: Zero unhandled exceptions or unchecked escape hatches.
 - **Score**: **PASSED (100%)**
 
@@ -75,9 +75,9 @@
 
 | Criterion | Implementation & Safeguards | Status |
 | :--- | :--- | :--- |
-| **1. Perceivable (Contrast)** | Slate-950/900 background paired with Slate-100/200 text (>10:1 ratio, exceeds 4.5:1 minimum). `chris-reading-mode` soft-green `#E2F0D9` overlay tested for comfortable contrast with dark typography. | **COMPLIANT** |
+| **1. Perceivable (Contrast)** | Slate-950/900 background paired with Slate-100/200 text (>10:1 ratio, exceeds 4.5:1 minimum). Webpage `chris-reading-mode` overlay removed so high-contrast dark-slate Bento colors remain consistent; optional `+10%` text size toggle retained. | **COMPLIANT** |
 | **1. Perceivable (Non-Text)** | All icons paired with visible textual labels or dedicated descriptions. Avatars accompanied by real name and title headings. | **COMPLIANT** |
-| **2. Operable (Keyboard Nav)** | All persona toggles, reading mode switches, sensory settings, and modal controls are standard native `<button>` and `<a>` elements operable via `Tab`, `Enter`, and `Space`. | **COMPLIANT** |
+| **2. Operable (Keyboard Nav)** | All persona toggles, branch filter tabs, sensory settings, and navigation controls are standard native `<button>` and `<a>` elements operable via `Tab`, `Enter`, and `Space`. | **COMPLIANT** |
 | **2. Operable (Touch Targets)** | Interactive controls (buttons, links, inputs) exceed 44x44px clickable touch bounds with generous padding (`px-3.5 py-2.5`). | **COMPLIANT** |
 | **3. Understandable (Forms)** | Form inputs feature explicit text labels (`Your Full Name *`, `Email Address *`, etc.), clear placeholder guidance, and contextual error state banners. | **COMPLIANT** |
 | **4. Robust (Semantics)** | Semantic HTML structure utilized: `<header>`, `<nav>`, `<main>`, `<section>`, `<button>`, `<footer>`. Form inputs utilize appropriate `type="email"`, `type="text"`. | **COMPLIANT** |
@@ -88,23 +88,22 @@
 
 | File Path | Total Lines | Target (<500 lines) | Status |
 | :--- | :--- | :--- | :--- |
-| `/src/App.tsx` | 279 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/ProfileHeroCard.tsx` | 403 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/MirrorReviewPage.tsx` | 400 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/VentureDetailPage.tsx` | 319 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/VenturesSection.tsx` | 304 lines | < 500 lines | **OPTIMAL** |
+| `/src/App.tsx` | 246 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/MirrorReviewPage.tsx` | 375 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/ProfileHeroCard.tsx` | 360 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/VentureDetailPage.tsx` | 302 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/VenturesSection.tsx` | 287 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/ConsultingSection.tsx` | 273 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/AskSreAiModal.tsx` | 230 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/SiteHeader.tsx` | 216 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/MirrorReviewLandingSection.tsx` | 171 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/ExperienceTimeline.tsx` | 130 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/NeurodiversitySection.tsx` | 122 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/ExperienceTimeline.tsx` | 230 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/SiteHeader.tsx` | 161 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/MirrorReviewLandingSection.tsx` | 156 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/CompetenciesMatrix.tsx` | 112 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/NeurodiversitySection.tsx` | 100 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/SiteFooter.tsx` | 79 lines | < 500 lines | **OPTIMAL** |
-| `/src/types.ts` | 239 lines | < 500 lines | **OPTIMAL** |
+| `/src/types.ts` | 249 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/routing.ts` | 58 lines | < 500 lines | **OPTIMAL** |
-| `/server.ts` | 212 lines | < 500 lines | **OPTIMAL** |
-| `/tests/unit/portfolio.test.ts` | 141 lines | < 500 lines | **OPTIMAL** |
+| `/server.ts` | 55 lines | < 500 lines | **OPTIMAL** |
+| `/tests/unit/portfolio.test.ts` | 223 lines | < 500 lines | **OPTIMAL** |
 
 ---
 
@@ -112,7 +111,7 @@
 
 | Test Suite | Framework | Status | Metrics |
 | :--- | :--- | :--- | :--- |
-| `/tests/unit/portfolio.test.ts` | Vitest v5.0 | **PASSED** | 7 tests passed (100% pass rate in vitest) |
+| `/tests/unit/portfolio.test.ts` | Vitest v5.0 | **PASSED** | 11 tests passed (100% pass rate in vitest) |
 | - *Identity Invariants (Christopher Barnes & ex-Citi EQD)* | Vitest | **PASSED** | Validates 99.98% uptime, $2.5M+/day, pronouns, tagline |
 | - *ExperienceTimeline Industry Focus (No Venture Duplication)* | Vitest | **PASSED** | Validates 3 industry roles (Citi, Revature, New Harmony Cafe) without BarnesVentures duplication |
 | - *BarnesVentures 3-Branch Taxonomy, Routes & Live URLs* | Vitest | **PASSED** | Validates all 6 ventures, branches, external links, NorthWestSheds & RedLotus attribution |
@@ -120,4 +119,8 @@
 | - *MirrorReview Editorial Dataset & Privacy Boundary* | Vitest | **PASSED** | Validates 4 public PDFs, 4 essays, 3 pillars & exclusion of private contracts/invoices |
 | - *AstroNight Gaming Matrix* | Vitest | **PASSED** | Validates Hytale, Minecraft, and Chess mappings |
 | - *Dynamic Header Navigation Invariants* | Vitest | **PASSED** | Validates 7 nav items and DOM target element associations |
+| - *PDF & DOCX Reading Preference Scope* | Vitest | **PASSED** | Validates `#E2F0D9` and Georgia serif are scoped to PDF & DOCX document preferences |
+| - *Firebase Database ID Binding* | Vitest | **PASSED** | Validates Firestore SDK targets provisioned `firestoreDatabaseId` |
+| - *Back-to-Top & Scroll Progress Bounds* | Vitest | **PASSED** | Validates Overview exit threshold (`<= 88px`), subpage threshold, and bounded progress |
+| - *Revature Profile URL & PDF Resource Links* | Vitest | **PASSED** | Validates `https://app.revature.com/profile/ChrisBarnes` and all 4 Revature PDF paths |
 

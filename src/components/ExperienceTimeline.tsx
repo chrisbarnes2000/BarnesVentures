@@ -6,11 +6,64 @@ import {
   ShieldCheck,
   Calendar,
   MapPin,
-  CheckCircle2
+  CheckCircle2,
+  ExternalLink,
+  FileText
 } from 'lucide-react';
-import { WorkExperienceItem, EducationItem, VolunteerLeadershipItem } from '../types';
+import {
+  WorkExperienceItem,
+  EducationItem,
+  VolunteerLeadershipItem,
+  ExternalResourceLink
+} from '../types';
 
 const MAX_TIMELINE_ENTRIES = 20;
+const MAX_RESOURCE_LINKS = 6;
+
+interface ResourceLinksRowProps {
+  resources?: ExternalResourceLink[];
+  contextLabel: string;
+}
+
+const ResourceLinksRow: React.FC<ResourceLinksRowProps> = ({ resources, contextLabel }) => {
+  if (!Array.isArray(resources) || resources.length === 0) {
+    return null;
+  }
+
+  const boundedResources = resources.slice(0, MAX_RESOURCE_LINKS);
+
+  return (
+    <div
+      className="mt-4 pt-3.5 border-t border-slate-800/80 flex flex-wrap items-center gap-2.5"
+      aria-label={`External links and documents for ${contextLabel}`}
+    >
+      {boundedResources.map((res) => {
+        const isProfile = res.kind === 'profile';
+        return (
+          <a
+            key={`${contextLabel}-${res.url}-${res.label}`}
+            href={res.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${res.label} for ${contextLabel} (opens in new tab)`}
+            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
+              isProfile
+                ? 'bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 hover:text-sky-200 border border-sky-500/30'
+                : 'bg-slate-950/80 hover:bg-slate-800/90 text-slate-200 hover:text-white border border-slate-700/80'
+            }`}
+          >
+            {isProfile ? (
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <FileText className="w-3.5 h-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+            )}
+            <span>{res.label}</span>
+          </a>
+        );
+      })}
+    </div>
+  );
+};
 
 interface ExperienceTimelineProps {
   workExperience: WorkExperienceItem[];
@@ -25,6 +78,12 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
 }) => {
   const boundedExperience = Array.isArray(workExperience)
     ? workExperience.slice(0, MAX_TIMELINE_ENTRIES)
+    : [];
+  const boundedEducation = Array.isArray(education)
+    ? education.slice(0, MAX_TIMELINE_ENTRIES)
+    : [];
+  const boundedVolunteer = Array.isArray(volunteerLeadership)
+    ? volunteerLeadership.slice(0, MAX_TIMELINE_ENTRIES)
     : [];
 
   return (
@@ -58,7 +117,8 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
                   <h3 id={`job-role-${idx}`} className="text-lg font-bold text-slate-100">
                     {job.role}
                   </h3>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <span className="text-xs font-semibold text-emerald-400">
+                    <span className="text-slate-600 mx-1" aria-hidden="true">·</span>
                     {job.company}
                   </span>
                 </div>
@@ -77,7 +137,7 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
               {job.company.includes('Citi') && (
                 <div className="flex items-center gap-2 self-start sm:self-auto bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
                   <ShieldCheck className="w-4 h-4 text-sky-400" aria-hidden="true" />
-                  <span className="text-xs font-mono font-bold text-sky-300">99.98% UPTIME</span>
+                  <span className="text-xs font-mono font-bold text-sky-300 tabular-nums">99.98% UPTIME</span>
                 </div>
               )}
             </div>
@@ -94,6 +154,8 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
                 </li>
               ))}
             </ul>
+
+            <ResourceLinksRow resources={job.resources} contextLabel={job.company} />
           </article>
         ))}
       </div>
@@ -113,15 +175,15 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
           </div>
 
           <div className="space-y-4">
-            {education.map((edu, idx) => (
+            {boundedEducation.map((edu, idx) => (
               <div
-                key={idx}
+                key={`${edu.school}-${idx}`}
                 className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80"
               >
                 <div className="text-sm font-semibold text-slate-200">{edu.degree}</div>
                 <div className="flex items-center justify-between text-xs text-slate-400 mt-1">
                   <span>{edu.school}</span>
-                  <span className="font-mono">{edu.period}</span>
+                  <span className="font-mono tabular-nums">{edu.period}</span>
                 </div>
               </div>
             ))}
@@ -141,17 +203,23 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
           </div>
 
           <div className="space-y-4">
-            {volunteerLeadership.map((vol, idx) => (
+            {boundedVolunteer.map((vol, idx) => (
               <div
-                key={idx}
-                className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80"
+                key={`${vol.organization}-${idx}`}
+                id={`volunteer-card-${idx}`}
+                className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <div className="text-sm font-semibold text-slate-200">{vol.role}</div>
-                  <span className="text-[11px] font-mono text-slate-500">{vol.period}</span>
+                  <span className="text-xs font-mono text-slate-400 tabular-nums shrink-0">{vol.period}</span>
                 </div>
                 <div className="text-xs text-sky-400 font-medium mt-0.5">{vol.organization}</div>
                 <p className="text-xs text-slate-300 mt-1.5 leading-normal">{vol.details}</p>
+
+                <ResourceLinksRow
+                  resources={vol.resources}
+                  contextLabel={`${vol.role} at ${vol.organization}`}
+                />
               </div>
             ))}
           </div>

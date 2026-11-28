@@ -4,6 +4,17 @@
 
 ---
 
+## [2.3.0] - 2026-11-27
+### Milestone: Focused UI Streamlining, Favicon Support & Document Accessibility Clarity
+- **Ask SRE AI Retired Ahead of AidBase Integration**:
+  - Removed the interim Ask SRE AI modal and triggers across navigation, profile, MirrorReview, and venture pages in preparation for a future AidBase connection.
+- **Webpage Reading Mode Removed; PDF/DOCX Preferences Clarified**:
+  - Removed the webpage `Chris's Reading Mode` overlay toggle to preserve crisp high-contrast dark-slate Bento readability, while preserving text-size enlargement in the Accessibility & Sensory menu and clarifying that soft-green (`#E2F0D9`) / Georgia serif styling applies to PDF and DOCX documents.
+- **Portfolio Deduplication & Branding**:
+  - Consolidated founder ventures solely within `#ventures-section` (with direct dedicated pages and live external links) and added site favicon support.
+
+---
+
 ## [2.2.0] - 2026-11-27
 ### Milestone: BarnesVentures Domain Rebrand & Reviewed MirrorReview Editorial Launch
 - **BarnesVentures Brand & Domain Transition**:

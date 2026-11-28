@@ -289,88 +289,6 @@ td {
   border-radius: 16px !important;
 }
 
-/* Christopher Barnes's Custom Dyslexia Reading Theme Preference */
-.chris-reading-mode {
-  background-color: #E2F0D9 !important; /* soft light green background */
-  color: #1E293B !important; /* deep slate text for high legibility */
-}
-
-.chris-reading-mode * {
-  font-family: 'Georgia', 'Times New Roman', serif !important;
-}
-
-.chris-reading-mode .bento-card, 
-.chris-reading-mode .bg-slate-900, 
-.chris-reading-mode .bg-slate-900\/80, 
-.chris-reading-mode .bg-slate-900\/60,
-.chris-reading-mode div[class*="bg-slate-900"] {
-  background-color: #F2F8EE !important; /* even softer light green for cards */
-  color: #1E293B !important;
-  border-color: #C5E0B4 !important;
-}
-
-.chris-reading-mode text, 
-.chris-reading-mode span, 
-.chris-reading-mode p, 
-.chris-reading-mode li,
-.chris-reading-mode h1, 
-.chris-reading-mode h2, 
-.chris-reading-mode h3, 
-.chris-reading-mode h4, 
-.chris-reading-mode h5, 
-.chris-reading-mode h6 {
-  color: #1E293B !important;
-}
-
-.chris-reading-mode button {
-  background-color: #A9D18E !important;
-  color: #1E293B !important;
-  border: 1px solid #70AD47 !important;
-}
-
-.chris-reading-mode button:hover {
-  background-color: #89BD6E !important;
-}
-
-.chris-reading-mode input, 
-.chris-reading-mode select, 
-.chris-reading-mode textarea {
-  background-color: #FFFFFF !important;
-  color: #1E293B !important;
-  border: 1px solid #C5E0B4 !important;
-}
-
-.chris-reading-mode .text-slate-400,
-.chris-reading-mode .text-gray-400 {
-  color: #3B5334 !important;
-}
-
-.chris-reading-mode a:not([class*="bg-sky-"]):not([class*="bg-slate-800"]):not([class*="bg-slate-900"]) {
-  color: #0F4C81 !important;
-  text-decoration: underline;
-}
-
-.chris-reading-mode a[class*="bg-sky-"] {
-  background-color: #70AD47 !important;
-  color: #0F172A !important;
-  border: 1px solid #4E7F30 !important;
-}
-
-.chris-reading-mode a[class*="bg-slate-800"],
-.chris-reading-mode a[class*="bg-slate-900"],
-.chris-reading-mode a[class*="bg-slate-950"] {
-  background-color: #D7E8CD !important;
-  color: #1E293B !important;
-  border-color: #9CC287 !important;
-}
-
-.chris-reading-mode code {
-  background-color: #D7E8CD !important;
-  color: #1E293B !important;
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
-}
-
 /* ==========================================================================
    DYNAMIC TEXT ACCESSIBILITY SIZE overrides
    ========================================================================== */
@@ -419,6 +337,95 @@ td {
   font-size: 0.95rem !important;
 }
 
+/* ==========================================================================
+   DOWNWARD ARCHITECTURAL PAGE FLOW BACKGROUND
+   ========================================================================== */
+.portfolio-page-canvas {
+  background: linear-gradient(
+    180deg,
+    #070d1a 0%,
+    #0c1629 22%,
+    #0f172a 50%,
+    #0a1525 78%,
+    #060b15 100%
+  );
+}
 
+.portfolio-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+}
 
+.portfolio-downward-channel {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.02) 32%,
+    rgba(56, 189, 248, 0.055) 50%,
+    rgba(56, 189, 248, 0.02) 68%,
+    transparent 100%
+  );
+}
 
+.portfolio-center-spine {
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.5) 0%,
+    rgba(56, 189, 248, 0.22) 35%,
+    rgba(16, 185, 129, 0.24) 70%,
+    rgba(56, 189, 248, 0.35) 100%
+  );
+}
+
+.portfolio-side-rail {
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0) 0%,
+    rgba(51, 65, 85, 0.35) 15%,
+    rgba(51, 65, 85, 0.3) 85%,
+    rgba(16, 185, 129, 0) 100%
+  );
+}
+
+@keyframes portfolioFlowDown {
+  0% {
+    transform: translateY(-14rem);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.portfolio-flow-streak {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.75) 55%,
+    rgba(16, 185, 129, 0.85) 100%
+  );
+  animation: portfolioFlowDown 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-flow-streak {
+    animation: none;
+    transform: translateY(12rem);
+    opacity: 0.45;
+  }
+}

@@ -30,12 +30,12 @@ export const ConsultingSection: React.FC = () => {
 
     try {
       // Direct Firestore persistence into vetted_requests matching firestore.rules
-      const fullMessage = `[Topic: ${selectedTopic}]\n\n${message.trim()}`;
+      const fullMessage = `[Topic: ${selectedTopic}]\n\n${message.trim()}`.slice(0, 2000);
       
       const payload = {
-        fullName: fullName.trim(),
-        email: email.trim().toLowerCase(),
-        affiliation: affiliation.trim(),
+        fullName: fullName.trim().slice(0, 128),
+        email: email.trim().toLowerCase().slice(0, 128),
+        affiliation: affiliation.trim().slice(0, 128),
         message: fullMessage,
         status: 'PENDING',
         linkSent: false,
@@ -173,6 +173,7 @@ export const ConsultingSection: React.FC = () => {
                     id="consulting-full-name"
                     type="text"
                     required
+                    maxLength={128}
                     aria-required="true"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
@@ -189,6 +190,7 @@ export const ConsultingSection: React.FC = () => {
                     id="consulting-email"
                     type="email"
                     required
+                    maxLength={128}
                     aria-required="true"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -207,6 +209,7 @@ export const ConsultingSection: React.FC = () => {
                     id="consulting-affiliation"
                     type="text"
                     required
+                    maxLength={128}
                     aria-required="true"
                     value={affiliation}
                     onChange={(e) => setAffiliation(e.target.value)}
@@ -240,6 +243,7 @@ export const ConsultingSection: React.FC = () => {
                 <textarea
                   id="consulting-message"
                   required
+                  maxLength={1900}
                   aria-required="true"
                   rows={4}
                   value={message}
