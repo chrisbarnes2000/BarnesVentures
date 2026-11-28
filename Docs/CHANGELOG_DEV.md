@@ -4,6 +4,26 @@
 
 ---
 
+## [2.2.2] - 2026-11-27
+### Deduplicated Founder Ventures From Resume Section (`ExperienceTimeline.tsx`, `mockData.ts`)
+- **Resume Section Streamlining (`src/data/mockData.ts`, `src/components/ExperienceTimeline.tsx`)**:
+  - Removed the 6 `BarnesVentures` entries from `cvDetails.workExperience` so founder ventures are featured once in `#ventures-section` (with direct dedicated-page routes and live external links) rather than duplicated below.
+  - Kept `#experience-section` focused on industry employment history (`Citi (via Revature)`, `Revature`, and `New Harmony Cafe`) and simplified `ExperienceTimeline.tsx` accordingly.
+- **Automated Test Verification (`tests/unit/portfolio.test.ts`)**:
+  - Updated test assertion verifying `workExperience` holds the 3 industry roles without duplicating `BarnesVentures` entries.
+
+---
+
+## [2.2.1] - 2026-11-27
+### Merged BarnesVentures Parent Card & Venture Sub-Cards (`ExperienceTimeline.tsx`)
+- **Timeline Refactor (`src/components/ExperienceTimeline.tsx`)**:
+  - Replaced 6 separate `BarnesVentures` top-level cards (`job-card-2`..`job-card-7`) with a single parent `BarnesVentures` card (`#job-card-barnesventures`) displaying one unified `BarnesVentures` badge and a responsive 2-column grid of nested venture sub-cards (`#job-card-2`..`#job-card-7`).
+  - Added bounded deterministic helper `partitionTimelineEntries` (`MAX_TIMELINE_ENTRIES = 30`) and `extractVentureSubTitle`, keeping Citi (`#job-card-0`), Revature (`#job-card-1`), and New Harmony Cafe (`#job-card-8`) as standalone timeline cards.
+- **Automated Test Verification (`tests/unit/portfolio.test.ts`)**:
+  - Added Vitest assertion validating `[single, single, barnes-ventures-group(6), single]` partitioning and sub-title extraction.
+
+---
+
 ## [2.2.0] - 2026-11-27
 ### BarnesVentures Rebrand, ExperienceTimeline Focus Updates & Reviewed MirrorReview Alignment
 - **Domain & Brand Rebrand (`SiteHeader.tsx`, `SiteFooter.tsx`, `MirrorReviewPage.tsx`, `mirrorReviewData.ts`, `index.html`, `package.json`, `server.ts`, Docs)**:

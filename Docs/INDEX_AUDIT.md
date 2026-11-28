@@ -114,7 +114,7 @@
 | :--- | :--- | :--- | :--- |
 | `/tests/unit/portfolio.test.ts` | Vitest v5.0 | **PASSED** | 7 tests passed (100% pass rate in vitest) |
 | - *Identity Invariants (Christopher Barnes & ex-Citi EQD)* | Vitest | **PASSED** | Validates 99.98% uptime, $2.5M+/day, pronouns, tagline |
-| - *ExperienceTimeline Alignment (job-card-2..5 & All 6 Ventures)* | Vitest | **PASSED** | Validates Revature Associate DevOps, BarnesVentures timeline roles & zero StrayStrom leaks |
+| - *ExperienceTimeline Industry Focus (No Venture Duplication)* | Vitest | **PASSED** | Validates 3 industry roles (Citi, Revature, New Harmony Cafe) without BarnesVentures duplication |
 | - *BarnesVentures 3-Branch Taxonomy, Routes & Live URLs* | Vitest | **PASSED** | Validates all 6 ventures, branches, external links, NorthWestSheds & RedLotus attribution |
 | - *Deterministic SPA Route Resolver & Slug Normalizer* | Vitest | **PASSED** | Validates `/`, `/mirror-review`, all 6 `/<Venture>` routes & fallback |
 | - *MirrorReview Editorial Dataset & Privacy Boundary* | Vitest | **PASSED** | Validates 4 public PDFs, 4 essays, 3 pillars & exclusion of private contracts/invoices |

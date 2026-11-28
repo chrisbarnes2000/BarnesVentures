@@ -15,18 +15,16 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
     expect(astroNightProfile.cvDetails.workExperience[0].bullets.some(b => b.includes('$2.5M+/day'))).toBe(true);
   });
 
-  it('aligns ExperienceTimeline job-card-2..5 and all six BarnesVentures roles with MirrorReview coverage', () => {
+  it('keeps ExperienceTimeline focused on industry roles without duplicating BarnesVentures founder ventures', () => {
     const work = astroNightProfile.cvDetails.workExperience;
+    expect(work.length).toBe(3);
+    expect(work[0].company).toContain('Citi');
     expect(work[1].role).toBe('Associate DevOps Engineer');
-    expect(work[2].company).toContain('RapportVerse');
-    expect(work[3].company).toContain('Ascend ATS');
-    expect(work[4].company).toContain('Mentra Collective');
-    expect(work[5].company).toContain('ODEN Nexus');
-    expect(work[6].company).toContain('MiniBarnMaster');
-    expect(work[7].company).toContain('LifeCreatesArt');
+    expect(work[2].company).toBe('New Harmony Cafe');
 
     const serializedWork = JSON.stringify(work).toLowerCase();
     expect(serializedWork).not.toContain('straystrom');
+    expect(serializedWork).not.toContain('barnesventures');
   });
 
   it('verifies all 6 ventures exist with three-branch taxonomy, pre-revenue posture, routes, and external links', () => {
