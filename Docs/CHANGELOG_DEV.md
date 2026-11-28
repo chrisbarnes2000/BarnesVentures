@@ -4,6 +4,15 @@
 
 ---
 
+## [2.4.1] - 2026-11-27
+### MirrorReview PDF Preview Fit-to-Height & Resizable Window Height (`MirrorReviewPdfViewer.tsx`, `MirrorReviewPage.tsx`)
+- **PDF Fit Mode & Resizable Height (`src/components/MirrorReviewPdfViewer.tsx`, `src/components/MirrorReviewPage.tsx`)**:
+  - Extracted `MirrorReviewPdfViewer` (125 lines, keeping `MirrorReviewPage.tsx` at 411 lines) for the `#mr-editorial-pdfs` embed frame (`div:nth-of-type(4) > iframe`).
+  - Defaulted the preview iframe URL to `#page=1&view=FitV` (**Fit Height**) and added segmented toolbar toggles for **Fit Height (`FitV`)**, **Fit Page (`Fit`)**, and **Fit Width (`FitH`)**, with keyed iframe remounting on fit-mode/document transitions so browser PDF viewers apply the selected fit immediately.
+  - Increased the default preview height from `520px` to `76vh` (`min-h-[680px]`), added height presets (**`520px`**, **`76vh`**, **`92vh`**), and enabled vertical drag-resizing (`resize-y`, `min-h-[420px] max-h-[1200px]`) directly on the iframe.
+
+---
+
 ## [2.4.0] - 2026-11-27
 ### MirrorReview B2B Deal, Editorial Drafting & Final Release Hub + Firebase/GCP & Vemetric Analytics
 - **MirrorReview Dedicated Page Refocus (`src/components/MirrorReviewPage.tsx`, `src/data/mirrorReviewData.ts`, `src/types.ts`)**:

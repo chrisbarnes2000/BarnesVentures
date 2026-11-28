@@ -38,6 +38,7 @@
     │   ├── ProfileHeroCard.tsx            # Centerpiece profile card with #astronight-profile-card
     │   ├── MirrorReviewLandingSection.tsx # Dedicated MirrorReview 2026 landing spotlight
     │   ├── MirrorReviewPage.tsx           # Dedicated /mirror-review B2B deal, drafting, proof & release hub
+    │   ├── MirrorReviewPdfViewer.tsx      # Resizable Fit-to-Height PDF proof viewer & zoom/height controls
     │   ├── MirrorReviewTextArchive.tsx    # Text-only MirrorReview draft/final output reader & downloader
     │   ├── VenturesSection.tsx            # Barnes Ventures 3-branch showcase & external links
     │   ├── VentureDetailPage.tsx          # Dedicated /<VentureSlug> monograph & launch pages

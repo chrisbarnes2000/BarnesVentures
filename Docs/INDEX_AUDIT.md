@@ -12,7 +12,7 @@
 | **WCAG 2.1 / 2.2 Accessibility** | Level AA Compliance | **PASSED** | Contrast >= 4.5:1, Full Keyboard Nav, ARIA-ready |
 | **TypeScript / Type Safety** | Zero Errors (`tsc --noEmit`) | **PASSED** | 0 Errors, 0 Compiler Warnings |
 | **Build & Bundle Integrity** | `npm run build` Clean Bundle | **PASSED** | Clean Vite build, bundled CommonJS server |
-| **Modularity & File Limits** | All files < 500 lines | **PASSED** | Max component size 451 lines (< 500) |
+| **Modularity & File Limits** | All files < 500 lines | **PASSED** | Max component size 411 lines (< 500) |
 | **Firebase Security Rules** | Attribute-based access | **PASSED** | Validated against `firestore.rules` |
 
 ---
@@ -88,7 +88,7 @@
 
 | File Path | Total Lines | Target (<500 lines) | Status |
 | :--- | :--- | :--- | :--- |
-| `/src/components/MirrorReviewPage.tsx` | 451 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/MirrorReviewPage.tsx` | 411 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/ProfileHeroCard.tsx` | 360 lines | < 500 lines | **OPTIMAL** |
 | `/src/types.ts` | 311 lines | < 500 lines | **OPTIMAL** |
 | `/src/App.tsx` | 302 lines | < 500 lines | **OPTIMAL** |
@@ -99,6 +99,7 @@
 | `/src/components/SiteHeader.tsx` | 161 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewLandingSection.tsx` | 156 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewTextArchive.tsx` | 144 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/MirrorReviewPdfViewer.tsx` | 125 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/CompetenciesMatrix.tsx` | 112 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/NeurodiversitySection.tsx` | 100 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/firebase.ts` | 90 lines | < 500 lines | **OPTIMAL** |
