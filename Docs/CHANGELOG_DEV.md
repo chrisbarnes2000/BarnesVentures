@@ -1,6 +1,41 @@
-# StrayStromStudios Developer Changelog (`CHANGELOG_DEV.md`)
+# BarnesVentures Developer Changelog (`CHANGELOG_DEV.md`)
 
 *High-Frequency Engineering Log — Updated on Every Single Work Turn / Task Completion*
+
+---
+
+## [2.2.0] - 2026-11-27
+### BarnesVentures Rebrand, ExperienceTimeline Focus Updates & Reviewed MirrorReview Alignment
+- **Domain & Brand Rebrand (`SiteHeader.tsx`, `SiteFooter.tsx`, `MirrorReviewPage.tsx`, `mirrorReviewData.ts`, `index.html`, `package.json`, `server.ts`, Docs)**:
+  - Replaced all public `StrayStromStudios` and `StrayStrom` references with `BarnesVentures` (`BarnesVentures.site`), updated header emblem (`SS` -> `BV`), updated `index.html` `<title>`/`og:title`, and updated `package.json` (`barnesventures` `v2.2.0`).
+  - Preserved `metadata.json` `"name"` and `firebase-applet-config.json` `"projectId": "straystromstudios"` per platform/Firebase resource constraints.
+- **Focused Experience Timeline & Portfolio Coverage (`src/data/mockData.ts`, `src/components/ExperienceTimeline.tsx`, `src/data/founder_ventures.json`)**:
+  - Updated `workExperience[0]` (Citi Equity Derivatives Pricing Application SME, <5s feed failover, five-whys RCAs) and `workExperience[1]` (Revature `Associate DevOps Engineer`).
+  - Updated focused `job-card-2..5` (`RapportVerse`, `Ascend ATS`, `Mentra Collective`, `ODEN Nexus`) under the `BarnesVentures` umbrella with MirrorReview-reviewed architectural specifics (Universal Trust Equation, Dobby Border, Privacy Cloak, Material Shift Engine, Three-Tier Prompt Matrix, bounded Monte Carlo, Chris Reading Mode, Guardian write-time validation, Investigative Breadcrumbs, BYOK, RedLotus `OdenSystem.com` attribution), and added `MiniBarnMaster` (under parent brand `NorthWestSheds` / `https://nwsheds.com/`) and `LifeCreatesArt` at indices 6–7.
+- **Reviewed MirrorReview Editorial Integration (`src/data/mirrorReviewData.ts`, `src/components/MirrorReviewPage.tsx`)**:
+  - Integrated `/assets/aistudio/MR_Cover_Story_Christopher_Barnes_-_Reviewed_ea23996b.pdf` and `/assets/aistudio/MR_CXO_Article__Christopher_Barnes_-_Reviewed_ee03dae3.pdf` into `mirrorReviewFeature.documents` (4 public editorial proofs total) and expanded `essays` to 4 sections matching the reviewed CXO article (*Seeing Around Corners*, *AI Resilience: An Amplifier, Not a Replacement*, *Designing for Resilience From Day One*, *Observability & A Systems Mindset*).
+- **Automated Tests & Governance (`tests/unit/portfolio.test.ts`, `Docs/INDEX_AUDIT.md`)**:
+  - Expanded Vitest invariants to 7 tests validating `workExperience` alignment, `NorthWestSheds` secondary link, 4 editorial proofs, and zero `StrayStrom` leaks across public data modules.
+
+---
+
+## [2.1.0] - 2026-11-24
+### Barnes Ventures Three-Branch Expansion, Dedicated Routes & MirrorReview Editorial Hub
+- **Deterministic SPA Routing (`src/utils/routing.ts`, `src/App.tsx`, `src/components/SiteHeader.tsx`, `src/components/SiteFooter.tsx`)**:
+  - Extracted `SiteHeader` (216 lines) and `SiteFooter` (79 lines) to bring `src/App.tsx` down to 279 lines (under 500-line Power of 10 limit).
+  - Implemented bounded History API route resolution (`resolveRoute`, `getCanonicalPath`, `normalizePathname`) supporting `/`, `/mirror-review`, `/RapportVerse`, `/Ascend-ATS`, `/Mentra-Collective`, `/MiniBarnMaster`, `/LifeCreatesArt`, and `/OdenNexus` with `popstate` cleanup and focus restoration on `<main>`.
+  - Added `MirrorReview` (`#mirror-review-section`) to `NAV_SECTIONS` (7 items total) with scrollspy and active-route highlighting.
+- **Barnes Ventures Three-Branch Taxonomy & Dedicated Pages (`src/data/founder_ventures.json`, `src/components/VenturesSection.tsx`, `src/components/VentureDetailPage.tsx`)**:
+  - Updated all 6 ventures with `branch` (`neurodiverse-support`, `family-ventures`, `legal-educational`), `stage` (pre-revenue / open-beta / open-source community edition), `routePath`, `liveUrl`, and editorial problem/DevOps/lesson narratives.
+  - Added live links (`https://Rapprt.space/`, `https://ascend-ats.ai.studio/`, `https://mentra-collective.ai.studio/`, `https://minibarnmaster.ai.studio/`, `https://lifecreatesart.ai.studio/`, `https://oden-nexus.ai.studio/`) plus `https://odensystem.com/` and RedLotus (`Artistic_Guide3656`) attribution on ODEN Nexus.
+- **MirrorReview 2026 Landing Section & Editorial Hub (`src/data/mirrorReviewData.ts`, `src/components/MirrorReviewLandingSection.tsx`, `src/components/MirrorReviewPage.tsx`)**:
+  - Built dedicated `#mirror-review-section` on `/` and `/mirror-review` editorial hub featuring public editorial PDF previews (Cover Page, Cover Story Spread, and Barnes Ventures Feature—strictly excluding private contract/invoice/email files), Common Thread pillar mapping, and three Executive Thought Leadership essays.
+- **Reading Mode & AI Context (`src/index.css`, `server.ts`)**:
+  - Enhanced `.chris-reading-mode` contrast rules for inline links, CTA links, and `<code>` blocks.
+  - Updated `/api/gemini/consult` system prompt and fallback responses with MirrorReview 2026 and Barnes Ventures details.
+- **Verification**:
+  - `npm test`: 6/6 Vitest unit tests passed.
+  - `npm run lint` (`tsc --noEmit`) & `compile_applet`: verified zero errors/warnings.
 
 ---
 
@@ -148,8 +183,8 @@
 ---
 
 ## [2.0.0] - 2026-09-15 20:15:00 UTC
-### Initial StrayStromStudios Portfolio Architecture
-- **Root Pivot**: Refactored application into StrayStromStudios for Christopher (Chris) Barnes (**AstroNight**).
+### Initial Portfolio Architecture (now BarnesVentures)
+- **Root Pivot**: Refactored application into the official engineering portfolio for Christopher (Chris) Barnes (**AstroNight**), now unified under BarnesVentures.
 - **Core Components Created**:
   - `src/components/ProfileHeroCard.tsx`: Centered `#astronight-profile-card` with instant toggle between AstroNight SME and Christopher Barnes SRE.
   - `src/components/VenturesSection.tsx`: Showcased RapportVerse, Ascend ATS, Mentra Collective, and New Harmony Cafe.

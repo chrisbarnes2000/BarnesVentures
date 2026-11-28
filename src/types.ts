@@ -79,6 +79,11 @@ export interface FounderProfile {
   };
 }
 
+export type VentureBranch =
+  | 'neurodiverse-support'
+  | 'family-ventures'
+  | 'legal-educational';
+
 export interface VentureArchitecturalContribution {
   feature: string;
   description: string;
@@ -86,13 +91,26 @@ export interface VentureArchitecturalContribution {
 
 export interface FoundingVenture {
   project: string;
+  slug: string;
   founder: string;
   client?: string;
+  attribution?: string;
+  branch: VentureBranch;
+  branchLabel: string;
   category?: 'flagship' | 'investigative' | 'climate' | 'fine-art';
+  pillar: string;
   dates?: string;
+  stage: string;
+  routePath: string;
+  liveUrl: string;
+  secondaryUrl?: string;
+  secondaryLabel?: string;
   tagline: string;
   role: string;
   mission: string;
+  problemSummary: string;
+  devopsRoleSummary: string;
+  systemsLesson: string;
   technologies: {
     frontend: string[];
     backend: string[];
@@ -108,6 +126,57 @@ export interface FoundingVenture {
   };
   demoUrl?: string;
   repoUrl?: string;
+}
+
+export interface MirrorReviewDocument {
+  id: 'cover-page' | 'cover-story' | 'cxo-article' | 'portfolio-feature';
+  title: string;
+  subtitle: string;
+  pdfPath: string;
+  pageCountLabel: string;
+  description: string;
+}
+
+export interface MirrorReviewMetric {
+  value: string;
+  label: string;
+  context: string;
+}
+
+export interface MirrorReviewPillar {
+  id: 'fintech' | 'climate-tech' | 'legal-tech';
+  title: string;
+  failureDefinition: string;
+  resilienceStrategy: string;
+  ventures: string[];
+}
+
+export interface ThoughtLeadershipEssay {
+  id: string;
+  indexLabel: string;
+  title: string;
+  leadQuote: string;
+  paragraphs: string[];
+}
+
+export interface MirrorReviewFeatureData {
+  publicationName: string;
+  publicationUrl: string;
+  editionTitle: string;
+  coverHeadline: string;
+  coverSubheadline: string;
+  entityName: string;
+  entityNote: string;
+  location: string;
+  targetRelease: string;
+  commonThreadQuote: string;
+  commonThreadParagraphs: string[];
+  closingAdviceQuote: string;
+  pullQuotes: Array<{ quote: string; context: string }>;
+  metrics: MirrorReviewMetric[];
+  pillars: MirrorReviewPillar[];
+  essays: ThoughtLeadershipEssay[];
+  documents: MirrorReviewDocument[];
 }
 
 export interface ConsultingInquiry {

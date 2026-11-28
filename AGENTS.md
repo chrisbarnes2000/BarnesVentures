@@ -1,4 +1,4 @@
-# AGENTS.md — Project Instructions & Agent Workflow (StrayStromStudios)
+# AGENTS.md — Project Instructions & Agent Workflow (BarnesVentures)
 
 ## ROLE
 Senior Software Architect (Strategy Mode) & Safety-Critical Engineering Lead

@@ -19,15 +19,15 @@ export const astroNightProfile: FounderProfile = {
   location: "Bonney Lake, WA (Remote/Hybrid)",
   bio: "AstroNight is my gaming, YouTube, and Discord creator tag — dedicated to deep tactical gameplay, procedural sandboxes, and strategic community exploration across Hytale, Minecraft, and Chess.",
   experience: [
-    "Citi Group - Application Support Analyst (Equity Derivatives)",
-    "Revature - Software Engineer (DevOps Lead)",
+    "Citi Group - Application Support Analyst & Pricing SME (Equity Derivatives)",
+    "Revature - Associate DevOps Engineer",
     "FIRST Robotics Mentor - Graham Kapowsin High School",
-    "RapportVerse - Founder & Lead Architect",
-    "Ascend ATS - Founder & Lead Architect",
-    "Mentra Collective - Founder & Lead SRE",
-    "ODEN Nexus - Founder & Lead Architect",
-    "MiniBarnMaster - Full-Stack Architect & Lead SRE",
-    "LifeCreatesArt - Full-Stack Architect & Lead Engineer"
+    "BarnesVentures / RapportVerse - Founder & Systems Architect",
+    "BarnesVentures / Ascend ATS - Founder & Lead Architect",
+    "BarnesVentures / Mentra Collective - Founder & Lead SRE",
+    "BarnesVentures / ODEN Nexus - Founder & Lead Architect",
+    "BarnesVentures / MiniBarnMaster - Founder & Lead SRE (NorthWestSheds)",
+    "BarnesVentures / LifeCreatesArt - Full-Stack Architect & Lead Engineer"
   ],
   gamingProfile: {
     tag: "AstroNight",
@@ -118,72 +118,94 @@ export const astroNightProfile: FounderProfile = {
     },
     workExperience: [
       {
-        role: "Application Support Analyst - Equity Derivatives",
+        role: "Application Support Analyst & Pricing SME - Equity Derivatives",
         company: "Citi (via Revature)",
         location: "New York, NY (Hybrid / Remote)",
         period: "Dec 2022 – Oct 2024",
         bullets: [
-          "Extreme Reliability: Maintained 99.98% system availability for equity derivatives trading desks processing $2.5M+/day in transaction volume.",
-          "High-Pressure Incident Triage: Resolved 95% of critical production incidents within strict 15-minute SLAs, preventing catastrophic trade execution delays.",
-          "Global Follow-The-Sun Handover: Redesigned cross-regional operational workflows across APAC, EMEA, and NAM desks, slashing mean time to resolution (MTTR) by 30%.",
-          "Root Cause Analysis & Vulnerability Remediation: Conducted deep-dive RCAs to address systemic failure modes, reducing repeat incidents by 60% and downtime by 80%.",
-          "Team Scalability & Documentation: Authored comprehensive operational playbooks and guided onboarding, reducing new engineer ramp-up time by 70%.",
+          "Extreme Reliability & Pricing SME: Served as Subject Matter Expert supporting Citi's equity derivatives pricing application, maintaining 99.98% system availability across trading desks processing $2.5M+/day.",
+          "High-Pressure Incident Triage: Resolved 95% of critical production incidents within strict 15-minute SLAs and executed automated third-party feed failover in under five seconds.",
+          "Global Follow-The-Sun Handover: Redesigned cross-regional operational workflows across APAC, EMEA, and NAM desks, slashing mean time to resolution (MTTR) by 30% and lifting team productivity by 30%.",
+          "Root Cause Analysis & Vulnerability Remediation: Conducted five-whys RCAs and fault-injection drills to address systemic failure modes, reducing repeat incidents by 60% and downtime by 80%.",
+          "Team Scalability & Documentation: Authored standardized operational playbooks and onboarding documentation, reducing new engineer ramp-up time by 70%.",
           "Automation & Data Integrity: Engineered Python validation scripts and SQL audit pipelines, increasing trade flow accuracy by 25% and automating ServiceNow SLA reporting (+85% compliance transparency)."
         ]
       },
       {
-        role: "Software Engineer - DevOps Lead",
-        company: "Revature Projects",
+        role: "Associate DevOps Engineer",
+        company: "Revature",
         location: "Remote",
         period: "Jun 2022 – Oct 2024",
         bullets: [
-          "CI/CD Transformation: Architected Jenkins, GitHub Actions, and Docker pipelines that increased deployment cadence by 75% with 99.9% uptime for automated blue-green releases.",
-          "Infrastructure as Code (IaC): Authored reusable Terraform configurations and Kubernetes cluster definitions, speeding up multi-region environment provisioning by 35%.",
-          "Observability & Proactive Telemetry: Deployed unified Grafana, Prometheus, and Loki monitoring stacks, cutting overall application downtime by 80% through predictive anomaly alerts."
+          "CI/CD Transformation: Architected Jenkins, GitHub Actions, and Docker pipelines for financial-sector engagements, increasing deployment frequency by 75% at 99.9% pipeline uptime.",
+          "Infrastructure as Code (IaC): Authored reusable Terraform configurations and Kubernetes cluster definitions, cutting multi-region infrastructure setup time by 35%.",
+          "Observability & Proactive Telemetry: Deployed unified Grafana, Prometheus, and Splunk/Loki monitoring stacks, reducing application downtime by 80% through predictive anomaly alerts."
         ]
       },
       {
-        role: "Founder & Lead Architect",
-        company: "RapportVerse",
+        role: "Founder & Systems Architect",
+        company: "BarnesVentures · RapportVerse (Rapprt.Space)",
         location: "Bonney Lake, WA",
         period: "Jun 2025 – Present",
         bullets: [
-          "Built a next-generation professional networking platform re-centering authentic connection and multi-modal rapport without corporate algorithmic distortion.",
-          "Visualized unseen communication patterns, relational topology, and trust metrics through interactive graph visualizers.",
-          "Architected zero-exposure privacy protocols and verifiable credential badges."
+          "Architected a visual-first relationship intelligence platform replacing transactional feed fatigue with interactive D3 Force, Radar Orbits, Tree, and List topologies.",
+          "Combined David Maister's Universal Trust Equation and Double Empathy communication frameworks inside a React/Express architecture where trust math stays deterministic.",
+          "Enforced an adapted NASA JPL 'Power of 10' safety standard, ITIL v4 release governance, per-user Firestore isolation, GDPR Consent Mode v2 default-denied telemetry, WCAG 2.1/2.2 AA accessibility, and the 'Dobby Border' cognitive-boundary principle."
         ]
       },
       {
         role: "Founder & Lead Architect",
-        company: "Ascend ATS",
+        company: "BarnesVentures · Ascend ATS",
         location: "Bonney Lake, WA",
         period: "2025 – Present",
         bullets: [
-          "Designed an inclusive, privacy-first applicant tracking system combining deterministic skill verification with comprehensive identity security.",
-          "Pioneered granular PII redaction and an end-to-end neurodivergent accommodations request portal.",
-          "Engineered real-time, non-blocking Cloud Firestore synchronizers and structured resume parsing."
+          "Engineered a safety-critical, privacy-first applicant tracking system and companion browser extension supporting LinkedIn, Indeed, GovernmentJobs, Workday, Greenhouse, Lever, and Glassdoor.",
+          "Built a four-level Privacy Cloak for candidate PII redaction, duplicate detection, and a Material Shift Engine flagging post-application changes to compensation or job scope.",
+          "Implemented a Three-Tier Prompt Matrix pairing deterministic local heuristic skills-matching with optional Gemini semantic taxonomy and automated hiring-workflow test coverage."
         ]
       },
       {
         role: "Founder & Lead SRE",
-        company: "Mentra Collective",
+        company: "BarnesVentures · Mentra Collective",
         location: "Bonney Lake, WA",
         period: "2025 – Present",
         bullets: [
-          "Architected an accessible quantitative options modeling terminal and simulation suite.",
-          "Decoupled Black-Scholes calculation pipelines from active UI frames to ensure smooth 60fps telemetry rendering.",
-          "Implemented attribute-based Cloud Firestore access controls and secure server-side Gemini API proxies."
+          "Built a modular quantitative finance and equity derivatives education platform featuring a simulated portfolio mirror, real-time Black-Scholes options visualizer, ESG index, and Investment Pods.",
+          "Enforced strict client-versus-server data isolation, fixed Monte Carlo iteration limits, deterministic input clamping, and isolated mathematical solvers so malformed inputs never destabilize UI frames.",
+          "Embedded WCAG 2.1/2.2 AA compliance and a soft-green 'Chris Reading Mode' (#E2F0D9) so learners build quantitative confidence without live capital risk."
         ]
       },
       {
         role: "Founder & Lead Architect",
-        company: "ODEN Nexus",
+        company: "BarnesVentures · ODEN Nexus (Community Edition)",
         location: "Bonney Lake, WA",
         period: "2025 – Present",
         bullets: [
-          "Architected unified investigative graph mapping terminal for journalists, researchers, and forensic analysts.",
-          "Integrated D3-Force physics graph engines with React-Konva GPU acceleration for 10,000+ relational nodes.",
-          "Built automated public records request and FOIA discovery workflow managers."
+          "Developed as a spin-off and enhancement of an open-source evidence-mapping system and methodology shared by RedLotus (Artistic_Guide3656, OdenSystem.com), tracing institutional actors, timelines, and missing mandated records.",
+          "Architected a local-first stack with Guardian write-time validation middleware that detects orphaned graph connections and missing parent nodes, surfacing them as auditable 'Investigative Breadcrumbs.'",
+          "Integrated bring-your-own-key (BYOK) encryption, automated FOIA drafting, one-click PII/entity redaction, ITIL v4 change gates, and a low-glare 'Sensory Calm' WCAG 2.1/2.2 AA interface."
+        ]
+      },
+      {
+        role: "Founder & Lead SRE",
+        company: "BarnesVentures · MiniBarnMaster (NorthWestSheds)",
+        location: "Lake Tapps, WA",
+        period: "2024 – Present",
+        bullets: [
+          "Architected a weather-resilient custom shed, barn, and 2V/3V/4V geodesic dome design platform operating under parent brand NorthWestSheds (NWSheds.com) alongside primary designer and builder Aaron Barnes.",
+          "Transitioned climate guidance to a deterministic Washington State and Pierce County engineering guide accounting for 50 lbs/sq ft snow loads and prolonged coastal moisture.",
+          "Built self-healing Cloud Storage registries, role-isolated Firestore rules, and automated upstream image failover on Next.js 15 and Firebase."
+        ]
+      },
+      {
+        role: "Full-Stack Architect & Lead Engineer",
+        company: "BarnesVentures · LifeCreatesArt",
+        location: "Bonney Lake, WA",
+        period: "2024 – Present",
+        bullets: [
+          "Engineered an independent fine-art portfolio, print-inquiry, and cloud archive platform for Pacific Northwest artist Tina Croft Barnes after spinning out from the MiniBarnMaster codebase.",
+          "Built a Next.js 15, React 19, and TypeScript media pipeline converting iPhone HEIC images to JPEG in-browser and applying HTML5 Canvas compression to cut payloads by over 60%.",
+          "Implemented fault-tolerant batch upload isolation, self-healing Firestore asset reconciliation, and a 'Quick Steps for Mom' workflow using WCAG AA non-blocking dialogs."
         ]
       },
       {

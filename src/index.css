@@ -345,6 +345,32 @@ td {
   color: #3B5334 !important;
 }
 
+.chris-reading-mode a:not([class*="bg-sky-"]):not([class*="bg-slate-800"]):not([class*="bg-slate-900"]) {
+  color: #0F4C81 !important;
+  text-decoration: underline;
+}
+
+.chris-reading-mode a[class*="bg-sky-"] {
+  background-color: #70AD47 !important;
+  color: #0F172A !important;
+  border: 1px solid #4E7F30 !important;
+}
+
+.chris-reading-mode a[class*="bg-slate-800"],
+.chris-reading-mode a[class*="bg-slate-900"],
+.chris-reading-mode a[class*="bg-slate-950"] {
+  background-color: #D7E8CD !important;
+  color: #1E293B !important;
+  border-color: #9CC287 !important;
+}
+
+.chris-reading-mode code {
+  background-color: #D7E8CD !important;
+  color: #1E293B !important;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
 /* ==========================================================================
    DYNAMIC TEXT ACCESSIBILITY SIZE overrides
    ========================================================================== */

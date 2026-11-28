@@ -1,6 +1,6 @@
-# StrayStromStudios Marketing & Broadcast Strategy (`INDEX_MARKETING.md`)
+# BarnesVentures Marketing & Broadcast Strategy (`INDEX_MARKETING.md`)
 
-*Social Broadcast, Thought Leadership, and Engagement Playbook for Christopher Barnes & StrayStromStudios*
+*Social Broadcast, Thought Leadership, and Engagement Playbook for Christopher Barnes & BarnesVentures*
 
 ---
 
@@ -20,14 +20,14 @@ Following major milestone releases (such as v2.0.0), utilize the following socia
 ### 💼 LinkedIn Announcement (Professional & SRE Leadership)
 
 ```markdown
-🚀 Excited to unveil StrayStromStudios: https://straystromstudios.com
+🚀 Excited to unveil BarnesVentures: https://BarnesVentures.site
 
 Over the past decade across Wall Street equity derivatives desks and cloud engineering, I’ve operated under a single guiding rule: In mission-critical systems, reliability isn’t an accident—it’s an architectural choice.
 
 At Citi, our team maintained 99.98% system availability across trading desks moving $2.5M+ daily, driving MTTR down 30% and eliminating 60% of recurring production incidents through proactive telemetry and self-healing runbooks.
 
-Today, I’m bringing that exact rigor to the public with StrayStromStudios:
-🔹 Engineering Portfolio & Founder Ventures (RapportVerse, Ascend ATS, Mentra Collective)
+Today, I’m bringing that exact rigor to the public with BarnesVentures (featured in Mirror Review 2026):
+🔹 Engineering Portfolio & Founder Ventures (RapportVerse, Ascend ATS, Mentra Collective, MiniBarnMaster, LifeCreatesArt, ODEN Nexus)
 🔹 SRE & High-Availability Architecture Advisory
 🔹 Neurodiversity in Engineering: How Dyslexic spatial thinking transforms complex distributed systems
 
@@ -35,7 +35,7 @@ Take a look at the live architecture, toggle into Chris’s Reading Mode (design
 
 I’d love your feedback on the architecture! 🛠️
 
-#SRE #DevOps #SiteReliabilityEngineering #CloudArchitecture #FinTech #NeurodiversityInTech #StrayStromStudios
+#SRE #DevOps #SiteReliabilityEngineering #CloudArchitecture #FinTech #NeurodiversityInTech #BarnesVentures
 ```
 
 ---
@@ -45,7 +45,7 @@ I’d love your feedback on the architecture! 🛠️
 ```markdown
 1/4 🛠️ Reliability isn't luck—it's topology.
 
-Introducing StrayStromStudios: The official portfolio & SRE consulting portal for Christopher Barnes (@AstroNight).
+Introducing BarnesVentures (BarnesVentures.site): The official portfolio & SRE consulting portal for Christopher Barnes (@AstroNight).
 
 From maintaining 99.98% uptime on Citi Equity Derivatives desks to founding RapportVerse & Ascend ATS:
 
@@ -66,7 +66,7 @@ From maintaining 99.98% uptime on Citi Equity Derivatives desks to founding Rapp
 ### 💬 Discord / Community Broadcast (Builder-Centric)
 
 ```markdown
-Hey everyone! 👋 Just published a major overhaul of **StrayStromStudios** (v2.0.0)!
+Hey everyone! 👋 Just published a major update to **BarnesVentures** (`BarnesVentures.site`, v2.2.0)!
 
 For those who don't know me, I'm Chris (**AstroNight**), ex-Citi Equity Derivatives SRE lead and founder of RapportVerse & Ascend ATS.
 

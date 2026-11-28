@@ -1,6 +1,6 @@
-# StrayStromStudios — Architecture & Engineering Documentation
+# BarnesVentures — Architecture & Engineering Documentation
 
-This directory contains the architecture specifications, component structures, safety-critical guidelines, and design documentation for **StrayStromStudios**, the official engineering portfolio and consulting portal for **Christopher (Chris) Barnes** (known as **AstroNight**).
+This directory contains the architecture specifications, component structures, safety-critical guidelines, and design documentation for **BarnesVentures** (`BarnesVentures.site`), the official engineering portfolio and consulting portal for **Christopher (Chris) Barnes** (known as **AstroNight**).
 
 ---
 
@@ -12,9 +12,9 @@ The application is architected as a high-availability, modular single-page portf
 1. **Profile & Persona Engine (`src/components/ProfileHeroCard.tsx`)**:
    - Features the primary `#astronight-profile-card` with instant switching between the **AstroNight SME** identity and the **Christopher Barnes SRE** professional profile.
    - Highlights key production metrics ($2.5M+/day desk coverage, 99.98% availability, -30% MTTR, -60% repeat incidents).
-2. **Founder Ventures Showcase (`src/components/VenturesSection.tsx`)**:
-   - Deep-dives into **RapportVerse**, **Ascend ATS**, **Mentra Collective**, and **New Harmony Cafe**.
-   - Details architectural contributions, data persistence models, and technology stacks.
+2. **Barnes Ventures Showcase & Dedicated Pages (`src/components/VenturesSection.tsx`, `src/components/VentureDetailPage.tsx`)**:
+   - Organizes **RapportVerse**, **Ascend ATS**, **Mentra Collective**, **MiniBarnMaster**, **LifeCreatesArt**, and **ODEN Nexus** across three branches (**NeuroDiverse Support**, **Family Ventures**, **Legal / Educational**) with dedicated routes and live external deployment links.
+   - Paired with the **MirrorReview Editorial Spotlight & Hub** (`src/components/MirrorReviewLandingSection.tsx`, `src/components/MirrorReviewPage.tsx`) at `/mirror-review`.
 3. **SRE & Production Timeline (`src/components/ExperienceTimeline.tsx`)**:
    - Interactive history of Citi Equity Derivatives support, Revature DevOps leadership, academic achievements, and FIRST Robotics mentorship.
 4. **Competencies Matrix (`src/components/CompetenciesMatrix.tsx`)**:

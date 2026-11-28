@@ -2,219 +2,276 @@
   "founder_ventures": [
     {
       "project": "RapportVerse",
+      "slug": "RapportVerse",
       "founder": "Chris Barnes",
+      "branch": "neurodiverse-support",
+      "branchLabel": "NeuroDiverse Support",
       "category": "flagship",
+      "pillar": "Relationship Intelligence & Trust",
       "dates": "Jun 2025 – Present",
-      "tagline": "A professional networking platform designed to connect mission-driven individuals and organizations through authentic communication patterns.",
-      "role": "Founder & Lead Architect",
-      "mission": "Building community through authentic connection, amplifying diverse voices, and creating opportunities for collaboration without corporate algorithmic distortion.",
+      "stage": "Pre-revenue · Early Beta (Lead Venture)",
+      "routePath": "/RapportVerse",
+      "liveUrl": "https://Rapprt.space/",
+      "tagline": "A visual-first relationship intelligence and qualitative trust-mapping platform built for professionals who experience burnout, masking fatigue, or alienation inside transactional social networks.",
+      "role": "Founder & Systems Architect",
+      "mission": "Nurturing authentic professional circles without social overwhelm by combining interactive D3 network graphs with David Maister's Universal Trust Equation and Double Empathy communication frameworks.",
+      "problemSummary": "Transactional social networks reward noise and algorithmic engagement while causing burnout and masking fatigue for neurodivergent professionals. RapportVerse replaces feed-driven networking with visual Force, Radar Orbits, Tree, and List trust topologies.",
+      "devopsRoleSummary": "Architected the React/Express full-stack platform around enterprise reliability and privacy-by-default controls, enforcing an adapted NASA JPL Power of 10 standard, ITIL v4 release governance, per-user Firestore data isolation, GDPR Consent Mode v2 default-denied telemetry, and WCAG 2.1/2.2 AA keyboard accessibility.",
+      "systemsLesson": "Guided by the 'Dobby Border' principle—named for the quiet woven band that keeps a towel from fraying—resilient boundaries and consent-first infrastructure protect human cognitive energy as effectively as they protect software durability.",
       "technologies": {
-        "frontend": ["React", "TypeScript", "Vite", "Tailwind CSS", "Lucide React"],
-        "backend": ["Node.js", "Express.js"],
+        "frontend": ["React", "TypeScript", "D3 Network Graphs", "Vite", "Tailwind CSS"],
+        "backend": ["Node.js", "Express.js", "ITIL v4 Governance"],
         "database": ["Firebase Firestore", "Firebase Authentication"],
-        "intelligence_engine": ["Gemini API", "Relational Graph Analytics"]
+        "intelligence_engine": ["Universal Trust Equation", "Bounded Opt-in Gemini Advisory"]
       },
-      "status": "In active development (2025–Present)",
+      "status": "Pre-revenue · Early Beta",
       "key_architectural_contributions": [
         {
-          "feature": "Relational Topology Visualizers",
-          "description": "Visualizing unseen communication patterns and network graphs through thoughtful platform design and supportive analytics."
+          "feature": "Multi-Mode D3 Relational Topology",
+          "description": "Interactive Force, Radar Orbits, Tree, and List views paired with David Maister's Universal Trust Equation and Double Empathy communication frameworks."
         },
         {
-          "feature": "Zero-Exposure Identity Security",
-          "description": "Architected zero-exposure privacy models ensuring user identity controls and verifiable credentials."
+          "feature": "Privacy-by-Default & Consent Mode v2",
+          "description": "Per-user Firestore data isolation, default-denied telemetry, and zero-exposure identity controls where trust math remains deterministic."
         },
         {
-          "feature": "Scalable Backend Graph Store",
-          "description": "Designing scalable backend infrastructure for professional networking graphs and decentralized community trust rings."
+          "feature": "Dobby Border Safety & Accessibility Standards",
+          "description": "Adapted NASA JPL Power of 10 bounded parsing ceilings, WCAG 2.1/2.2 AA keyboard navigation, and an extensive automated test suite."
         }
       ],
       "architecture_compliance": {
-        "module_separation": "Graph analytics separated into web-worker threads for stutter-free canvas traversal.",
-        "state_persistence": "Attribute-based Firestore security rules enforce client-side confidentiality and zero-knowledge badge sharing."
+        "module_separation": "Trust equation math remains fixed and decoupled from bounded, opt-in AI advisory layers.",
+        "state_persistence": "Per-user Firestore isolation rules enforce client-side confidentiality and consent-first telemetry."
       }
     },
     {
       "project": "Ascend ATS",
+      "slug": "Ascend-ATS",
       "founder": "Chris Barnes",
+      "branch": "neurodiverse-support",
+      "branchLabel": "NeuroDiverse Support",
       "category": "flagship",
+      "pillar": "Equitable Hiring & Auditability",
       "dates": "2025 – Present",
-      "tagline": "A privacy-first, inclusive applicant tracking system and portfolio engine designed for equitable hiring.",
+      "stage": "Pre-revenue · Early Beta",
+      "routePath": "/Ascend-ATS",
+      "liveUrl": "https://ascend-ats.ai.studio/",
+      "tagline": "A safety-critical, privacy-first Applicant Tracking System built to replace opaque, keyword-gamed recruiting funnels with deterministic skills-matching and verified job transparency.",
       "role": "Founder & Lead Architect",
-      "mission": "Empowering candidates to show their full potential by coupling objective, deterministic skills-matching with absolute identity security and neurodivergent accessibility workflows.",
+      "mission": "Empowering candidates by replacing buried evaluation criteria, post-application 'bait-and-switch' edits, and premature PII exposure with fixed fairness invariants and accessibility-first workflows.",
+      "problemSummary": "Traditional hiring platforms bury evaluation criteria, fail to flag post-application compensation or scope edits, and expose candidate contact details before mutual trust is established. Ascend ATS enforces deterministic skills-matching and verified job transparency.",
+      "devopsRoleSummary": "Engineered the full-stack platform and companion browser extension supporting LinkedIn, Indeed, GovernmentJobs, Workday, Greenhouse, Lever, and Glassdoor, featuring a four-level Privacy Cloak, deduplication, a Material Shift Engine auditing job edits, and a Three-Tier Prompt Matrix with rule-based fallback.",
+      "systemsLesson": "Fairness and candidate privacy must be engineered as fixed invariants—backed by accessibility-first design—carrying the trading-floor instinct for auditability and failover into hiring, where silent failures cost careers.",
       "technologies": {
-        "frontend": ["React", "TypeScript", "Vite", "Tailwind CSS"],
-        "backend": ["Node.js", "Express.js"],
+        "frontend": ["React", "TypeScript", "Browser Extension", "Tailwind CSS"],
+        "backend": ["Node.js", "Express.js", "Material Shift Engine"],
         "database": ["Firebase Firestore", "Firebase Authentication"],
-        "intelligence_engine": ["Gemini API", "Structured JSON Schema Parsers"]
+        "intelligence_engine": ["Three-Tier Prompt Matrix", "Deterministic Heuristic Baseline"]
       },
-      "status": "In active development (2025–Present)",
+      "status": "Pre-revenue · Early Beta",
       "key_architectural_contributions": [
         {
-          "feature": "Inclusive Identity & DEI Workflows",
-          "description": "Custom settings panels letting candidates declare pronouns, preferred names, and request precise testing or interview accommodations (such as screen-reader optimization, transcription, or quiet environments)."
+          "feature": "Four-Level Privacy Cloak & PII Redaction",
+          "description": "Multi-tier privacy architecture allowing candidates to share verified credentials while redacting contact details until mutual trust is established."
         },
         {
-          "feature": "Granular PII Redaction Controls",
-          "description": "A robust, multi-tier privacy system allowing candidates to generate public share links while selectively redacting personally identifiable details from non-owners."
+          "feature": "Material Shift Engine & Job Deduplication",
+          "description": "Audits compensation or scope changes after application across LinkedIn, Indeed, Workday, Greenhouse, Lever, GovernmentJobs, and Glassdoor."
         },
         {
-          "feature": "Deterministic Skills Matching",
-          "description": "An automated objective parsing engine that parses unstructured resume data and calculates accurate job matching coefficients."
+          "feature": "Three-Tier Prompt Matrix with Graceful Degradation",
+          "description": "Pairs a deterministic local heuristic skills-matching baseline with optional Gemini semantic taxonomy so quota or latency bounds never break workflows."
         },
         {
-          "feature": "Instant Background DB Synchronization",
-          "description": "Real-time, debounced database synchronization on switches and input states, eliminating friction and providing an offline-first feeling."
+          "feature": "Inclusive Accommodation Workflows",
+          "description": "Built-in DEI and neurodivergent settings for pronouns, screen-reader optimization, transcription, and structured interview accommodations."
         }
       ],
       "architecture_compliance": {
-        "module_separation": "Highly modular architecture using decoupled panel files (PersonalInfoEditor, DeiAccommodationsEditor, ExperienceEditor) to minimize token footprint and enforce isolation.",
-        "state_persistence": "State is managed with clean React Hooks and instantly persisted to Cloud Firestore documents key-mapped by Firebase Auth user IDs."
+        "module_separation": "Decoupled panels and deterministic local parsing ensure zero dependency on external AI availability.",
+        "state_persistence": "Cloud Firestore documents key-mapped by Firebase Auth user IDs with debounced synchronization."
       }
     },
     {
       "project": "Mentra Collective",
+      "slug": "Mentra-Collective",
       "founder": "Chris Barnes",
+      "branch": "neurodiverse-support",
+      "branchLabel": "NeuroDiverse Support",
       "category": "flagship",
+      "pillar": "Fintech & Cognitive Accessibility",
       "dates": "2025 – Present",
-      "tagline": "An educational quantitative modeling terminal and collective fund simulator aligning inclusive advocacy pods with deterministic options analytics.",
+      "stage": "Pre-revenue · Active Development",
+      "routePath": "/Mentra-Collective",
+      "liveUrl": "https://mentra-collective.ai.studio/",
+      "tagline": "An educational quantitative finance, equity derivatives, and community investment platform built for neurodivergent learners and newcomers intimidated by institutional trading software.",
       "role": "Founder & Lead SRE",
-      "mission": "Decoupling complex derivative instruments and Black-Scholes simulators into high-contrast accessible layouts, empowering neurodivergent SRE professionals and mission-driven collective advocates to simulate individual portfolio strategies securely.",
+      "mission": "Translating institutional risk-control models—simulated portfolio mirroring, Black-Scholes options visualizers, ESG indexes, and Investment Pods—into structured, zero-risk learning environments.",
+      "problemSummary": "Institutional trading terminals overwhelm newcomers and neurodivergent learners with dense interfaces and live financial risk. Mentra Collective provides structured, zero-risk educational sandboxes with real-time mathematical feedback.",
+      "devopsRoleSummary": "Engineered a modular application enforcing strict client-versus-server data isolation, server-side Gemini AI boundaries, fixed Monte Carlo iteration bounds, deterministic input clamping on trust-equation denominators, and isolated mathematical solvers.",
+      "systemsLesson": "Cognitive accessibility and security boundaries must be built into the foundation: WCAG 2.1/2.2 AA compliance and a soft-green 'Chris Reading Mode' paired with strict data isolation ensure educational sandboxes never expose PII or risk live capital.",
       "technologies": {
-        "frontend": ["React", "TypeScript", "Vite", "Tailwind CSS", "Recharts", "Lucide React"],
-        "backend": ["Node.js", "Express.js"],
+        "frontend": ["React", "TypeScript", "Vite", "Tailwind CSS", "Recharts"],
+        "backend": ["Node.js", "Express.js", "Server-Side AI Proxy"],
         "database": ["Firebase Firestore", "Firebase Authentication"],
-        "intelligence_engine": ["Gemini API", "Structured JSON Schema Parsers"]
+        "intelligence_engine": ["Isolated Black-Scholes Solvers", "Gemini API"]
       },
-      "status": "In active development (2025–Present)",
+      "status": "Pre-revenue · Active Development",
       "key_architectural_contributions": [
         {
-          "feature": "Decoupled Options Calculations",
-          "description": "Moving high-overhead Black-Scholes metrics and options payoffs calculations to dedicated utility spaces to ensure zero-lag render frames under active telemetry simulation."
+          "feature": "Isolated Black-Scholes & Bounded Simulators",
+          "description": "Decoupled mathematical solvers with bounded Monte Carlo loops and clamped denominators so malformed inputs cannot crash the interface."
         },
         {
-          "feature": "Centralized Firebase Firestore Security Rules",
-          "description": "Architecting field-level security checks preventing self-approvals, enforcing rigorous audit log trails with automated timestamps, and centralizing error handlers."
+          "feature": "Client-Server Isolation & Firestore Governance",
+          "description": "Strict server-side AI boundaries and attribute-based Firestore rules preventing self-approvals and enforcing immutable audit timestamps."
         },
         {
-          "feature": "Neurodivergent-Focused Accessibilities",
-          "description": "Enforcing soft-green overlays ('chris-reading-mode') and customizable serif interfaces for cognitive tracking comfort and reading accessibility."
-        },
-        {
-          "feature": "Secure Server Proxy Infrastructure",
-          "description": "Enforcing clean server-side encapsulation of Gemini and external API keys behind Express proxy routes, bypassing CORS limits and protecting sensitive developer keys."
+          "feature": "Chris Reading Mode & WCAG AA Sandboxes",
+          "description": "Soft-green (#E2F0D9) reading overlay and Georgia serif mode built natively alongside high-contrast derivative payoff charts."
         }
       ],
       "architecture_compliance": {
-        "module_separation": "Tab-based modularized routing separates dynamic option calculations and advocacy settings from core dashboard rendering to maintain a lightweight core bundle.",
-        "state_persistence": "Unified responsive data layouts using robust local React hooks synchronized instantly with non-blocking Firestore document stores."
-      }
-    },
-    {
-      "project": "ODEN Nexus",
-      "founder": "Chris Barnes",
-      "category": "investigative",
-      "dates": "2025 – Present",
-      "tagline": "A unified investigative graph mapping terminal and FOIA workflow suite for journalists, forensic accountants, and public-interest researchers.",
-      "role": "Founder & Lead Architect",
-      "mission": "Transforming fragmented public records, corporate disclosures, and court filings into real-time semantic knowledge graphs to accelerate high-impact accountability journalism.",
-      "technologies": {
-        "frontend": ["React", "TypeScript", "D3-Force", "React-Konva", "Tailwind CSS"],
-        "backend": ["Node.js", "Express.js"],
-        "database": ["Firebase Firestore", "Cloud Storage"],
-        "intelligence_engine": ["Gemini 2.5 Flash", "Semantic NER Extraction"]
-      },
-      "status": "In active development (2025–Present)",
-      "key_architectural_contributions": [
-        {
-          "feature": "GPU-Accelerated Graph Rendering",
-          "description": "Hybrid D3-Force layout engine coupled with React-Konva canvas, enabling seamless 60fps pan/zoom across 10,000+ nodes and edges."
-        },
-        {
-          "feature": "Automated FOIA & Discovery Pipelines",
-          "description": "Structured generation of federal and state public records requests with automated tracking of statutory response deadlines."
-        },
-        {
-          "feature": "Entity Correlation & Timeline Synthesis",
-          "description": "Extracts corporate officers, shell entities, and financial timestamps using structured Gemini JSON schemas to build chronological investigation timelines."
-        }
-      ],
-      "architecture_compliance": {
-        "module_separation": "Canvas physics engine decoupled from document-store listeners, avoiding unnecessary React tree reconciliations.",
-        "state_persistence": "Investigation workspaces stored with immutable audit logs and client-side encryption support."
+        "module_separation": "Isolated mathematical solver modules prevent heavy quantitative calculations from blocking UI render frames.",
+        "state_persistence": "Strict client-server boundary ensures educational sandboxes never leak PII or connect to live capital."
       }
     },
     {
       "project": "MiniBarnMaster",
+      "slug": "MiniBarnMaster",
       "founder": "Chris Barnes",
-      "client": "Aaron Barnes (Eldest Brother)",
+      "client": "Aaron Barnes (Primary Designer & Builder) · NorthWestSheds (Parent Brand)",
+      "branch": "family-ventures",
+      "branchLabel": "Family Ventures",
       "category": "climate",
+      "pillar": "Climate-Tech & Physical Infrastructure",
       "dates": "2024 – Present",
-      "tagline": "Climate-engineered regional shed and geodesic dome planning terminal tailored for Pacific Northwest environmental loads.",
-      "role": "Full-Stack Architect & Lead SRE",
-      "mission": "Bringing aerospace-grade structural reliability calculations and climate modeling into rural and residential construction planning.",
+      "stage": "Pre-revenue · Early Beta",
+      "routePath": "/MiniBarnMaster",
+      "liveUrl": "https://minibarnmaster.ai.studio/",
+      "secondaryUrl": "https://nwsheds.com/",
+      "secondaryLabel": "NorthWestSheds (NWSheds.com)",
+      "tagline": "A weather-resilient custom shed, barn, and geodesic dome design platform built under Lake Tapps, Washington parent brand NorthWestSheds (NWSheds.com).",
+      "role": "Founder & Lead SRE",
+      "mission": "Operating under sponsor and parent brand NorthWestSheds (NWSheds.com), solving premature failure of mass-market shed kits under Cascade snow loads and coastal moisture while replacing opaque bespoke quoting with deterministic structural guidance.",
+      "problemSummary": "Mass-market shed kits fail prematurely under heavy Cascade snow loads, prolonged coastal moisture, and pest intrusion, while custom carpentry locks homeowners into multi-week quoting cycles. Operating under NorthWestSheds (NWSheds.com) in Lake Tapps, Washington, MiniBarnMaster delivers regional feasibility feedback and custom specifications in real time.",
+      "devopsRoleSummary": "Architected the Next.js 15 and Firebase platform alongside primary designer and builder Aaron Barnes under parent brand NorthWestSheds, building self-healing Cloud Storage registries, role-isolated Firestore rules, deterministic Washington State and Pierce County climate-engineering guardrails, and automated upstream image failover.",
+      "systemsLesson": "Anticipating worst-case environmental stressors—50+ lbs/sq ft snow loads, moisture, and strict validation boundaries—alongside high-contrast cognitive clarity on day one prevents silent failures across both software and physical structures.",
       "technologies": {
-        "frontend": ["React", "TypeScript", "Vite", "Tailwind CSS", "Canvas 2D"],
-        "backend": ["Node.js", "Express.js"],
-        "database": ["Firebase Firestore", "Local IndexedDB Cache"]
+        "frontend": ["Next.js 15", "React", "TypeScript", "Tailwind CSS", "Canvas 2D"],
+        "backend": ["Node.js", "Deterministic Climate Guardrails"],
+        "database": ["Firebase Firestore", "Self-Healing Cloud Storage Registry"]
       },
-      "status": "In production deployment (2024–Present)",
+      "status": "Pre-revenue · Early Beta",
       "key_architectural_contributions": [
         {
-          "feature": "Cascade & Olympic Snow-Load Engineering",
-          "description": "Deterministic calculation engine for Western Washington building codes, certifying structures against 50+ lbs/sq ft snow loads and 110mph coastal wind shears."
+          "feature": "Deterministic Washington & Pierce County Guardrails",
+          "description": "Moved climate guidance from a pure AI flow to a deterministic, rule-based structural guide certifying 50+ lbs/sq ft snow loads and coastal wind/moisture resilience without hallucination."
         },
         {
-          "feature": "Geodesic Dome Truss Geometry Parser",
-          "description": "Calculates chord factors, strut lengths, and dihedral angles for 2V, 3V, and 4V domes with automated lumber cut-lists."
+          "feature": "Self-Healing Cloud Storage & Image Failover",
+          "description": "Interactive configurator that handles upstream image failovers and reconciles broken Cloud Storage asset references automatically."
         },
         {
-          "feature": "Offline-First Field Estimation",
-          "description": "Synchronizes regional lumber pricing and structural blueprints locally, allowing zero-connectivity on-site calculations."
+          "feature": "Geodesic Dome & Bespoke Spec Configurator",
+          "description": "Calculates chord factors, strut lengths, and real-time feasibility feedback for 2V, 3V, and 4V domes and custom barns."
         }
       ],
       "architecture_compliance": {
-        "module_separation": "Truss physics and trigonometric calculations isolated in pure mathematical functions with 100% unit test coverage.",
-        "state_persistence": "Dual-layer persistence with local IndexedDB caches and background Firestore cloud sync."
+        "module_separation": "Structural rules execute deterministically on the client/guide engine while reserving server-side Gemini strictly for project summaries.",
+        "state_persistence": "Role-isolated Firestore security rules paired with self-healing asset reconciliation."
       }
     },
     {
       "project": "LifeCreatesArt",
+      "slug": "LifeCreatesArt",
       "founder": "Chris Barnes",
-      "client": "Tina Croft Barnes (Mother)",
+      "client": "Tina Croft Barnes (Pacific Northwest Artist)",
+      "branch": "family-ventures",
+      "branchLabel": "Family Ventures",
       "category": "fine-art",
+      "pillar": "Creative Provenance & Media Pipeline",
       "dates": "2024 – Present",
-      "tagline": "Fine art portfolio, provenance archive, and asset protection system with client-side WebAssembly HEIC transcoding.",
+      "stage": "Pre-revenue · Active Development",
+      "routePath": "/LifeCreatesArt",
+      "liveUrl": "https://lifecreatesart.ai.studio/",
+      "tagline": "A fine-art portfolio, print-order inquiry, and cloud asset-management platform built for Pacific Northwest artist Tina Croft Barnes.",
       "role": "Full-Stack Architect & Lead Engineer",
-      "mission": "Empowering independent fine artists with enterprise-grade image optimization, intellectual property watermarking, and resilient cloud cataloging.",
+      "mission": "Giving an independent artist complete ownership over her digital archive, intellectual property, and client inquiries without relying on third-party marketplaces.",
+      "problemSummary": "Independent artists face incompatible iPhone HEIC photo formats, heavy payloads, network interruptions, and marketplace lock-in. Originally launched inside MiniBarnMaster, LifeCreatesArt pivoted to give Tina Croft Barnes full autonomy over her digital archive and print inquiries.",
+      "devopsRoleSummary": "Built on Next.js 15, React 19, TypeScript, and Firebase with a resilient client-side media pipeline: browser-based HEIC-to-JPEG conversion, HTML5 Canvas compression cutting payloads by over 60%, fault-tolerant batch upload isolation, and self-healing storage reconciliation.",
+      "systemsLesson": "Resilient software anticipates real-world constraints—incompatible iPhone photo formats, network interruptions, and non-technical workflows like 'Quick Steps for Mom'—so the person it serves never has to think about the infrastructure underneath.",
       "technologies": {
-        "frontend": ["React", "TypeScript", "WebAssembly (heic2any)", "Tailwind CSS"],
-        "backend": ["Node.js", "Express.js"],
-        "database": ["Firebase Firestore", "Firebase Storage"],
-        "media_processing": ["WebAssembly Transcoder", "HTML5 Canvas Compression"]
+        "frontend": ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS"],
+        "backend": ["Node.js", "Batch Upload Isolation"],
+        "database": ["Firebase Firestore", "Self-Healing Cloud Storage"],
+        "media_processing": ["WebAssembly HEIC-to-JPEG", "HTML5 Canvas Compression (>60% reduction)"]
       },
-      "status": "In production deployment (2024–Present)",
+      "status": "Pre-revenue · Active Development",
       "key_architectural_contributions": [
         {
-          "feature": "Client-Side HEIC WebAssembly Transcoding",
-          "description": "Converts high-resolution Apple HEIC photos directly in browser memory using WebAssembly, eliminating heavy server compute costs."
+          "feature": "Client-Side HEIC-to-JPEG & >60% Canvas Compression",
+          "description": "Converts Apple HEIC photos directly in the browser via WebAssembly and compresses large payloads by over 60% without losing gallery fidelity."
         },
         {
-          "feature": "Dynamic Lossless Canvas Compression",
-          "description": "Reduces artwork upload payloads by >60% without perceptible loss in color gamut, preserving gallery-grade fidelity."
+          "feature": "Quick Steps for Mom & WCAG AA Non-Blocking Dialogs",
+          "description": "Guided upload workflow with fault-tolerant batch isolation letting a non-technical artist manage cloud archives without frozen interfaces."
         },
         {
-          "feature": "Intellectual Property & Provenance Shielding",
-          "description": "Automated transparent cryptographic watermarking and context-menu inspection shielding to protect original art assets."
-        },
-        {
-          "feature": "Self-Healing Firestore Catalog Reconciliation",
-          "description": "Verifies metadata consistency between Cloud Storage image blobs and Firestore documents on every catalog write."
+          "feature": "Self-Healing Storage Reconciliation",
+          "description": "Automatically keeps cloud storage buckets synchronized with Firestore provenance records so assets never break."
         }
       ],
       "architecture_compliance": {
-        "module_separation": "Image processing pipeline runs in offscreen canvas workers to preserve 60fps UI responsiveness during bulk uploads.",
-        "state_persistence": "Artwork provenance records stored with immutable version histories and strict read-only public security rules."
+        "module_separation": "Media transcoding and compression run cleanly in client-side offscreen pipelines prior to storage dispatch.",
+        "state_persistence": "Immutable provenance metadata synchronized with self-healing Firestore reconciliation."
+      }
+    },
+    {
+      "project": "ODEN Nexus",
+      "slug": "OdenNexus",
+      "founder": "Chris Barnes",
+      "attribution": "Spin-off & enhancement of the open-source evidence-mapping system and methodology by RedLotus (Artistic_Guide3656).",
+      "branch": "legal-educational",
+      "branchLabel": "Legal / Educational",
+      "category": "investigative",
+      "pillar": "Legal-Tech & Civic Accountability",
+      "dates": "2025 – Present",
+      "stage": "Open-Source Community Edition · Pre-commercial",
+      "routePath": "/OdenNexus",
+      "liveUrl": "https://oden-nexus.ai.studio/",
+      "secondaryUrl": "https://odensystem.com/",
+      "secondaryLabel": "Original Open-Source (OdenSystem.com)",
+      "tagline": "Observational Diagnostic Entry Network: a local-first legal evidence mapping and FOIA drafting platform built to trace complex institutional histories and surface missing records.",
+      "role": "Founder & Lead Architect",
+      "mission": "Equipping independent researchers and legal advocates with structural tools typically reserved for well-funded litigation teams—mapping judicial actors, timelines, and 'institutional silences' where mandated records are missing.",
+      "problemSummary": "Linear filing cabinets hide relationships across institutional actors and timelines, while large 3D evidence graphs become unmanageable when orphaned edges or missing parent nodes occur. ODEN Nexus maps relationships and flags gaps where mandated records should exist.",
+      "devopsRoleSummary": "Spinning off and enhancing an earlier open-source system and methodology shared by RedLotus (Artistic_Guide3656), architected around a local-first stack, Guardian write-time validation middleware, bring-your-own-key encryption, automated FOIA drafting, and one-click PII/entity redaction views.",
+      "systemsLesson": "Missing data should be surfaced as an auditable signal ('Investigative Breadcrumbs') rather than silently discarded—inside a WCAG 2.1/2.2 AA and low-glare 'Sensory Calm' interface with explicit credit to the original methodology.",
+      "technologies": {
+        "frontend": ["React", "TypeScript", "D3-Force", "React-Konva", "Tailwind CSS"],
+        "backend": ["Local-First Stack", "Guardian Validation Middleware", "ITIL v4 Change Gates"],
+        "database": ["Local-First Encrypted Store", "Bring-Your-Own-Key (BYOK)"],
+        "intelligence_engine": ["Automated FOIA Drafting", "One-Click PII/Entity Redaction"]
+      },
+      "status": "Open-Source Community Edition · Pre-commercial",
+      "key_architectural_contributions": [
+        {
+          "feature": "Guardian Write-Time Validation & Investigative Breadcrumbs",
+          "description": "Middleware that prevents orphaned graph edges from breaking large 3D evidence maps and surfaces missing parent records as auditable 'Investigative Breadcrumbs'."
+        },
+        {
+          "feature": "Local-First Stack & BYOK Encryption",
+          "description": "Bring-your-own-key encryption and local-first persistence paired with one-click PII and entity redaction views."
+        },
+        {
+          "feature": "Automated FOIA Drafting & Sensory Calm UI",
+          "description": "Structured public-records drafting workflows inside a WCAG 2.1/2.2 AA low-glare 'Sensory Calm' interface, crediting RedLotus (Artistic_Guide3656)."
+        }
+      ],
+      "architecture_compliance": {
+        "module_separation": "Guardian write-time validation isolates graph integrity checks from rendering loops.",
+        "state_persistence": "Local-first encrypted workspaces with ITIL v4 change gates and root-cause audit protocols."
       }
     }
   ]

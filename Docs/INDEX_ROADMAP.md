@@ -1,4 +1,4 @@
-# StrayStromStudios Engineering Roadmap (`INDEX_ROADMAP.md`)
+# BarnesVentures Engineering Roadmap (`INDEX_ROADMAP.md`)
 
 *System Milestones, Planned Architecture Enhancements, and Complexity Triggers*
 
@@ -28,15 +28,23 @@ In accordance with `AGENTS.md` and safety-critical engineering policies:
 
 ---
 
-### Milestone 2: Interactive SRE Runbook Simulator (Planned - v2.1.0)
+### Milestone 2: Barnes Ventures & MirrorReview Editorial Hub (Completed - v2.1.0)
+- [x] **MirrorReview 2026 Landing Section & Editorial Hub (`/mirror-review`)**: Dedicated cover story spotlight on `/`, public editorial PDF previewer, Barnes Ventures Common Thread, and three Executive Thought Leadership essays.
+- [x] **Three-Branch Barnes Ventures Taxonomy**: Grouped all 6 ventures under NeuroDiverse Support, Family Ventures, and Legal / Educational with explicit pre-revenue / open-beta / open-source community posture.
+- [x] **Dedicated In-App Venture Routes & External Links**: Added `/RapportVerse`, `/Ascend-ATS`, `/Mentra-Collective`, `/MiniBarnMaster`, `/LifeCreatesArt`, and `/OdenNexus` paired with live deployment URLs (`Rapprt.space`, `*.ai.studio`, and `OdenSystem.com` attribution).
+- [x] **Expanded Vitest Invariant Suite**: Verified routing normalization, MirrorReview public asset privacy boundaries, and three-branch venture metadata.
+
+---
+
+### Milestone 2.5: BarnesVentures Domain Rebrand & Reviewed MirrorReview Integration (Completed - v2.2.0)
+- [x] **Global Rebrand to BarnesVentures (`BarnesVentures.site`)**: Replaced all public `StrayStromStudios` / `StrayStrom` references across UI, SEO metadata, server prompts, and docs while keeping Firebase project resource IDs intact.
+- [x] **Reviewed Cover Story & CXO Article Alignment**: Integrated reviewed 7-page Cover Story, 3-page *"Seeing Around Corners: A Systems Approach to AI Resilience"* essay, Citi Pricing Application SME role, Revature Associate DevOps Engineer role, NorthWestSheds (`NWSheds.com`) parent brand attribution on MiniBarnMaster, and aligned `ExperienceTimeline` `job-card-2..5` + all 6 ventures.
+
+---
+
+### Milestone 3: Interactive SRE Runbook Simulator & Venture Sandboxes (Planned - v2.3.0)
 - [ ] **Interactive Terminal Sandbox**: Web-based xterm-styled terminal demonstrating automated Python algorithmic trade validation and FIX message parser.
 - [ ] **Simulated Chaos Engineering Scenario**: Interactive failure injection scenario (e.g. simulated exchange disconnect) showing automated failover handling and telemetry alerts.
 - [ ] **Direct Calendar Booking Integration**: Optional modal integration for scheduling direct 30-minute SRE reliability consultations.
 - [ ] **Telemetry Dashboard Widget**: Visual latency distribution chart and synthetic SLA monitor demonstrating Chris's real-time monitoring philosophies.
-
----
-
-### Milestone 3: Venture Deep-Dive Portals (Future - v2.2.0)
-- [ ] **RapportVerse Interactive Node Graph**: Visual representation of the trust-topology algorithm and mathematical rapport scoring.
-- [ ] **Ascend ATS Blind Screening Sandbox**: Interactive demo showing how deterministic skills extraction replaces subjective CV screening.
-- [ ] **Comprehensive Test Automation**: Jest/Vitest suite covering all boundary invariants and fallback states in `/tests/unit/*.test.ts`.
+- [ ] **RapportVerse & Ascend ATS Interactive Sandboxes**: Visual trust-topology demo and deterministic skills-matching sandbox.

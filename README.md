@@ -1,28 +1,27 @@
-# StrayStromStudios — Christopher Barnes (AstroNight) Portfolio & Architecture Firm
+# BarnesVentures — Christopher Barnes (AstroNight) Portfolio & Architecture Firm
 
-The official engineering portfolio, founder showcase, and consulting firm for **Christopher (Chris) Barnes**, known as **AstroNight** in the developer and quantitative systems community.
+The official engineering portfolio, founder showcase, and consulting portal (`BarnesVentures.site`) for **Christopher (Chris) Barnes**, known as **AstroNight** in the developer and quantitative systems community.
 
 ## 🚀 Overview
 
-Christopher Barnes is a DevOps Architect and Site Reliability Engineer with production experience maintaining 99.98% availability across high-frequency equity derivatives desks processing $2.5M+/day at Citi Group. 
+Christopher Barnes is a DevOps Architect and Site Reliability Engineer with production experience as Application Support Analyst & Pricing Application SME maintaining 99.98% availability across high-frequency equity derivatives desks processing $2.5M+/day at Citi Group. 
 
 Chris harnesses neurodivergent cognition (Dyslexia & Dyscalculia) as a system-thinking superpower—specializing in holistic dependency mapping, fault-tolerant infrastructure, automated CI/CD pipelines, and inclusive engineering environments.
 
 ## 🌌 Core Sections & Features
 
 1. **Dual-Persona Profile Centerpiece (`#astronight-profile-card`)**:
-   - Instant switching between **AstroNight SME** and **Christopher Barnes SRE**.
+   - Instant switching between **AstroNight (Gaming Tag)** and **Christopher Barnes, SRE**.
    - Verified track record metrics (99.98% Uptime, $2.5M+/day desk coverage, -30% MTTR, -60% repeat incidents).
    - Direct links to Email, Phone, GitHub, and LinkedIn.
-2. **Founder Ventures Showcase**:
-   - **RapportVerse**: Professional networking platform re-centering authentic interaction and communication graph analytics.
-   - **Ascend ATS**: Privacy-first applicant tracking system coupling deterministic skills-matching with candidate neurodiversity accommodation workflows.
-   - **Mentra Collective**: Quantitative simulation terminal with decoupled Black-Scholes engines.
-   - **New Harmony Cafe**: Agile Scrum product management, 100% uptime for 1,000+ daily active users.
-   - **FIRST Robotics Mentorship**: Hands-on robotics systems instruction at Graham Kapowsin High School.
-3. **High-Availability Experience Timeline**:
-   - Detailed breakdown of production engineering achievements at Citi (via Revature) and Revature DevOps lead roles.
-   - Global follow-the-sun operational model (APAC/EMEA/NAM).
+2. **Mirror Review 2026 Spotlight & Editorial Hub (`/mirror-review`)**:
+   - Features the reviewed Cover Story (*"Designing Resilience Across Technology, People, and the Physical World"*) and CXO Thought Leadership (*"Seeing Around Corners: A Systems Approach to AI Resilience"*).
+3. **BarnesVentures Three-Branch Showcase**:
+   - **NeuroDiverse Support**: **RapportVerse** (`Rapprt.Space`), **Ascend ATS**, and **Mentra Collective**.
+   - **Family Ventures**: **MiniBarnMaster** (operating under **NorthWestSheds**, `NWSheds.com`) and **LifeCreatesArt**.
+   - **Legal / Educational**: **ODEN Nexus** (spin-off & enhancement of RedLotus's open-source `OdenSystem.com`).
+4. **High-Availability Experience Timeline**:
+   - Detailed breakdown of Citi Equity Derivatives pricing support, Revature Associate DevOps Engineer CI/CD work, all six BarnesVentures platforms, and New Harmony Cafe.
 4. **Competencies Matrix**:
    - Structured taxonomy spanning Reliability & SRE, DevOps & IaC, FinTech & Trading Systems, and Distributed Cloud Architecture.
 5. **Cognitive Superpowers & Dyslexia Accessibility**:

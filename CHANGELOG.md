@@ -1,9 +1,15 @@
 # Changelog
 
-All notable changes to StrayStromStudios / Christopher Barnes portfolio are documented here.
+All notable changes to BarnesVentures / Christopher Barnes portfolio are documented here.
+
+## [2.2.0] - 2026-11-27
+### Changed - BarnesVentures Domain Rebrand & Reviewed MirrorReview Coverage
+- **Domain & Brand Alignment**: Rebranded the portfolio platform from `StrayStromStudios` / `StrayStrom` to **BarnesVentures** (`BarnesVentures.site`).
+- **Reviewed MirrorReview Editorial Integration**: Added the reviewed 7-page Cover Story (*"Designing Resilience Across Technology, People, and the Physical World"*) and 3-page CXO Thought Leadership essay (*"Seeing Around Corners: A Systems Approach to AI Resilience"*).
+- **Portfolio & Experience Alignment**: Updated Citi Pricing Application SME, Revature Associate DevOps Engineer, NorthWestSheds (`NWSheds.com`) parent brand attribution on MiniBarnMaster, and all six BarnesVentures platforms across the Experience Timeline.
 
 ## [2.0.0] - 2026-09-15
-### Changed - Complete Portfolio Rebrand (StrayStromStudios)
+### Changed - Complete Portfolio Pivot (now BarnesVentures)
 - **Portfolio Pivot**: Performed complete remix pivoting the application from a multi-tab financial simulator into the official engineering portfolio and consulting firm for **Christopher (Chris) Barnes** (**AstroNight**).
 - **Preserved Core AstroNight / Christopher Barnes Data**: Retained and amplified all verified SRE accomplishments, Citi Equity Derivatives 99.98% uptime metrics ($2.5M+/day desk coverage), Revature DevOps leadership, education, and volunteer mentorship records.
 - **Centerpiece Profile Card**: Preserved and styled `#astronight-profile-card` with instant toggle between **AstroNight SME** and **Christopher Barnes, SRE** with strict CSS selector compliance.

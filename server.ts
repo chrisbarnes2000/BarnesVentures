@@ -30,7 +30,7 @@ function getGeminiClient() {
 
 // 1. Health check
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", service: "StrayStromStudios Portfolio API", version: "2.0.0" });
+  res.json({ status: "ok", service: "BarnesVentures Portfolio API", version: "2.2.0" });
 });
 
 // 2. API: Get founder ventures
@@ -80,8 +80,10 @@ app.post("/api/gemini/consult", async (req, res) => {
       fallbackText = "AstroNight is Chris's gaming, YouTube, and Discord tag! His content and gaming focus center on high-complexity systems: Hytale (adventure RPG, procedural generation, and community server modding), Minecraft (computational Redstone logic and technical survival multiplayer), and Chess (positional board geometry and pattern recognition).";
     } else if (normalizedQ.includes("citi") || normalizedQ.includes("uptime") || normalizedQ.includes("hft") || normalizedQ.includes("eqd") || normalizedQ.includes("derivatives")) {
       fallbackText = "In his professional career at Citi (via Revature), Christopher Barnes served as Application Support Analyst for Equity Derivatives desks trading $2.5M+/day. He engineered 99.98% system availability, resolved 95% of critical incidents in <15-minute SLAs, spearheaded the global APAC/EMEA/NAM follow-the-sun support model reducing MTTR by 30%, reduced repeat incidents by 60% through root cause analysis, and automated trade flows and ServiceNow reporting (+85% compliance transparency).";
-    } else if (normalizedQ.includes("venture") || normalizedQ.includes("rapportverse") || normalizedQ.includes("ascend") || normalizedQ.includes("mentra") || normalizedQ.includes("oden") || normalizedQ.includes("minibarn") || normalizedQ.includes("lifecreatesart")) {
-      fallbackText = "Chris has founded and architected 6 key ventures: RapportVerse (authentic professional networking with communication topology), Ascend ATS (privacy-first inclusive hiring with deterministic skills matching), Mentra Collective (accessible options modeling terminal), ODEN Nexus (unified investigative graph mapping terminal for FOIA/journalism), MiniBarnMaster (climate-engineered PNW shed & geodesic dome planning), and LifeCreatesArt (fine art archiving with WebAssembly HEIC transcoding).";
+    } else if (normalizedQ.includes("mirror") || normalizedQ.includes("cover") || normalizedQ.includes("article") || normalizedQ.includes("publication") || normalizedQ.includes("barnes ventures") || normalizedQ.includes("barnesventures")) {
+      fallbackText = "Christopher Barnes is the Cover Story feature and CXO contributor in Mirror Review's 2026 special edition 'Resilience Architects: The DevOps & SRE Visionaries Building Unbreakable Systems for Fintech, Climate-Tech & Legal-Tech in 2026.' His BarnesVentures portfolio (BarnesVentures.site) spans three branches: NeuroDiverse Support (RapportVerse at Rapprt.Space, Ascend ATS, Mentra Collective), Family Ventures (MiniBarnMaster under NorthWestSheds at NWSheds.com, and LifeCreatesArt), and Legal/Educational (ODEN Nexus, enhancing RedLotus's open-source system).";
+    } else if (normalizedQ.includes("venture") || normalizedQ.includes("rapportverse") || normalizedQ.includes("ascend") || normalizedQ.includes("mentra") || normalizedQ.includes("oden") || normalizedQ.includes("minibarn") || normalizedQ.includes("lifecreatesart") || normalizedQ.includes("nwsheds")) {
+      fallbackText = "BarnesVentures organizes 6 pre-revenue platforms across three branches: NeuroDiverse Support — RapportVerse (https://Rapprt.space/), Ascend ATS (https://ascend-ats.ai.studio/), and Mentra Collective (https://mentra-collective.ai.studio/); Family Ventures — MiniBarnMaster (https://minibarnmaster.ai.studio/) under Lake Tapps parent brand NorthWestSheds (https://nwsheds.com/) with Aaron Barnes, and LifeCreatesArt (https://lifecreatesart.ai.studio/) for Tina Croft Barnes; and Legal/Educational — ODEN Nexus (https://oden-nexus.ai.studio/), an open-source enhancement of RedLotus's system at OdenSystem.com.";
     } else if (normalizedQ.includes("neurodivers") || normalizedQ.includes("dyslexi") || normalizedQ.includes("reading") || normalizedQ.includes("accommodation")) {
       fallbackText = "Chris views Dyslexia and Dyscalculia as architectural superpowers that drive holistic, non-linear pattern recognition and system-level resilience. In this portfolio, you can test 'Chris's Reading Mode'—which applies Georgia serif typography and a soft green overlay (#E2F0D9) optimized for visual tracking.";
     } else if (normalizedQ.includes("hire") || normalizedQ.includes("consult") || normalizedQ.includes("contact") || normalizedQ.includes("sponsor")) {
@@ -92,9 +94,9 @@ app.post("/api/gemini/consult", async (req, res) => {
       answer: fallbackText,
       isFallback: true,
       suggestedFollowUps: [
-        "What is AstroNight's focus in Hytale, Minecraft, and Chess?",
+        "What is covered in Christopher Barnes's Mirror Review 2026 Cover Story?",
         "How did Christopher Barnes maintain 99.98% uptime for Citi's equity derivatives desks?",
-        "What are Chris's architectural contributions to RapportVerse and Ascend ATS?"
+        "What are the three Barnes Ventures branches and live platform links?"
       ],
       notice: "Showing verified background data. To enable dynamic generative AI responses, configure GEMINI_API_KEY."
     };
@@ -105,28 +107,32 @@ app.post("/api/gemini/consult", async (req, res) => {
 
   try {
     const prompt = `You are the interactive AI Technical & Gaming Advisor for Christopher (Chris) Barnes, whose gaming, YouTube, and Discord tag is AstroNight.
-You are embedded on his official portfolio website: StrayStromStudios.
+You are embedded on his official portfolio website: BarnesVentures (BarnesVentures.site).
 
 CHRIS'S VERIFIED PROFESSIONAL SRE PROFILE (CHRISTOPHER BARNES):
-- Lead SRE & DevOps Architect with a distinguished background at Citi Group (Application Support Analyst for Equity Derivatives desks handling $2.5M+/day).
-- Maintained 99.98% system availability in high-frequency trading (HFT) and equity derivatives environments.
+- Lead SRE & DevOps Architect with a distinguished background at Citi Group (Application Support Analyst & Pricing Application SME for Equity Derivatives desks handling $2.5M+/day).
+- Maintained 99.98% system availability in high-frequency trading (HFT) and equity derivatives environments with <5s automated third-party feed failover.
 - Implemented global APAC/EMEA/NAM follow-the-sun support model, reducing incident resolution time by 30% and boosting team productivity by 30%.
-- Conducted proactive root cause analyses reducing repeat incidents by 60% and downtime by 80%.
+- Conducted five-whys root cause analyses and fault-injection drills reducing repeat incidents by 60% and downtime by 80%.
 - Developed onboarding programs reducing new hire ramp-up by 70%.
-- Built automated Python validation scripts improving accuracy by 25%.
-- Tech Stack: Kubernetes, Docker, Terraform, AWS, Jenkins, GitHub Actions, Grafana, Prometheus, Loki, Python, TypeScript, Node.js, Express, React, Firebase Firestore, FIX Protocol.
-- Founder Ventures:
-  * StrayStromStudios (Consulting firm)
-  * RapportVerse (Founder & Lead Architect, authentic networking & communication analytics)
-  * Ascend ATS (Founder & Lead Architect, privacy-first applicant tracking with deterministic skills matching & candidate accommodation workflows)
-  * Mentra Collective (Founder & Lead SRE, decoupled financial modeling and options analytics)
-  * ODEN Nexus (Founder & Lead Architect, investigative graph mapping terminal for FOIA/journalism)
-  * MiniBarnMaster (Full-Stack Architect & Lead SRE, climate-engineered shed/dome planning)
-  * LifeCreatesArt (Full-Stack Architect & Lead Engineer, fine art archiving with WebAssembly HEIC transcoding)
+- At Revature (Associate DevOps Engineer): Jenkins/Docker CI/CD pipelines increased deployment frequency by 75% at 99.9% uptime; Terraform cut setup time by 35%; monitoring cut application downtime by 80%.
+- Tech Stack: Kubernetes, Docker, Terraform, AWS, Jenkins, GitHub Actions, Grafana, Prometheus, Loki, Splunk, Python, TypeScript, Node.js, Express, React, Next.js 15, Firebase Firestore, FIX Protocol.
+- Mirror Review 2026 Cover Story & CXO Article: Featured under "Resilience Architects: The DevOps & SRE Visionaries Building Unbreakable Systems for Fintech, Climate-Tech & Legal-Tech in 2026" (/mirror-review), including "Seeing Around Corners: A Systems Approach to AI Resilience."
+- BarnesVentures (Working title pending Pierce County registration, Bonney Lake, WA — BarnesVentures.site, pre-client, pre-revenue):
+  * NeuroDiverse Support Branch:
+    - RapportVerse (/RapportVerse | https://Rapprt.space/): Lead venture; D3 network graphs, Universal Trust Equation, Double Empathy, NASA JPL Power of 10, Consent Mode v2, Dobby Border principle.
+    - Ascend ATS (/Ascend-ATS | https://ascend-ats.ai.studio/): Deterministic skills-matching, 4-level Privacy Cloak, Material Shift Engine, Three-Tier Prompt Matrix, browser extension.
+    - Mentra Collective (/Mentra-Collective | https://mentra-collective.ai.studio/): Quantitative finance education & Black-Scholes visualizers with bounded solvers and Chris Reading Mode.
+  * Family Ventures Branch:
+    - MiniBarnMaster (/MiniBarnMaster | https://minibarnmaster.ai.studio/): Weather-resilient PNW shed/barn/dome configurator operating under Lake Tapps parent brand NorthWestSheds (https://nwsheds.com/) with Aaron Barnes; deterministic 50+ lbs/sq ft snow-load guardrails & self-healing Cloud Storage.
+    - LifeCreatesArt (/LifeCreatesArt | https://lifecreatesart.ai.studio/): Fine-art archive for Tina Croft Barnes; client-side WebAssembly HEIC-to-JPEG conversion, >60% Canvas compression, Quick Steps for Mom upload flow.
+  * Legal / Educational Branch:
+    - ODEN Nexus (/OdenNexus | https://oden-nexus.ai.studio/): Local-first legal evidence mapping & FOIA drafting; spin-off and enhancement of RedLotus (Artistic_Guide3656)'s open-source system at https://odensystem.com/, featuring Guardian write-time validation and Investigative Breadcrumbs.
 
 CHRIS'S PHILOSOPHY & SPONSORSHIP:
 - Hero Tagline: "I see systems where others see only code."
 - Subtitle: "Resilience is designed in, not patched on."
+- Common Thread: "Every venture I've founded shares a common thread: they exist to serve people who have been overlooked by existing systems."
 - Sponsorship Statement: "Seeking sponsors, not just employers—leaders who understand that inclusion isn't simply about accommodation, but about unlocking perspectives that see around corners."
 
 CHRIS'S GAMING & CREATOR PROFILE (ASTRONIGHT):

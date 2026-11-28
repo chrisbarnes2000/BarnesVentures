@@ -1,4 +1,4 @@
-# StrayStromStudios System Audit Scorecard (`INDEX_AUDIT.md`)
+# BarnesVentures System Audit Scorecard (`INDEX_AUDIT.md`)
 
 *System Architecture, Safety-Critical NASA JPL Power of 10 Compliance, and WCAG AA Accessibility Scorecard*
 
@@ -88,17 +88,23 @@
 
 | File Path | Total Lines | Target (<500 lines) | Status |
 | :--- | :--- | :--- | :--- |
-| `/src/App.tsx` | ~340 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/ProfileHeroCard.tsx` | ~380 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/VenturesSection.tsx` | ~235 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/ExperienceTimeline.tsx` | ~120 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/CompetenciesMatrix.tsx` | ~110 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/NeurodiversitySection.tsx` | ~120 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/ConsultingSection.tsx` | ~220 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/AskSreAiModal.tsx` | ~180 lines | < 500 lines | **OPTIMAL** |
-| `/src/types.ts` | ~185 lines | < 500 lines | **OPTIMAL** |
-| `/server.ts` | ~200 lines | < 500 lines | **OPTIMAL** |
-| `/tests/unit/portfolio.test.ts` | ~65 lines | < 500 lines | **OPTIMAL** |
+| `/src/App.tsx` | 279 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/ProfileHeroCard.tsx` | 403 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/MirrorReviewPage.tsx` | 400 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/VentureDetailPage.tsx` | 319 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/VenturesSection.tsx` | 304 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/ConsultingSection.tsx` | 273 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/AskSreAiModal.tsx` | 230 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/SiteHeader.tsx` | 216 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/MirrorReviewLandingSection.tsx` | 171 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/ExperienceTimeline.tsx` | 130 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/NeurodiversitySection.tsx` | 122 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/CompetenciesMatrix.tsx` | 112 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/SiteFooter.tsx` | 79 lines | < 500 lines | **OPTIMAL** |
+| `/src/types.ts` | 239 lines | < 500 lines | **OPTIMAL** |
+| `/src/utils/routing.ts` | 58 lines | < 500 lines | **OPTIMAL** |
+| `/server.ts` | 212 lines | < 500 lines | **OPTIMAL** |
+| `/tests/unit/portfolio.test.ts` | 141 lines | < 500 lines | **OPTIMAL** |
 
 ---
 
@@ -106,9 +112,12 @@
 
 | Test Suite | Framework | Status | Metrics |
 | :--- | :--- | :--- | :--- |
-| `/tests/unit/portfolio.test.ts` | Vitest v5.0 | **PASSED** | 4 tests passed (100% pass rate in vitest) |
+| `/tests/unit/portfolio.test.ts` | Vitest v5.0 | **PASSED** | 7 tests passed (100% pass rate in vitest) |
 | - *Identity Invariants (Christopher Barnes & ex-Citi EQD)* | Vitest | **PASSED** | Validates 99.98% uptime, $2.5M+/day, pronouns, tagline |
-| - *6-Venture Ecosystem & Categorization* | Vitest | **PASSED** | Validates 6 projects (Flagship, Investigative, Climate, Fine-Art) |
+| - *ExperienceTimeline Alignment (job-card-2..5 & All 6 Ventures)* | Vitest | **PASSED** | Validates Revature Associate DevOps, BarnesVentures timeline roles & zero StrayStrom leaks |
+| - *BarnesVentures 3-Branch Taxonomy, Routes & Live URLs* | Vitest | **PASSED** | Validates all 6 ventures, branches, external links, NorthWestSheds & RedLotus attribution |
+| - *Deterministic SPA Route Resolver & Slug Normalizer* | Vitest | **PASSED** | Validates `/`, `/mirror-review`, all 6 `/<Venture>` routes & fallback |
+| - *MirrorReview Editorial Dataset & Privacy Boundary* | Vitest | **PASSED** | Validates 4 public PDFs, 4 essays, 3 pillars & exclusion of private contracts/invoices |
 | - *AstroNight Gaming Matrix* | Vitest | **PASSED** | Validates Hytale, Minecraft, and Chess mappings |
-| - *Dynamic Header Navigation Invariants* | Vitest | **PASSED** | Validates 6 nav items and DOM target element associations |
+| - *Dynamic Header Navigation Invariants* | Vitest | **PASSED** | Validates 7 nav items and DOM target element associations |
 

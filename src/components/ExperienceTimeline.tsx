@@ -27,7 +27,7 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
           </h2>
         </div>
         <p className="text-sm text-slate-400 mt-1">
-          High-frequency financial systems, DevOps leadership, and production-tested site reliability.
+          Equity derivatives pricing support, Revature DevOps automation, and the BarnesVentures engineering portfolio.
         </p>
       </div>
 

@@ -1,12 +1,35 @@
-# StrayStromStudios Public Milestone Changelog (`CHANGELOG.md`)
+# BarnesVentures Public Milestone Changelog (`CHANGELOG.md`)
 
 *Milestone-Frequency Release Notes — Written for End Users, Stakeholders, and Clients*
 
 ---
 
+## [2.2.0] - 2026-11-27
+### Milestone: BarnesVentures Domain Rebrand & Reviewed MirrorReview Editorial Launch
+- **BarnesVentures Brand & Domain Transition**:
+  - Unified the portfolio portal under **BarnesVentures** (`BarnesVentures.site`), aligning site navigation, headers, metadata, and AI advisory context with Mirror Review publication coverage.
+- **Reviewed Mirror Review Editorial Proofs**:
+  - Updated `/mirror-review` with the reviewed Cover Story (*"Designing Resilience Across Technology, People, and the Physical World"*) and CXO Thought Leadership essay (*"Seeing Around Corners: A Systems Approach to AI Resilience"*).
+- **Updated Experience & Parent Brand Coverage**:
+  - Updated Citi Equity Derivatives Pricing Application SME details, Revature Associate DevOps Engineer role, NorthWestSheds (`NWSheds.com`) parent brand attribution on MiniBarnMaster, and full six-venture coverage across the Engineering Experience Timeline.
+
+---
+
+## [2.1.0] - 2026-11-24
+### Milestone: MirrorReview 2026 Editorial Hub & Barnes Ventures Dedicated Pages
+- **MirrorReview 2026 Cover Story Experience**:
+  - Added a dedicated MirrorReview landing section on the main portfolio page and a full editorial hub at `/mirror-review`.
+  - Features public cover and story PDF previews, quantified SRE impact metrics, the Barnes Ventures Common Thread narrative, and the three Executive Thought Leadership essays (*Seeing Around Corners*, *AI as an Amplifier, Not a Replacement*, and *Resilience From Day One*).
+- **Barnes Ventures Three-Branch Portfolio**:
+  - Reorganized the Founder Ventures section under the three Barnes Ventures branches—**NeuroDiverse Support**, **Family Ventures**, and **Legal / Educational**—with transparent pre-revenue / open-beta and open-source community posture.
+- **Dedicated Venture Pages & Live Launch Links**:
+  - Launched dedicated in-app deep-dive pages at `/RapportVerse`, `/Ascend-ATS`, `/Mentra-Collective`, `/MiniBarnMaster`, `/LifeCreatesArt`, and `/OdenNexus`, paired with direct external links to each live application and RedLotus open-source attribution on ODEN Nexus.
+
+---
+
 ## [2.0.0] - 2026-09-15
-### Milestone: StrayStromStudios Portfolio & SRE Advisory Portal Launch
-- **Official Firm Launch**: Transitioned into StrayStromStudios, the engineering portfolio, founder venture showcase, and architecture consulting firm for **Christopher (Chris) Barnes** (**AstroNight**).
+### Milestone: Portfolio & SRE Advisory Portal Launch (now BarnesVentures)
+- **Official Firm Launch**: Transitioned into the official engineering portfolio, founder venture showcase, and architecture consulting firm for **Christopher (Chris) Barnes** (**AstroNight**), now unified under **BarnesVentures**.
 - **Dual-Persona Profile Engine**:
   - Interactive profile centerpiece (`#astronight-profile-card`) allowing visitors to alternate between the **AstroNight SME** identity and the **Christopher Barnes, SRE** professional profile.
   - Showcases verified production track records: 99.98% System Availability at Citi Group supporting $2.5M+/day in equity derivatives flow, -30% MTTR reduction, and -60% repeat incident elimination.
