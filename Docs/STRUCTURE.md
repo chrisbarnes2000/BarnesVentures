@@ -3,9 +3,9 @@
 ```
 /
 ├── server.ts                              # Express server with Vite middleware & portfolio API
-├── package.json                           # Package metadata & scripts (barnesventures v2.3.0)
+├── package.json                           # Package metadata & scripts (barnesventures v2.4.0)
 ├── metadata.json                          # AI Studio applet configuration & permissions
-├── index.html                             # HTML entry point with favicon & synchronized SEO meta tags
+├── index.html                             # HTML entry point with favicon, GA4 (G-N0QKPX8G9P), Vemetric & SEO meta tags
 ├── firestore.rules                        # Cloud Firestore security rules
 ├── firebase-applet-config.json            # Firebase client credentials
 ├── AGENTS.md                              # Agent persistent persona, workflow, Power of 10 & WCAG rules
@@ -30,13 +30,15 @@
     ├── data/
     │   ├── mockData.ts                    # Profile datasets, ventures, competencies & metrics
     │   ├── founder_ventures.json          # Barnes Ventures 3-branch definitions, routes & URLs
-    │   └── mirrorReviewData.ts            # MirrorReview 2026 editorial copy, quotes & PDF registry
+    │   ├── mirrorReviewData.ts            # MirrorReview 2026 B2B deal, drafting phases, quotes & PDF registry
+    │   └── mirrorReviewTexts.ts           # MirrorReview text-only drafts & final manuscript archive
     ├── components/
     │   ├── SiteHeader.tsx                 # Sticky navigation, scrollspy & sensory preferences
     │   ├── SiteFooter.tsx                 # Venture route directory & MirrorReview backlink footer
     │   ├── ProfileHeroCard.tsx            # Centerpiece profile card with #astronight-profile-card
     │   ├── MirrorReviewLandingSection.tsx # Dedicated MirrorReview 2026 landing spotlight
-    │   ├── MirrorReviewPage.tsx           # Dedicated /mirror-review editorial hub & PDF previewer
+    │   ├── MirrorReviewPage.tsx           # Dedicated /mirror-review B2B deal, drafting, proof & release hub
+    │   ├── MirrorReviewTextArchive.tsx    # Text-only MirrorReview draft/final output reader & downloader
     │   ├── VenturesSection.tsx            # Barnes Ventures 3-branch showcase & external links
     │   ├── VentureDetailPage.tsx          # Dedicated /<VentureSlug> monograph & launch pages
     │   ├── ExperienceTimeline.tsx         # Work history, Citi 99.98% uptime & leadership
@@ -46,7 +48,8 @@
     │   ├── PageBackgroundFlow.tsx         # Vertical architectural spine & downward flow backdrop
     │   └── BackToTopButton.tsx            # Accessible floating return-to-top button past Overview
     └── utils/
-        ├── firebase.ts                    # Firebase Firestore initialization & error handling
+        ├── analytics.ts                   # Firebase/GA4 (G-N0QKPX8G9P) & Vemetric (A04avu3zuNVrKvWs) tracking
+        ├── firebase.ts                    # Firebase Firestore/Analytics initialization & error handling
         ├── routing.ts                     # Deterministic History API route resolver & normalizer
         └── scroll.ts                      # Bounded scroll visibility & progress invariants
 ```

@@ -4,6 +4,29 @@
 
 ---
 
+## [2.4.0] - 2026-11-27
+### MirrorReview B2B Deal, Editorial Drafting & Final Release Hub + Firebase/GCP & Vemetric Analytics
+- **MirrorReview Dedicated Page Refocus (`src/components/MirrorReviewPage.tsx`, `src/data/mirrorReviewData.ts`, `src/types.ts`)**:
+  - Replaced the duplicate magazine-essay layout on `/mirror-review` with a structured 4-stage showcase covering: **01. B2B Deal & Commercial Scope** (`#mr-b2b-deal`: Pay-After-Publication terms, 100% advertiser copyright & self-reuse rights, permanent do-follow SEO backlink, deliverables status, and readership reach without exposing private signed contracts/invoices/emails); **02. Editorial Drafting & Revision Lifecycle** (`#mr-editorial-drafting`: 6 production phases and QA coach revision log); **03. Final Product Release & Editorial Proofs** (`#mr-editorial-pdfs`: pending/live URL launch slot and interactive PDF viewer for 6 public/draft PDFs including `Front Cover Placement`, `Cover Story Magazine Spread (Nov 20 Rev)`, `Reviewed Cover Story Manuscript`, `Reviewed CXO Article`, `BarnesVentures Feature Copy`, and `MR IQ`); and **04. Text-Only Drafts & Final Output Archive**.
+- **Text-Only Drafts & Final Output Archive (`src/components/MirrorReviewTextArchive.tsx`, `src/data/mirrorReviewTexts.ts`)**:
+  - Added accessible bottom archive section (`#mr-text-only-archive`) with selector tabs for `Reviewed Cover Story`, `Reviewed CXO Essay`, `Ventures Manuscript`, and `Original Q&A Draft`, complete with clipboard copy (`aria-live="polite"`) and client-side `.txt` Blob download.
+- **Firebase/GCP & Vemetric Analytics Tracking (`index.html`, `firebase-applet-config.json`, `src/utils/firebase.ts`, `src/utils/analytics.ts`, `src/App.tsx`, `package.json`, `server.ts`)**:
+  - Configured Google/Firebase/GCP Measurement ID **`G-N0QKPX8G9P`** in `index.html` (`gtag.js`), `firebase-applet-config.json`, and `src/utils/firebase.ts` (`getFirebaseAnalytics()` using `firebase/analytics` `isSupported()` + `getAnalytics()`), alongside Vemetric project token **`A04avu3zuNVrKvWs`** (`https://cdn.vemetric.com/main.js`).
+  - Added `src/utils/analytics.ts` (`trackPageView`, `trackAnalyticsEvent`) wired into `src/App.tsx` route changes and bumped `package.json` & `/api/health` to `2.4.0`.
+- **Automated Tests (`tests/unit/portfolio.test.ts`)**:
+  - Updated MirrorReview invariants for 6 proofs, `b2bDeal`, `draftingStages`, `revisionNotes`, zero `straystrom` leak across public data, and added test #12 verifying `mirrorReviewTextOutputs` and `G-N0QKPX8G9P` / `A04avu3zuNVrKvWs` analytics constants (12/12 passing).
+
+---
+
+## [2.3.4] - 2026-11-27
+### Consulting Form Updates: Optional Company & Free-Text Focus Topic Input (`ConsultingSection.tsx`)
+- **Company / Organization Optional (`src/components/ConsultingSection.tsx`)**:
+  - Updated `#consulting-affiliation` label to `Company / Organization (Optional)`, removed `required` / `aria-required="true"`, and removed `!affiliation.trim()` from `handleSubmit` required-field blocking while keeping bounded string serialization (`affiliation.trim().slice(0, 128)`) compatible with `firestore.rules`.
+- **Focus Area / Topic Input (`src/components/ConsultingSection.tsx`)**:
+  - Replaced `select#consulting-topic` dropdown with a text `input#consulting-topic` (`maxLength={128}`), keeping Advisory Track card clicks wired to prefill the input and falling back to `'General Architectural Inquiry'` if submitted blank.
+
+---
+
 ## [2.3.3] - 2026-11-27
 ### Added Revature Profile URL & Portfolio/Ambassador PDF Links (`ExperienceTimeline.tsx`, `mockData.ts`, `types.ts`)
 - **Schema & Data Integration (`src/types.ts`, `src/data/mockData.ts`)**:

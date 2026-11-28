@@ -1,11 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { astroNightProfile, founderVentures } from '../../src/data/mockData';
 import { mirrorReviewFeature } from '../../src/data/mirrorReviewData';
+import { mirrorReviewTextOutputs } from '../../src/data/mirrorReviewTexts';
 import { NAV_SECTIONS } from '../../src/App';
 import { resolveRoute, getCanonicalPath, normalizePathname } from '../../src/utils/routing';
 import { shouldShowBackToTop, computeScrollProgress } from '../../src/utils/scroll';
+import { GA_MEASUREMENT_ID, VEMETRIC_PROJECT_TOKEN } from '../../src/utils/analytics';
 import firebaseConfig from '../../firebase-applet-config.json';
-import { db } from '../../src/utils/firebase';
+import { db, FIREBASE_MEASUREMENT_ID } from '../../src/utils/firebase';
 
 describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
   it('enforces Christopher Barnes ex-Citi SRE identity invariants', () => {
@@ -106,12 +108,13 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
     expect(getCanonicalPath({ page: 'mirror-review' })).toBe('/mirror-review');
   });
 
-  it('validates MirrorReview editorial dataset, BarnesVentures branding, and privacy boundaries', () => {
+  it('validates MirrorReview B2B deal, drafting lifecycle, text archive, and privacy boundaries', () => {
     expect(mirrorReviewFeature.publicationName).toBe('Mirror Review');
     expect(mirrorReviewFeature.entityName).toBe('BarnesVentures');
-    expect(mirrorReviewFeature.documents.length).toBe(4);
-    expect(mirrorReviewFeature.essays.length).toBe(4);
-    expect(mirrorReviewFeature.pillars.length).toBe(3);
+    expect(mirrorReviewFeature.documents.length).toBe(6);
+    expect(mirrorReviewFeature.b2bDeal.deliverables.length).toBe(6);
+    expect(mirrorReviewFeature.draftingStages.length).toBe(6);
+    expect(mirrorReviewFeature.revisionNotes.length).toBeGreaterThanOrEqual(4);
     expect(mirrorReviewFeature.commonThreadQuote).toContain('overlooked by existing systems');
     expect(mirrorReviewFeature.closingAdviceQuote).toContain('Invest in observability');
     expect(JSON.stringify(mirrorReviewFeature).toLowerCase()).not.toContain('straystrom');
@@ -219,5 +222,17 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
       '/assets/aistudio/Revature_Software_Engineer_Client_Ambassador_Program_Briefing_e9b803b3.pdf',
       '/assets/aistudio/RevatureWinterGathering_NY_NJ_20241219_1700-1900_9e63c501.pdf'
     ]);
+  });
+
+  it('validates text-only MirrorReview archive and Firebase/GCP + Vemetric analytics IDs', () => {
+    expect(mirrorReviewTextOutputs.length).toBe(4);
+    for (const doc of mirrorReviewTextOutputs) {
+      expect(doc.content.length).toBeGreaterThan(200);
+      expect(doc.filename.endsWith('.txt')).toBe(true);
+    }
+    expect(GA_MEASUREMENT_ID).toBe('G-N0QKPX8G9P');
+    expect(FIREBASE_MEASUREMENT_ID).toBe('G-N0QKPX8G9P');
+    expect(firebaseConfig.measurementId).toBe('G-N0QKPX8G9P');
+    expect(VEMETRIC_PROJECT_TOKEN).toBe('A04avu3zuNVrKvWs');
   });
 });

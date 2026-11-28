@@ -135,39 +135,207 @@ export const mirrorReviewFeature: MirrorReviewFeatureData = {
   documents: [
     {
       id: 'cover-page',
+      stageTag: 'Final Visual Proof',
       title: 'Front Cover Placement',
-      subtitle: 'November 2026 Edition · MirrorReview.com',
+      subtitle: 'November / December 2026 Edition · MirrorReview.com',
       pdfPath: '/assets/aistudio/Christopher_Barnes_Cover_Page_115eaa1d.pdf',
-      pageCountLabel: '1 Page · Print Cover',
+      pageCountLabel: '1 Page · Front Cover',
       description:
         'Official Mirror Review front cover design featuring Christopher Barnes, Founder of BarnesVentures, under the Resilience Architects 2026 special edition.'
     },
     {
+      id: 'cover-story-spread',
+      stageTag: 'Updated Layout Spread',
+      title: 'Cover Story Magazine Spread (Nov 20 Rev)',
+      subtitle: 'Updated Print & Digital Spread After QA Edits',
+      pdfPath: '/assets/aistudio/Christopher_Barnes_Cover_Story__1__97223ec4.pdf',
+      pageCountLabel: '3 Spreads (6 Pages)',
+      description:
+        'Updated multi-column magazine layout incorporating quote fixes, phrasing corrections, and page-6 metric crop adjustments ahead of final launch sign-off.'
+    },
+    {
       id: 'cover-story',
-      title: 'Reviewed Cover Story',
+      stageTag: 'Editorial Draft',
+      title: 'Reviewed Cover Story Manuscript',
       subtitle: 'Designing Resilience Across Technology, People, and the Physical World',
       pdfPath: '/assets/aistudio/MR_Cover_Story_Christopher_Barnes_-_Reviewed_ea23996b.pdf',
-      pageCountLabel: '7-Page Reviewed Profile',
+      pageCountLabel: '7-Page Reviewed Draft',
       description:
-        'Reviewed leadership cover story covering Citi Equity Derivatives pricing SME & 99.98% uptime, Revature Associate DevOps Engineer CI/CD automation, and all six BarnesVentures platforms.'
+        'Reviewed leadership cover story manuscript verifying Citi Equity Derivatives 99.98% uptime, Revature DevOps CI/CD metrics, and BarnesVentures.site domain attribution.'
     },
     {
       id: 'cxo-article',
+      stageTag: 'Editorial Draft',
       title: 'Reviewed CXO Article',
       subtitle: 'Seeing Around Corners: A Systems Approach to AI Resilience',
       pdfPath: '/assets/aistudio/MR_CXO_Article__Christopher_Barnes_-_Reviewed_ee03dae3.pdf',
       pageCountLabel: '3-Page Reviewed Essay',
       description:
-        'Reviewed executive thought-leadership article exploring neurodivergent systems thinking, deterministic AI boundaries, day-one resilience, and predictive observability.'
+        'Reviewed two-page executive thought-leadership article covering neurodivergent systems thinking, deterministic AI boundaries, day-one resilience, and observability.'
     },
     {
       id: 'portfolio-feature',
+      stageTag: 'Editorial Draft',
       title: 'BarnesVentures Feature Copy',
       subtitle: 'Expanded 3-Part Portfolio & Leadership Manuscript',
       pdfPath: '/assets/aistudio/MIRROR_REVIEW_FEATURE_f6d0404b.pdf',
-      pageCountLabel: '5-Page Feature Copy',
+      pageCountLabel: '5-Page Manuscript',
       description:
-        'Structured breakdown of the three BarnesVentures branches, the Common Thread thesis, and systems-architecture trade-offs across all six platforms.'
+        'Expanded editorial submission breaking down the three BarnesVentures branches, the Common Thread thesis, and systems-architecture lessons across all six platforms.'
+    },
+    {
+      id: 'interview-qa',
+      stageTag: 'Initial Q&A Input',
+      title: 'Interview Questionnaire (MR IQ)',
+      subtitle: 'Structured Founder Q&A Submission (Oct 2026)',
+      pdfPath: '/assets/aistudio/MR_IQ_-_Christopher_B._3bf08b92.pdf',
+      pageCountLabel: '6-Page Source Q&A',
+      description:
+        'Original 13-question structured interview submission establishing factual metrics, timelines, and quotes for the Mirror Review editorial team.'
+    }
+  ],
+  b2bDeal: {
+    publisherEntity: 'Mirror Review Media & Technology',
+    advertiserEntity: 'Christopher Barnes / BarnesVentures (Bonney Lake, WA)',
+    editionTitle:
+      'Resilience Architects: The DevOps & SRE Visionaries Building Unbreakable Systems for Fintech, Climate-Tech & Legal-Tech in 2026',
+    targetPublicationDate: 'December 17, 2026',
+    launchStatus: 'Final Proof QA & Asset Clearance (Pre-Publication)',
+    liveArticleUrl: null,
+    commercialModel:
+      'Pay-After-Publication B2B Sponsored Editorial Program: full editorial drafting, visual layout design, live web deployment, and final PDF review completed prior to final settlement.',
+    copyrightAndReuse:
+      'Advertiser retains 100% copyright over story copy and supplied photography, granting Mirror Review a one-time non-exclusive print and online archive license with unrestricted self-republication and HD PDF sharing rights.',
+    seoBacklinkClause:
+      'Permanent crawlable, do-follow SEO backlink pointing to BarnesVentures.site without nofollow, sponsored, or UGC attributes, delivered alongside live article URL verification before invoicing.',
+    deliverables: [
+      {
+        title: 'Front Cover Placement',
+        detail: 'Featured portrait and BarnesVentures billing on the special edition front cover.',
+        status: 'In Review'
+      },
+      {
+        title: '10-Page Exclusive Leadership Feature',
+        detail: 'In-depth narrative covering Citi EQD, Revature DevOps, and BarnesVentures architecture.',
+        status: 'In Review'
+      },
+      {
+        title: '2-Page Executive Thought Leadership',
+        detail: 'Dedicated CXO essay ("Seeing Around Corners") on AI resilience and predictive observability.',
+        status: 'Completed'
+      },
+      {
+        title: 'Full-Page Venture Advertisement',
+        detail: 'Dedicated showcase highlighting Ascend ATS, Mentra Collective, ODEN Nexus, MiniBarnMaster & RapportVerse.',
+        status: 'In Review'
+      },
+      {
+        title: 'Permanent Online Feature & Do-Follow SEO Backlink',
+        detail: 'Live hosted editorial page on MirrorReview.com linking directly to BarnesVentures.site.',
+        status: 'Scheduled on Launch'
+      },
+      {
+        title: 'Recognition Certificate, HD Digital PDF & 5 Printed Copies',
+        detail: 'Unrestricted shareable HD magazine PDF, official certificate, and 5 physical print issues shipped.',
+        status: 'Scheduled on Launch'
+      }
+    ],
+    readershipReach: [
+      { value: '120,000+', label: 'Print Magazine Subscribers' },
+      { value: '192,000+', label: 'E-Magazine Subscribers' },
+      { value: '78,000+', label: 'Weekly Newsletter Subscribers' },
+      { value: '350,000+', label: 'Total Executive Readership Base' },
+      { value: '6–8 min', label: 'Average Article Read Time' }
+    ],
+    targetAudience: [
+      'Technology CEOs, CTOs & CIOs',
+      'DevOps, SRE & Infrastructure Leaders',
+      'Fintech, Climate-Tech & Legal-Tech Founders',
+      'Enterprise Decision-Makers & Early-Stage Investors'
+    ]
+  },
+  draftingStages: [
+    {
+      id: 'stage-outreach-terms',
+      phase: 'Phase 01',
+      dateRange: 'Sept 1 – Oct 13, 2026',
+      title: 'B2B Outreach, Pre-Seed Scoping & Contract Alignment',
+      summary:
+        'Evaluated special edition fit with Business Development Representative David Jones, clarified pre-revenue BarnesVentures posture, and executed Pay-After-Publication terms locking in copyright retention, do-follow SEO backlinks, and Dec 17 target release.',
+      artifacts: ['Confirmation Scope', 'Additional Terms Schedule'],
+      status: 'Complete'
+    },
+    {
+      id: 'stage-questionnaire',
+      phase: 'Phase 02',
+      dateRange: 'Oct 15 – Oct 28, 2026',
+      title: 'Structured Interview Questionnaire (MR IQ) Submission',
+      summary:
+        'Authored 13 structured engineering responses documenting Citi 99.98% availability, <5s feed failover, Revature CI/CD automation, and how dyslexia/dyscalculia shape non-linear fault analysis.',
+      artifacts: ['MR IQ - Christopher B. PDF'],
+      status: 'Complete'
+    },
+    {
+      id: 'stage-manuscript-drafting',
+      phase: 'Phase 03',
+      dateRange: 'Oct 29 – Nov 2, 2026',
+      title: 'Initial Story Draft & Three-Branch Venture Manuscript',
+      summary:
+        'Received Mirror Review initial Cover Story draft, expanded the three-branch BarnesVentures portfolio blocks and "Common Thread" narrative, and supplied portrait, team, and venture visual assets.',
+      artifacts: ['MIRROR REVIEW FEATURE PDF', 'Visual Asset Package'],
+      status: 'Complete'
+    },
+    {
+      id: 'stage-qa-coach-review',
+      phase: 'Phase 04',
+      dateRange: 'Nov 12 – Nov 19, 2026',
+      title: 'Layout Proofs, Writing-Coach Proofing & Accuracy Audits',
+      summary:
+        'Audited first Cover Page and Cover Story spreads with a writing coach. Identified missing conjunctions, strengthened precision wording, fixed double-preposition phrasing, and flagged clipped 99.98% metric graphics and group photo clearances.',
+      artifacts: ['Reviewed Cover Story PDF', 'Reviewed CXO Article PDF'],
+      status: 'Complete'
+    },
+    {
+      id: 'stage-final-revisions',
+      phase: 'Phase 05',
+      dateRange: 'Nov 20 – Nov 27, 2026',
+      title: 'Updated Magazine Spread QA & BarnesVentures Domain Sync',
+      summary:
+        'Verified Nov 20 layout revision (Cover Story (1)), adjusted final-page layout margin for direct LinkedIn/contact CTA, aligned portfolio domain references to BarnesVentures.site, and finalized team photo clearances.',
+      artifacts: ['Cover Story Magazine Spread (Nov 20 Rev)', 'Front Cover Placement'],
+      status: 'Active QA'
+    },
+    {
+      id: 'stage-launch-release',
+      phase: 'Phase 06',
+      dateRange: 'Target: Dec 17, 2026',
+      title: 'Final Sign-Off, Live Web Publication & Print Fulfillment',
+      summary:
+        'Upon final PDF approval, Mirror Review publishes the permanent web edition with do-follow BarnesVentures.site backlink, issues the shareable HD PDF and recognition certificate, and ships 5 print copies.',
+      artifacts: ['Live MirrorReview.com URL (Pending)', 'HD Digital PDF', '5 Print Issues'],
+      status: 'Pending Launch'
+    }
+  ],
+  revisionNotes: [
+    {
+      location: 'Cover Story · Page 1, Lead Paragraph',
+      changeSummary: 'Replaced "significant financial losses" with "catastrophic financial losses"',
+      rationale: 'Accurately conveys $2.5M+/day equity derivatives trading-floor downtime exposure.'
+    },
+    {
+      location: 'Cover Story · Page 2, Core Thesis Quote',
+      changeSummary: 'Restored missing clause: "The goal isn\'t to avoid failure, but to make failure survivable."',
+      rationale: 'Preserves exact architectural meaning verified against initial draft and interview Q&A.'
+    },
+    {
+      location: 'Cover Story · Page 3, Portfolio Attribution',
+      changeSummary: 'Aligned portfolio domain references to BarnesVentures.site and NorthWestSheds (NWSheds.com)',
+      rationale: 'Ensures published SEO backlinks and venture labels match live public URLs.'
+    },
+    {
+      location: 'Cover Story · Page 5–6, Layout & Visuals',
+      changeSummary: 'Adjusted "individual needs, within mentoring", unclipped 99.98% graphic, and cleared group photo',
+      rationale: 'Eliminates awkward double preposition and ensures crisp metric legibility on print spreads.'
     }
   ]
 };

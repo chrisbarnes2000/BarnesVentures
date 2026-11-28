@@ -11,7 +11,7 @@ export const ConsultingSection: React.FC = () => {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [affiliation, setAffiliation] = useState('');
-  const [selectedTopic, setSelectedTopic] = useState(consultingServices[0].title);
+  const [selectedTopic, setSelectedTopic] = useState('');
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -21,7 +21,7 @@ export const ConsultingSection: React.FC = () => {
     e.preventDefault();
     setErrorMessage(null);
 
-    if (!fullName.trim() || !email.trim() || !affiliation.trim() || !message.trim()) {
+    if (!fullName.trim() || !email.trim() || !message.trim()) {
       setErrorMessage('Please fill in all required fields.');
       return;
     }
@@ -30,7 +30,8 @@ export const ConsultingSection: React.FC = () => {
 
     try {
       // Direct Firestore persistence into vetted_requests matching firestore.rules
-      const fullMessage = `[Topic: ${selectedTopic}]\n\n${message.trim()}`.slice(0, 2000);
+      const resolvedTopic = selectedTopic.trim().slice(0, 128) || 'General Architectural Inquiry';
+      const fullMessage = `[Topic: ${resolvedTopic}]\n\n${message.trim()}`.slice(0, 2000);
       
       const payload = {
         fullName: fullName.trim().slice(0, 128),
@@ -203,14 +204,12 @@ export const ConsultingSection: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="consulting-affiliation" className="block text-xs font-semibold text-slate-300 mb-1">
-                    Company / Organization <span aria-hidden="true">*</span><span className="sr-only">(required)</span>
+                    Company / Organization <span className="font-normal text-slate-400">(Optional)</span>
                   </label>
                   <input
                     id="consulting-affiliation"
                     type="text"
-                    required
                     maxLength={128}
-                    aria-required="true"
                     value={affiliation}
                     onChange={(e) => setAffiliation(e.target.value)}
                     placeholder="e.g., FinTech Labs or University"
@@ -222,17 +221,15 @@ export const ConsultingSection: React.FC = () => {
                   <label htmlFor="consulting-topic" className="block text-xs font-semibold text-slate-300 mb-1">
                     Focus Area / Topic
                   </label>
-                  <select
+                  <input
                     id="consulting-topic"
+                    type="text"
+                    maxLength={128}
                     value={selectedTopic}
                     onChange={(e) => setSelectedTopic(e.target.value)}
+                    placeholder="e.g., SRE Architecture, CI/CD, or General Inquiry"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-sky-500 focus-visible:ring-2 focus-visible:ring-sky-400"
-                  >
-                    {consultingServices.map((s) => (
-                      <option key={s.id} value={s.title}>{s.title}</option>
-                    ))}
-                    <option value="General Architectural Inquiry">General Architectural Inquiry</option>
-                  </select>
+                  />
                 </div>
               </div>
 

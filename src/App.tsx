@@ -14,8 +14,9 @@ import { SiteHeader, NAV_SECTIONS } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { PageBackgroundFlow } from './components/PageBackgroundFlow';
 import { BackToTopButton } from './components/BackToTopButton';
-import { AppRoute, resolveRoute } from './utils/routing';
+import { AppRoute, resolveRoute, getCanonicalPath } from './utils/routing';
 import { shouldShowBackToTop, prefersReducedMotion } from './utils/scroll';
+import { trackPageView } from './utils/analytics';
 
 export { NAV_SECTIONS };
 export type { NavSection } from './components/SiteHeader';
@@ -93,6 +94,12 @@ export default function App() {
       window.removeEventListener('popstate', handlePopState);
     };
   }, []);
+
+  // Report SPA route changes to Firebase/GCP Analytics
+  useEffect(() => {
+    const canonical = getCanonicalPath(activeRoute);
+    trackPageView(canonical, document.title);
+  }, [activeRoute]);
 
   const handleBackToTop = () => {
     window.scrollTo({

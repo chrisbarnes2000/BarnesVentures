@@ -12,7 +12,7 @@
 | **WCAG 2.1 / 2.2 Accessibility** | Level AA Compliance | **PASSED** | Contrast >= 4.5:1, Full Keyboard Nav, ARIA-ready |
 | **TypeScript / Type Safety** | Zero Errors (`tsc --noEmit`) | **PASSED** | 0 Errors, 0 Compiler Warnings |
 | **Build & Bundle Integrity** | `npm run build` Clean Bundle | **PASSED** | Clean Vite build, bundled CommonJS server |
-| **Modularity & File Limits** | All files < 500 lines | **PASSED** | Max file size < 350 lines |
+| **Modularity & File Limits** | All files < 500 lines | **PASSED** | Max component size 451 lines (< 500) |
 | **Firebase Security Rules** | Attribute-based access | **PASSED** | Validated against `firestore.rules` |
 
 ---
@@ -40,7 +40,7 @@
 - **Score**: **PASSED (100%)**
 
 ### Rule 5: High Assertion & Invariant Density
-- **Audit**: Pre-condition validation guards exist on form submission (`!fullName.trim() || !email.trim() || !affiliation.trim() || !message.trim()`), route normalization, and Firestore payloads.
+- **Audit**: Pre-condition validation guards exist on form submission (`!fullName.trim() || !email.trim() || !message.trim()`, optional company affiliation), route normalization, and Firestore payloads.
 - **Result**: Boundary conditions trapped before state mutations.
 - **Score**: **PASSED (100%)**
 
@@ -88,22 +88,25 @@
 
 | File Path | Total Lines | Target (<500 lines) | Status |
 | :--- | :--- | :--- | :--- |
-| `/src/App.tsx` | 246 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/MirrorReviewPage.tsx` | 375 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/MirrorReviewPage.tsx` | 451 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/ProfileHeroCard.tsx` | 360 lines | < 500 lines | **OPTIMAL** |
+| `/src/types.ts` | 311 lines | < 500 lines | **OPTIMAL** |
+| `/src/App.tsx` | 302 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/VentureDetailPage.tsx` | 302 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/VenturesSection.tsx` | 287 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/ConsultingSection.tsx` | 273 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/ConsultingSection.tsx` | 274 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/ExperienceTimeline.tsx` | 230 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/SiteHeader.tsx` | 161 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewLandingSection.tsx` | 156 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/MirrorReviewTextArchive.tsx` | 144 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/CompetenciesMatrix.tsx` | 112 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/NeurodiversitySection.tsx` | 100 lines | < 500 lines | **OPTIMAL** |
+| `/src/utils/firebase.ts` | 90 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/SiteFooter.tsx` | 79 lines | < 500 lines | **OPTIMAL** |
-| `/src/types.ts` | 249 lines | < 500 lines | **OPTIMAL** |
+| `/src/utils/analytics.ts` | 63 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/routing.ts` | 58 lines | < 500 lines | **OPTIMAL** |
 | `/server.ts` | 55 lines | < 500 lines | **OPTIMAL** |
-| `/tests/unit/portfolio.test.ts` | 223 lines | < 500 lines | **OPTIMAL** |
+| `/tests/unit/portfolio.test.ts` | 238 lines | < 500 lines | **OPTIMAL** |
 
 ---
 
@@ -111,16 +114,17 @@
 
 | Test Suite | Framework | Status | Metrics |
 | :--- | :--- | :--- | :--- |
-| `/tests/unit/portfolio.test.ts` | Vitest v5.0 | **PASSED** | 11 tests passed (100% pass rate in vitest) |
+| `/tests/unit/portfolio.test.ts` | Vitest v5.0 | **PASSED** | 12 tests passed (100% pass rate in vitest) |
 | - *Identity Invariants (Christopher Barnes & ex-Citi EQD)* | Vitest | **PASSED** | Validates 99.98% uptime, $2.5M+/day, pronouns, tagline |
 | - *ExperienceTimeline Industry Focus (No Venture Duplication)* | Vitest | **PASSED** | Validates 3 industry roles (Citi, Revature, New Harmony Cafe) without BarnesVentures duplication |
 | - *BarnesVentures 3-Branch Taxonomy, Routes & Live URLs* | Vitest | **PASSED** | Validates all 6 ventures, branches, external links, NorthWestSheds & RedLotus attribution |
 | - *Deterministic SPA Route Resolver & Slug Normalizer* | Vitest | **PASSED** | Validates `/`, `/mirror-review`, all 6 `/<Venture>` routes & fallback |
-| - *MirrorReview Editorial Dataset & Privacy Boundary* | Vitest | **PASSED** | Validates 4 public PDFs, 4 essays, 3 pillars & exclusion of private contracts/invoices |
+| - *MirrorReview Editorial Dataset & Privacy Boundary* | Vitest | **PASSED** | Validates 6 public/draft PDFs, B2B deal scope, 6 drafting phases, revision notes & privacy exclusion |
 | - *AstroNight Gaming Matrix* | Vitest | **PASSED** | Validates Hytale, Minecraft, and Chess mappings |
 | - *Dynamic Header Navigation Invariants* | Vitest | **PASSED** | Validates 7 nav items and DOM target element associations |
 | - *PDF & DOCX Reading Preference Scope* | Vitest | **PASSED** | Validates `#E2F0D9` and Georgia serif are scoped to PDF & DOCX document preferences |
 | - *Firebase Database ID Binding* | Vitest | **PASSED** | Validates Firestore SDK targets provisioned `firestoreDatabaseId` |
 | - *Back-to-Top & Scroll Progress Bounds* | Vitest | **PASSED** | Validates Overview exit threshold (`<= 88px`), subpage threshold, and bounded progress |
 | - *Revature Profile URL & PDF Resource Links* | Vitest | **PASSED** | Validates `https://app.revature.com/profile/ChrisBarnes` and all 4 Revature PDF paths |
+| - *MirrorReview Text-Only Outputs & Analytics Config* | Vitest | **PASSED** | Validates 4 text outputs and `G-N0QKPX8G9P` / `A04avu3zuNVrKvWs` analytics constants |
 

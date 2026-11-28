@@ -1,12 +1,32 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
+import { Analytics, getAnalytics, isSupported } from 'firebase/analytics';
 import firebaseConfig from '../../firebase-applet-config.json';
 
-const app = initializeApp(firebaseConfig);
+export const FIREBASE_MEASUREMENT_ID = firebaseConfig.measurementId || 'G-N0QKPX8G9P';
+
+const app = initializeApp({
+  ...firebaseConfig,
+  measurementId: FIREBASE_MEASUREMENT_ID
+});
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
+
+let analyticsPromise: Promise<Analytics | null> | null = null;
+
+export function getFirebaseAnalytics(): Promise<Analytics | null> {
+  if (typeof window === 'undefined') {
+    return Promise.resolve(null);
+  }
+  if (!analyticsPromise) {
+    analyticsPromise = isSupported()
+      .then((supported) => (supported ? getAnalytics(app) : null))
+      .catch(() => null);
+  }
+  return analyticsPromise;
+}
 
 export enum OperationType {
   CREATE = 'create',

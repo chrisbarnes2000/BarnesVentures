@@ -139,12 +139,71 @@ export interface FoundingVenture {
 }
 
 export interface MirrorReviewDocument {
-  id: 'cover-page' | 'cover-story' | 'cxo-article' | 'portfolio-feature';
+  id:
+    | 'cover-page'
+    | 'cover-story-spread'
+    | 'cover-story'
+    | 'cxo-article'
+    | 'portfolio-feature'
+    | 'interview-qa';
+  stageTag: string;
   title: string;
   subtitle: string;
   pdfPath: string;
   pageCountLabel: string;
   description: string;
+}
+
+export interface MirrorReviewDealDeliverable {
+  title: string;
+  detail: string;
+  status: 'Completed' | 'In Review' | 'Scheduled on Launch';
+}
+
+export interface MirrorReviewAudienceMetric {
+  value: string;
+  label: string;
+}
+
+export interface MirrorReviewB2bDeal {
+  publisherEntity: string;
+  advertiserEntity: string;
+  editionTitle: string;
+  targetPublicationDate: string;
+  launchStatus: string;
+  liveArticleUrl: string | null;
+  commercialModel: string;
+  copyrightAndReuse: string;
+  seoBacklinkClause: string;
+  deliverables: MirrorReviewDealDeliverable[];
+  readershipReach: MirrorReviewAudienceMetric[];
+  targetAudience: string[];
+}
+
+export interface MirrorReviewDraftStage {
+  id: string;
+  phase: string;
+  dateRange: string;
+  title: string;
+  summary: string;
+  artifacts: string[];
+  status: 'Complete' | 'Active QA' | 'Pending Launch';
+}
+
+export interface MirrorReviewRevisionNote {
+  location: string;
+  changeSummary: string;
+  rationale: string;
+}
+
+export interface MirrorReviewTextOutput {
+  id: string;
+  label: string;
+  stageLabel: string;
+  filename: string;
+  title: string;
+  wordCountNote: string;
+  content: string;
 }
 
 export interface MirrorReviewMetric {
@@ -187,6 +246,9 @@ export interface MirrorReviewFeatureData {
   pillars: MirrorReviewPillar[];
   essays: ThoughtLeadershipEssay[];
   documents: MirrorReviewDocument[];
+  b2bDeal: MirrorReviewB2bDeal;
+  draftingStages: MirrorReviewDraftStage[];
+  revisionNotes: MirrorReviewRevisionNote[];
 }
 
 export interface ConsultingInquiry {
