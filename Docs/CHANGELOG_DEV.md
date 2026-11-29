@@ -4,6 +4,32 @@
 
 ---
 
+## [2.4.3] - 2026-11-28
+### MirrorReview Revision 1 & Rev 2 PDFs, Final Cover Separation & Published Copy (Coming Soon) Section (`v2.4.3`)
+- **4 Collaborator Review & Markup PDFs Integrated (`src/types.ts`, `src/data/mirrorReviewData.ts`)**:
+  - Added `MirrorReviewDocumentGroup` (`'final-cover-draft' | 'collaborator-review' | 'draft-archive'`) and integrated the 4 newly submitted PDFs sent to Kayla Glass (RedLotus) & David Jones: Cover Story Revision 1, CXO Article Revision 1, Cover Story Rev 2, and CXO Article Rev 2 (10 safe public/draft PDFs total).
+  - Updated `Phase 05` milestone title/summary to confirm Revision 1 PDFs have been sent for collaborator review.
+- **Separated Final Cover Draft & Final Published Copy (Coming Soon) (`src/components/MirrorReviewDocSelector.tsx`, `src/components/MirrorReviewPublishedSection.tsx`, `src/components/MirrorReviewPage.tsx`)**:
+  - Extracted `MirrorReviewDocSelector` (118 lines, bringing `MirrorReviewPage.tsx` to 402 lines) isolating `Front Cover Placement (Final Draft)` into its own Amber highlight group apart from **Sent to Kayla Glass & David Jones · Revision 1 Review** and **Earlier Drafts, Magazine Spreads & Source Questionnaire**.
+  - Added `05. Final Published Magazine Copy (Coming Soon)` (`#mr-published-copy` & `#btn-mr-published-copy`) featuring a Dec 17, 2026 coming-soon status button that flips automatically when `b2bDeal.liveArticleUrl` goes live.
+- **Tests & Versioning (`package.json`, `server.ts`, `tests/unit/portfolio.test.ts`, `Docs/*`)**:
+  - Bumped `package.json` & `/api/health` to `2.4.3`, updated MirrorReview dataset test assertions for all 10 grouped PDFs (13/13 Vitest passing), and updated docs.
+
+---
+
+## [2.4.2] - 2026-11-28
+### ODEN Nexus & MirrorReview Revisions: Formal Kayla Glass (RedLotus) Attribution & Lineage Boundaries (`v2.4.2`)
+- **ODEN Nexus Formal Attribution, Timeline & Lineage Panel (`src/types.ts`, `src/data/founder_ventures.json`, `src/data/mockData.ts`, `src/components/VentureLineagePanel.tsx`, `src/components/VentureDetailPage.tsx`, `src/components/VenturesSection.tsx`)**:
+  - Updated ODEN Nexus timeline from `2025 – Present` to **`2026 – Present`** (distinguishing Barnes Ventures founding in `2025–Present` from the `2026–Present` ODEN Nexus derivative) and designated Christopher Barnes as `Creator & Lead Architect, ODEN Nexus Enhancements (Derivative of ODEN)`.
+  - Formally credited **Kayla Glass (RedLotus)** for conceiving, naming, and developing the original **ODEN (Observational Diagnostic Entry Network)** and its **`ODEN investigative methodology and computational framework`**, linking **Unverifiable Online** (`https://unverifiableonline.com`), **ODEN System** (`https://odensystem.com`), her separate **ODEN-AI Research System** (`https://oden-ai.com`), and **GitHub** (`https://github.com/redlotus5832`).
+  - Added `VentureOriginLineage` schema and `VentureLineagePanel.tsx` on `/OdenNexus` contrasting the **Original ODEN Foundation** (`"Present, don't conclude"` human-first approval philosophy, spatial mapping, temporal filtering, March 6 AI Helper spec, structural silence & documentary gap analysis, standalone HTML local-first exports) against **Independent ODEN Nexus Enhancements** (`Guardian` write-time validation / `'Investigative Breadcrumbs'`, `IdentityManager`, judicial node taxonomy, `Temporal Playback Engine`, WebCrypto `AES-GCM` BYOK, `CostOracle`, one-click PII redaction, SQLite persistence, and `Sensory Calm` WCAG AA mode), noting Pro/Enterprise tiers remain inactive pending mutual agreement.
+- **MirrorReview Editorial & Plain-Text Archive Sync (`src/data/mirrorReviewData.ts`, `src/data/mirrorReviewTexts.ts`, `src/components/MirrorReviewPage.tsx`)**:
+  - Aligned `commonThreadParagraphs`, `pillars[2]`, `essays[0]`/`[2]`, `b2bDeal.launchStatus`, `draftingStages`, `revisionNotes`, and plain-text outputs (`Reviewed Cover Story`, `Reviewed CXO Essay`, `Ventures Manuscript`) with Kayla Glass (RedLotus)'s formal attribution, `"Present, don't conclude"` recognition, Structural Silence vs. Guardian distinction, and hold on final Mirror Review approval pending collaborator review ahead of **Dec 17, 2026**.
+- **Tests & Versioning (`package.json`, `server.ts`, `tests/unit/portfolio.test.ts`, `Docs/*`)**:
+  - Bumped `package.json` & `/api/health` to `2.4.2`, added test #13 validating ODEN & MirrorReview attribution invariants (13/13 Vitest passing), and updated docs.
+
+---
+
 ## [2.4.1] - 2026-11-27
 ### MirrorReview PDF Preview Fit-to-Height & Resizable Window Height (`MirrorReviewPdfViewer.tsx`, `MirrorReviewPage.tsx`)
 - **PDF Fit Mode & Resizable Height (`src/components/MirrorReviewPdfViewer.tsx`, `src/components/MirrorReviewPage.tsx`)**:

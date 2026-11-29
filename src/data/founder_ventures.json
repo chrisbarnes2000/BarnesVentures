@@ -231,47 +231,90 @@
       "project": "ODEN Nexus",
       "slug": "OdenNexus",
       "founder": "Chris Barnes",
-      "attribution": "Spin-off & enhancement of the open-source evidence-mapping system and methodology by RedLotus (Artistic_Guide3656).",
+      "attribution": "2026–Present derivative enhancement built atop the original ODEN investigative methodology and computational framework created by Kayla Glass (RedLotus) — Unverifiable Online, ODEN System & ODEN-AI.",
       "branch": "legal-educational",
       "branchLabel": "Legal / Educational",
       "category": "investigative",
       "pillar": "Legal-Tech & Civic Accountability",
-      "dates": "2025 – Present",
+      "dates": "2026 – Present",
       "stage": "Open-Source Community Edition · Pre-commercial",
       "routePath": "/OdenNexus",
       "liveUrl": "https://oden-nexus.ai.studio/",
       "secondaryUrl": "https://odensystem.com/",
-      "secondaryLabel": "Original Open-Source (OdenSystem.com)",
-      "tagline": "Observational Diagnostic Entry Network: a local-first legal evidence mapping and FOIA drafting platform built to trace complex institutional histories and surface missing records.",
-      "role": "Founder & Lead Architect",
-      "mission": "Equipping independent researchers and legal advocates with structural tools typically reserved for well-funded litigation teams—mapping judicial actors, timelines, and 'institutional silences' where mandated records are missing.",
-      "problemSummary": "Linear filing cabinets hide relationships across institutional actors and timelines, while large 3D evidence graphs become unmanageable when orphaned edges or missing parent nodes occur. ODEN Nexus maps relationships and flags gaps where mandated records should exist.",
-      "devopsRoleSummary": "Spinning off and enhancing an earlier open-source system and methodology shared by RedLotus (Artistic_Guide3656), architected around a local-first stack, Guardian write-time validation middleware, bring-your-own-key encryption, automated FOIA drafting, and one-click PII/entity redaction views.",
-      "systemsLesson": "Missing data should be surfaced as an auditable signal ('Investigative Breadcrumbs') rather than silently discarded—inside a WCAG 2.1/2.2 AA and low-glare 'Sensory Calm' interface with explicit credit to the original methodology.",
+      "secondaryLabel": "Original ODEN System (OdenSystem.com)",
+      "tagline": "Observational Diagnostic Entry Network Derivative: a local-first legal evidence-mapping and structural integrity enhancement layer built atop the original ODEN system by Kayla Glass (RedLotus).",
+      "role": "Creator & Lead Architect, ODEN Nexus Enhancements (Derivative of ODEN)",
+      "mission": "Drawn to ODEN while navigating complex court proceedings in 2025–2026—and inspired by original ODEN's March 2026 adoption across AI research, OSINT workflows, and human trafficking investigations—strengthening evidence mapping while preserving Kayla Glass's 'Present, don't conclude' human-first investigative philosophy.",
+      "problemSummary": "Linear records conceal relationships across institutional actors and timelines, while large 3D evidence graphs risk broken references or accidental entity conflation. Built atop the original ODEN system and methodology (Kayla Glass / RedLotus), ODEN Nexus pairs structural silence analysis with deterministic write-time graph integrity, legal node taxonomy, and client-side privacy controls.",
+      "devopsRoleSummary": "Independently engineered the 2026 Nexus wrapper around Kayla Glass's original ODEN platform: Guardian write-time middleware surfacing orphaned graph edges as 'Investigative Breadcrumbs' (distinct from ODEN's documentary silence analysis), IdentityManager fuzzy/alias resolution, judicial node classes, Temporal Playback Engine, WebCrypto AES-GCM BYOK encryption, CostOracle token budgeting, global PII redaction, and WCAG 2.1/2.2 AA 'Sensory Calm' UI.",
+      "systemsLesson": "Respecting original methodological parameters—'Present, don't conclude', investigator sign-off, and keeping broken graph links distinguishable from documented institutional silence—lets independent SRE hardening strengthen civic investigations without overriding original authorship.",
       "technologies": {
         "frontend": ["React", "TypeScript", "D3-Force", "React-Konva", "Tailwind CSS"],
-        "backend": ["Local-First Stack", "Guardian Validation Middleware", "ITIL v4 Change Gates"],
-        "database": ["Local-First Encrypted Store", "Bring-Your-Own-Key (BYOK)"],
-        "intelligence_engine": ["Automated FOIA Drafting", "One-Click PII/Entity Redaction"]
+        "backend": ["Local-First SQLite / Browser Store", "Guardian Middleware", "IdentityManager & Temporal Playback"],
+        "database": ["WebCrypto AES-GCM (BYOK)", "One-Click PII Redaction & Export"],
+        "intelligence_engine": ["Present, Don't Conclude Human-First Gates", "CostOracle Token Budgeting"]
       },
-      "status": "Open-Source Community Edition · Pre-commercial",
+      "status": "Open-Source Community Edition · Pre-commercial (Pro/Enterprise Tiers Inactive)",
       "key_architectural_contributions": [
         {
           "feature": "Guardian Write-Time Validation & Investigative Breadcrumbs",
-          "description": "Middleware that prevents orphaned graph edges from breaking large 3D evidence maps and surfaces missing parent records as auditable 'Investigative Breadcrumbs'."
+          "description": "Enforces schema invariants, locks finalized evidence, and recovers broken/orphaned graph edges as traceable 'Investigative Breadcrumbs' (complementary to, and distinct from, original ODEN's structural silence & documentary gap analysis)."
         },
         {
-          "feature": "Local-First Stack & BYOK Encryption",
-          "description": "Bring-your-own-key encryption and local-first persistence paired with one-click PII and entity redaction views."
+          "feature": "IdentityManager & Temporal Playback Engine",
+          "description": "Extends original ODEN's March 6 duplicate-prevention and temporal filtering with fuzzy matching, node aliases, Hard Merge / Soft Alias / SAME_AS user-approved workflows, Actor Equality Protocol, YYYY-MM-DD normalization, and bounded timeline playback."
         },
         {
-          "feature": "Automated FOIA Drafting & Sensory Calm UI",
-          "description": "Structured public-records drafting workflows inside a WCAG 2.1/2.2 AA low-glare 'Sensory Calm' interface, crediting RedLotus (Artistic_Guide3656)."
+          "feature": "WebCrypto AES-GCM (BYOK), PII Redaction & Sensory Calm UI",
+          "description": "Adds browser-local AES-GCM encryption, CostOracle token budgeting, global one-click PII/entity redaction (including redacted PNG exports), local SQLite persistence, WCAG 2.1/2.2 AA compliance, Sensory Calm mode, and #rapportverse trust-orbit integration."
         }
       ],
       "architecture_compliance": {
-        "module_separation": "Guardian write-time validation isolates graph integrity checks from rendering loops.",
-        "state_persistence": "Local-first encrypted workspaces with ITIL v4 change gates and root-cause audit protocols."
+        "module_separation": "Guardian write-time middleware isolates graph integrity checks from rendering loops while honoring ODEN's human approval gate before any AI proposal mutates the investigative graph.",
+        "state_persistence": "Local-first WebCrypto AES-GCM workspaces paired with formal lineage boundaries separating original ODEN / ODEN-AI from ODEN Nexus."
+      },
+      "originLineage": {
+        "foundationTitle": "The Foundation — Original ODEN System & Methodology (Kayla Glass / RedLotus)",
+        "creatorCredit": "Conceived, named, designed, and developed by Kayla Glass (RedLotus) — Observational Diagnostic Entry Network.",
+        "originsTimeline": "Oct 2025 – Early 2026 & Ongoing Independent Development",
+        "foundationSummary": "Originated in October 2025 historical research into the 1909 Arizona Gazette Grand Canyon account at Unverifiable Online (unverifiableonline.com) and formalized in early 2026 into the standalone ODEN System (odensystem.com) and her separate ODEN-AI Research System (oden-ai.com).",
+        "foundationCapabilities": [
+          "ODEN investigative methodology & computational framework: spatial evidence-mapping paradigm, temporal filtering, chronological analysis, and deterministic methodological validation.",
+          "'Present, don't conclude' human-first AI philosophy: investigator remains final decision maker with explicit human sign-off before AI proposals alter the graph, preserving uncertainty and conflicting evidence.",
+          "Structural silence & documentary gap analysis identifying absent institutional documentation as a primary investigative finding.",
+          "Standalone HTML local-first persistence, investigation exports, March 6 AI Helper specification (node normalization, duplicate prevention, merge suggestions), and prior/parallel FOIA, AI researcher, briefing, and methodology-auditing concepts."
+        ],
+        "derivativeTitle": "Independent Engineering Enhancements — ODEN Nexus (Christopher Barnes)",
+        "derivativeTimeline": "2026 – Present (Under Barnes Ventures, Est. 2025)",
+        "derivativeEnhancements": [
+          "Guardian write-time middleware enforcing schema invariants, mutation locks, and recovery of orphaned graph edges/missing parent links as traceable 'Investigative Breadcrumbs'.",
+          "IdentityManager & Cohesion Engine adding fuzzy entity matching, node aliases, Hard Merge / Soft Alias / SAME_AS approval flows, and Actor Equality Protocol.",
+          "Legal & judicial node types (defendant, prosecution, defense, judge, authority), YYYY-MM-DD temporal normalization, and bounded Temporal Playback Engine.",
+          "Browser-local WebCrypto AES-GCM (BYOK) encryption, CostOracle token budgeting, global one-click PII/entity redaction & PNG export, local SQLite storage, WCAG 2.1/2.2 AA Sensory Calm reading mode, and #rapportverse trust-orbit bridge."
+        ],
+        "governanceNote": "ODEN Nexus is an open-source, pre-commercial community edition with Pro/Enterprise tiers inactive. ODEN-AI (oden-ai.com) remains Kayla Glass's separate, independently developed AI research and archival/FOIA platform outside derivative scope unless covered by a formal written mutual agreement.",
+        "ecosystemLinks": [
+          {
+            "label": "Unverifiable Online (Original Research Foundation)",
+            "url": "https://unverifiableonline.com",
+            "description": "Oct 2025 historical research origin of the ODEN methodology"
+          },
+          {
+            "label": "ODEN System (Original Software Platform)",
+            "url": "https://odensystem.com",
+            "description": "Original computational evidence-mapping system by Kayla Glass (RedLotus)"
+          },
+          {
+            "label": "ODEN-AI (Separate Independent Research System)",
+            "url": "https://oden-ai.com",
+            "description": "Kayla Glass's separate AI-assisted research & archival/FOIA platform"
+          },
+          {
+            "label": "Kayla Glass / RedLotus GitHub",
+            "url": "https://github.com/redlotus5832",
+            "description": "Original creator's GitHub profile & repository collaboration handle"
+          }
+        ]
       }
     }
   ]

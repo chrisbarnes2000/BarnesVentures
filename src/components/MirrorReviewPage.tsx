@@ -12,7 +12,8 @@ import { FoundingVenture, MirrorReviewDocument } from '../types';
 import { mirrorReviewFeature } from '../data/mirrorReviewData';
 import { MirrorReviewTextArchive } from './MirrorReviewTextArchive';
 import { MirrorReviewPdfViewer } from './MirrorReviewPdfViewer';
-import { trackAnalyticsEvent } from '../utils/analytics';
+import { MirrorReviewPublishedSection } from './MirrorReviewPublishedSection';
+import { MirrorReviewDocSelector } from './MirrorReviewDocSelector';
 
 interface MirrorReviewPageProps {
   ventures: FoundingVenture[];
@@ -115,7 +116,7 @@ export const MirrorReviewPage: React.FC<MirrorReviewPageProps> = ({
             onClick={() => scrollToAnchor('mr-editorial-pdfs')}
             className="min-h-[40px] px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
-            03. Final Product &amp; Proofs
+            03. Cover &amp; Review Drafts
           </button>
           <button
             type="button"
@@ -123,6 +124,13 @@ export const MirrorReviewPage: React.FC<MirrorReviewPageProps> = ({
             className="min-h-[40px] px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
             04. Text-Only Drafts &amp; Copy
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToAnchor('mr-published-copy')}
+            className="min-h-[40px] px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-amber-300 border border-amber-500/30 text-xs font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            05. Published Copy (Coming Soon)
           </button>
         </nav>
       </header>
@@ -251,10 +259,10 @@ export const MirrorReviewPage: React.FC<MirrorReviewPageProps> = ({
           ))}
         </ol>
 
-        {/* Key Copy & Layout QA Corrections */}
+        {/* Key Copy, Attribution & Layout QA Corrections */}
         <div className="pt-4 border-t border-slate-800/80 space-y-3">
           <h3 className="text-sm font-bold text-slate-200">
-            Writing-Coach &amp; Technical Accuracy QA Log (Nov 18–20 Review)
+            Writing-Coach, Attribution &amp; Technical Accuracy QA Log (Nov 18–28 Review)
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {revisionNotes.map((note) => (
@@ -340,35 +348,12 @@ export const MirrorReviewPage: React.FC<MirrorReviewPageProps> = ({
           )}
         </div>
 
-        {/* Proof & Draft Selector Tabs */}
-        <div
-          role="tablist"
-          aria-label="Select editorial proof or draft PDF document"
-          className="flex flex-wrap items-center gap-2"
-        >
-          {documents.map((doc) => {
-            const isActive = doc.id === activeDoc.id;
-            return (
-              <button
-                key={doc.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => {
-                  setSelectedDocId(doc.id);
-                  trackAnalyticsEvent('mr_select_pdf_proof', { doc_id: doc.id });
-                }}
-                className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                  isActive
-                    ? 'bg-sky-500 text-slate-950 font-bold'
-                    : 'bg-slate-950 text-slate-300 hover:text-slate-100 border border-slate-800'
-                }`}
-              >
-                {doc.title}
-              </button>
-            );
-          })}
-        </div>
+        {/* Separated Proof & Draft Groups */}
+        <MirrorReviewDocSelector
+          documents={documents}
+          activeDocId={activeDoc.id}
+          onSelectDoc={setSelectedDocId}
+        />
 
         {/* Active PDF Embed */}
         <MirrorReviewPdfViewer activeDoc={activeDoc} />
@@ -406,6 +391,12 @@ export const MirrorReviewPage: React.FC<MirrorReviewPageProps> = ({
 
       {/* 04. Text-Only Drafts & Final Output Copy (Bottom Archive) */}
       <MirrorReviewTextArchive />
+
+      {/* 05. Final Published Magazine Copy (Coming Soon) */}
+      <MirrorReviewPublishedSection
+        b2bDeal={b2bDeal}
+        publicationUrl={mirrorReviewFeature.publicationUrl}
+      />
     </article>
   );
 };

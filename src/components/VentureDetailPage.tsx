@@ -11,6 +11,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { FoundingVenture } from '../types';
+import { VentureLineagePanel } from './VentureLineagePanel';
 
 interface VentureDetailPageProps {
   venture: FoundingVenture;
@@ -258,6 +259,9 @@ export const VentureDetailPage: React.FC<VentureDetailPageProps> = ({
           </section>
         </aside>
       </div>
+
+      {/* Dedicated Origin & Derivative Attribution Comparison (when present) */}
+      {venture.originLineage && <VentureLineagePanel lineage={venture.originLineage} />}
 
       {/* Sibling Ventures Switcher */}
       <section

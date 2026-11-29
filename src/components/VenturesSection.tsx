@@ -89,10 +89,11 @@ export const VenturesSection: React.FC<VenturesSectionProps> = ({
             </h2>
           </div>
           <p className="text-sm text-slate-300 leading-relaxed">
-            Organized across three functional branches—NeuroDiverse Support, Family Ventures, and
-            Legal / Educational—out of Bonney Lake, Washington (working title pending Pierce County
-            registration). All six platforms are publicly hosted in pre-client, pre-revenue beta or
-            open-source community edition.
+            Founded under the Barnes Ventures portfolio umbrella (2025–Present) across three
+            functional branches—NeuroDiverse Support, Family Ventures, and Legal / Educational—out
+            of Bonney Lake, Washington (working title pending Pierce County registration). All six
+            platforms are publicly hosted in pre-client, pre-revenue beta or pre-commercial
+            open-source edition.
           </p>
         </div>
 
@@ -271,11 +272,33 @@ export const VenturesSection: React.FC<VenturesSectionProps> = ({
                     href={venture.secondaryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full px-3 py-1.5 rounded-lg bg-slate-950/70 hover:bg-slate-800 text-amber-300 border border-slate-800 text-[11px] font-medium transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-400 outline-none"
+                    className="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-slate-950/70 hover:bg-slate-800 text-amber-300 border border-slate-800 text-[11px] font-medium transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-400 outline-none"
                   >
                     <span>{venture.secondaryLabel || venture.secondaryUrl}</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </a>
+                )}
+
+                {venture.originLineage && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pt-0.5">
+                    <a
+                      href="https://unverifiableonline.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-amber-300/90 hover:text-amber-200 underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-amber-400 rounded outline-none"
+                    >
+                      Unverifiable Online
+                    </a>
+                    <span aria-hidden="true">·</span>
+                    <a
+                      href="https://oden-ai.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-amber-300/90 hover:text-amber-200 underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-amber-400 rounded outline-none"
+                    >
+                      ODEN-AI (Separate)
+                    </a>
+                  </div>
                 )}
               </div>
             </article>

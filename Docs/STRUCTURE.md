@@ -3,7 +3,7 @@
 ```
 /
 ├── server.ts                              # Express server with Vite middleware & portfolio API
-├── package.json                           # Package metadata & scripts (barnesventures v2.4.0)
+├── package.json                           # Package metadata & scripts (barnesventures v2.4.3)
 ├── metadata.json                          # AI Studio applet configuration & permissions
 ├── index.html                             # HTML entry point with favicon, GA4 (G-N0QKPX8G9P), Vemetric & SEO meta tags
 ├── firestore.rules                        # Cloud Firestore security rules
@@ -38,10 +38,13 @@
     │   ├── ProfileHeroCard.tsx            # Centerpiece profile card with #astronight-profile-card
     │   ├── MirrorReviewLandingSection.tsx # Dedicated MirrorReview 2026 landing spotlight
     │   ├── MirrorReviewPage.tsx           # Dedicated /mirror-review B2B deal, drafting, proof & release hub
+    │   ├── MirrorReviewDocSelector.tsx    # Separated Final Cover Draft, Revision 1 & Draft Archive tabs
     │   ├── MirrorReviewPdfViewer.tsx      # Resizable Fit-to-Height PDF proof viewer & zoom/height controls
     │   ├── MirrorReviewTextArchive.tsx    # Text-only MirrorReview draft/final output reader & downloader
+    │   ├── MirrorReviewPublishedSection.tsx # Final Published Magazine Copy (Coming Soon / Live) callout
     │   ├── VenturesSection.tsx            # Barnes Ventures 3-branch showcase & external links
     │   ├── VentureDetailPage.tsx          # Dedicated /<VentureSlug> monograph & launch pages
+    │   ├── VentureLineagePanel.tsx        # Original ODEN vs. ODEN Nexus derivative attribution panel
     │   ├── ExperienceTimeline.tsx         # Work history, Citi 99.98% uptime & leadership
     │   ├── CompetenciesMatrix.tsx         # SRE, DevOps, FinTech & cloud matrix
     │   ├── NeurodiversitySection.tsx        # Cognitive superpower & PDF/DOCX accessibility prefs

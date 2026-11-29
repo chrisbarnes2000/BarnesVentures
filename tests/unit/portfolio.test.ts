@@ -108,10 +108,13 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
     expect(getCanonicalPath({ page: 'mirror-review' })).toBe('/mirror-review');
   });
 
-  it('validates MirrorReview B2B deal, drafting lifecycle, text archive, and privacy boundaries', () => {
+  it('validates MirrorReview B2B deal, drafting lifecycle, separated draft groups, and privacy boundaries', () => {
     expect(mirrorReviewFeature.publicationName).toBe('Mirror Review');
     expect(mirrorReviewFeature.entityName).toBe('BarnesVentures');
-    expect(mirrorReviewFeature.documents.length).toBe(6);
+    expect(mirrorReviewFeature.documents.length).toBe(10);
+    expect(mirrorReviewFeature.documents.filter(d => d.documentGroup === 'final-cover-draft').length).toBe(1);
+    expect(mirrorReviewFeature.documents.filter(d => d.documentGroup === 'collaborator-review').length).toBe(2);
+    expect(mirrorReviewFeature.documents.filter(d => d.documentGroup === 'draft-archive').length).toBe(7);
     expect(mirrorReviewFeature.b2bDeal.deliverables.length).toBe(6);
     expect(mirrorReviewFeature.draftingStages.length).toBe(6);
     expect(mirrorReviewFeature.revisionNotes.length).toBeGreaterThanOrEqual(4);
@@ -234,5 +237,24 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
     expect(FIREBASE_MEASUREMENT_ID).toBe('G-N0QKPX8G9P');
     expect(firebaseConfig.measurementId).toBe('G-N0QKPX8G9P');
     expect(VEMETRIC_PROJECT_TOKEN).toBe('A04avu3zuNVrKvWs');
+  });
+
+  it('enforces Kayla Glass (RedLotus) formal ODEN attribution, 2026 Nexus timeline, and MirrorReview revisions', () => {
+    const oden = founderVentures.find(v => v.project === 'ODEN Nexus');
+    expect(oden?.dates).toBe('2026 – Present');
+    expect(oden?.attribution).toContain('Kayla Glass (RedLotus)');
+    expect(oden?.attribution).toContain('ODEN investigative methodology and computational framework');
+    expect(oden?.originLineage).toBeDefined();
+    expect(oden?.originLineage?.ecosystemLinks.map(l => l.url)).toEqual([
+      'https://unverifiableonline.com',
+      'https://odensystem.com',
+      'https://oden-ai.com',
+      'https://github.com/redlotus5832'
+    ]);
+
+    const serializedOdenAndMr = JSON.stringify({ oden, mirrorReviewFeature, mirrorReviewTextOutputs });
+    expect(serializedOdenAndMr).toContain('Kayla Glass (RedLotus)');
+    expect(serializedOdenAndMr).toContain("Present, don't conclude");
+    expect(serializedOdenAndMr.toLowerCase()).not.toContain('traceability matrix methodology');
   });
 });

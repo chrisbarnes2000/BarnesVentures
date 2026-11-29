@@ -25,7 +25,7 @@ export const astroNightProfile: FounderProfile = {
     "BarnesVentures / RapportVerse - Founder & Systems Architect",
     "BarnesVentures / Ascend ATS - Founder & Lead Architect",
     "BarnesVentures / Mentra Collective - Founder & Lead SRE",
-    "BarnesVentures / ODEN Nexus - Founder & Lead Architect",
+    "BarnesVentures / ODEN Nexus - Creator & Lead Architect, Nexus Enhancements (Derivative of ODEN by Kayla Glass / RedLotus, 2026–Present)",
     "BarnesVentures / MiniBarnMaster - Founder & Lead SRE (NorthWestSheds)",
     "BarnesVentures / LifeCreatesArt - Full-Stack Architect & Lead Engineer"
   ],

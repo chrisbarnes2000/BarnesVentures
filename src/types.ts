@@ -99,6 +99,25 @@ export interface VentureArchitecturalContribution {
   description: string;
 }
 
+export interface VentureLineageEcosystemLink {
+  label: string;
+  url: string;
+  description: string;
+}
+
+export interface VentureOriginLineage {
+  foundationTitle: string;
+  creatorCredit: string;
+  originsTimeline: string;
+  foundationSummary: string;
+  foundationCapabilities: string[];
+  derivativeTitle: string;
+  derivativeTimeline: string;
+  derivativeEnhancements: string[];
+  governanceNote: string;
+  ecosystemLinks: VentureLineageEcosystemLink[];
+}
+
 export interface FoundingVenture {
   project: string;
   slug: string;
@@ -134,18 +153,29 @@ export interface FoundingVenture {
     module_separation: string;
     state_persistence: string;
   };
+  originLineage?: VentureOriginLineage;
   demoUrl?: string;
   repoUrl?: string;
 }
 
+export type MirrorReviewDocumentGroup =
+  | 'final-cover-draft'
+  | 'collaborator-review'
+  | 'draft-archive';
+
 export interface MirrorReviewDocument {
   id:
     | 'cover-page'
+    | 'cover-story-rev1'
+    | 'cxo-article-rev1'
     | 'cover-story-spread'
+    | 'cover-story-rev2'
+    | 'cxo-article-rev2'
     | 'cover-story'
     | 'cxo-article'
     | 'portfolio-feature'
     | 'interview-qa';
+  documentGroup: MirrorReviewDocumentGroup;
   stageTag: string;
   title: string;
   subtitle: string;

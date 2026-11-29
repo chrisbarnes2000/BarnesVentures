@@ -16,9 +16,9 @@ export const mirrorReviewFeature: MirrorReviewFeatureData = {
   commonThreadQuote:
     "Every venture I've founded shares a common thread: they exist to serve people who have been overlooked by existing systems.",
   commonThreadParagraphs: [
-    'BarnesVentures is not a single operating company but a portfolio organized the way Christopher Barnes architects software: by function, with clear boundaries between domains. NeuroDiverse Support holds RapportVerse (Rapprt.Space), Ascend ATS, and Mentra Collective; Family Ventures holds MiniBarnMaster (under Lake Tapps parent brand NorthWestSheds, NWSheds.com) and LifeCreatesArt; and Legal/Educational holds ODEN Nexus, a spin-off and enhancement of an open-source evidence-mapping system shared by RedLotus (Artistic_Guide3656, OdenSystem.com).',
+    'BarnesVentures is not a single operating company but a portfolio organized the way Christopher Barnes architects software: by function, with clear boundaries between domains. Founded in 2025, NeuroDiverse Support holds RapportVerse (Rapprt.Space), Ascend ATS, and Mentra Collective; Family Ventures holds MiniBarnMaster (under Lake Tapps parent brand NorthWestSheds, NWSheds.com) and LifeCreatesArt; and Legal/Educational holds ODEN Nexus (2026–Present), an independent enhancement built atop the original ODEN investigative methodology and computational framework created by Kayla Glass (RedLotus) (UnverifiableOnline.com · OdenSystem.com · separate ODEN-AI at Oden-AI.com).',
     'Beneath the differences runs one architectural posture. Every platform treats accessibility as an invariant for neurodivergent users—from WCAG 2.1/2.2 AA contrast and keyboard navigation to low-stimulation reading modes and cognitive-load safeguards. Every platform builds privacy into its architecture through per-user data isolation, encryption, PII and entity redaction, audit trails, and default-denied telemetry where appropriate.',
-    'And every platform identifies the boundary, validates what crosses it, and surfaces potential failure modes—misleading job edits, exposed personal details, poorly bounded simulations, broken assets, unsuitable structural specs, or missing legal records—before they cause harm.'
+    'And every platform identifies the boundary, validates what crosses it, and surfaces potential failure modes—misleading job edits, exposed personal details, poorly bounded simulations, broken assets, unsuitable structural specs, or orphaned graph edges (distinct from original ODEN’s structural silence and documentary gap analysis)—before they cause harm.'
   ],
   closingAdviceQuote:
     'Invest in observability, automate the predictable, and build a culture where failure is a learning opportunity, not a blame game.',
@@ -81,9 +81,9 @@ export const mirrorReviewFeature: MirrorReviewFeatureData = {
     {
       id: 'legal-tech',
       title: 'Legal-Tech & Civic Accountability',
-      failureDefinition: 'Evidentiary gaps, orphaned graph links, missed FOIA deadlines, or compromised researcher privacy.',
-      resilienceStrategy: 'Local-first storage, Guardian write-time validation surfacing missing records as Investigative Breadcrumbs, BYOK encryption, and one-click PII redaction.',
-      ventures: ['ODEN Nexus']
+      failureDefinition: 'Orphaned graph edges, accidental entity merges, missing institutional records, or compromised researcher privacy.',
+      resilienceStrategy: 'Built atop Kayla Glass (RedLotus)’s original ODEN human-first ("Present, don\'t conclude") and structural silence framework: Nexus adds Guardian write-time validation ("Investigative Breadcrumbs"), IdentityManager, WebCrypto AES-GCM BYOK encryption, and one-click PII redaction.',
+      ventures: ['ODEN Nexus (2026–Present)']
     }
   ],
   essays: [
@@ -95,7 +95,7 @@ export const mirrorReviewFeature: MirrorReviewFeatureData = {
         "I don't just write code; I map systems. I look at how components interact, where failure points hide, and how to architect for resilience before problems surface.",
       paragraphs: [
         'AI resilience begins long before a system encounters a fault. Shaped in part by dyslexia and dyscalculia, Christopher Barnes looks for patterns and dependencies that may not be immediately visible—examining unclear boundaries, missing information, poorly defined handoffs, or brittle assumptions.',
-        'That perspective shapes every platform across BarnesVentures: RapportVerse treats trust boundaries as design requirements, Ascend ATS exposes post-application job edits, ODEN Nexus identifies missing relationships in evidence graphs, and MiniBarnMaster brings Cascade environmental conditions into the design process before a structure is configured.'
+        'That perspective shapes platforms across BarnesVentures: RapportVerse treats trust boundaries as design requirements, Ascend ATS exposes post-application job edits, MiniBarnMaster encodes Cascade weather constraints deterministically, and ODEN Nexus extends Kayla Glass (RedLotus)\'s original ODEN evidence-mapping foundation—where "Present, don\'t conclude" keeps human investigators in control—with Guardian write-time edge recovery.'
       ]
     },
     {
@@ -117,7 +117,7 @@ export const mirrorReviewFeature: MirrorReviewFeatureData = {
         'Reliability, accessibility, and documentation are engineering foundations—not upgrades to be added after a product is built.',
       paragraphs: [
         'In RapportVerse, an adapted NASA JPL "Power of 10" safety standard works alongside ITIL v4 change governance: modular functions, zero compiler warnings, deterministic timer and listener teardown, changelog discipline, and regression testing.',
-        'Across the rest of BarnesVentures, Mentra Collective bounds Monte Carlo simulations and guards mathematical inputs against malformed values, while ODEN Nexus embeds ITIL v4 change gates and root-cause protocols from early development so missing information stays visible rather than silently ignored.'
+        'Across BarnesVentures, Mentra Collective bounds Monte Carlo simulations and guards mathematical inputs against malformed values. In ODEN Nexus (2026–Present), engineering layers respect the original ODEN investigative methodology and human-approval gates ("Present, don\'t conclude") established by Kayla Glass (RedLotus) while enforcing Guardian write-time edge validation and root-cause protocols.'
       ]
     },
     {
@@ -135,63 +135,117 @@ export const mirrorReviewFeature: MirrorReviewFeatureData = {
   documents: [
     {
       id: 'cover-page',
-      stageTag: 'Final Visual Proof',
-      title: 'Front Cover Placement',
+      documentGroup: 'final-cover-draft',
+      stageTag: 'Final Draft · Front Cover',
+      title: 'Front Cover Placement (Final Draft)',
       subtitle: 'November / December 2026 Edition · MirrorReview.com',
       pdfPath: '/assets/aistudio/Christopher_Barnes_Cover_Page_115eaa1d.pdf',
-      pageCountLabel: '1 Page · Front Cover',
+      pageCountLabel: '1 Page · Front Cover Final Draft',
       description:
-        'Official Mirror Review front cover design featuring Christopher Barnes, Founder of BarnesVentures, under the Resilience Architects 2026 special edition.'
+        'Approved visual front cover layout featuring Christopher Barnes, Founder of BarnesVentures, under the Resilience Architects 2026 special edition.'
+    },
+    {
+      id: 'cover-story-rev1',
+      documentGroup: 'collaborator-review',
+      stageTag: 'Sent to Kayla & David · Revision 1',
+      title: 'Cover Story · Revision 1 (Kayla & David Review)',
+      subtitle: 'Full Kayla Glass (RedLotus), UnverifiableOnline, OdenSystem & ODEN-AI Revisions',
+      pdfPath:
+        '/assets/aistudio/MR_Cover_Story_Christopher_Barnes_-_Revision_1_-_RedLotus_ODEN_System__Methodology___AI__d5289fbd.pdf',
+      pageCountLabel: '7-Page Revision 1 Draft',
+      description:
+        'Current Cover Story revision sent to Kayla Glass (RedLotus) and Mirror Review representative David Jones incorporating formal ODEN attribution, 2026 ODEN Nexus timeline separation, "Present, don\'t conclude" recognition, and Origins & Lineage Monograph callout.'
+    },
+    {
+      id: 'cxo-article-rev1',
+      documentGroup: 'collaborator-review',
+      stageTag: 'Sent to Kayla & David · Revision 1',
+      title: 'CXO Article · Revision 1 (Kayla & David Review)',
+      subtitle: 'Seeing Around Corners — RedLotus / ODEN Origins & "Present, Don\'t Conclude" Update',
+      pdfPath:
+        '/assets/aistudio/MR_CXO_Article__Christopher_Barnes_-_Revision_1_-_RedLotus_ODEN_System__Methodology___AI__a431a2db.pdf',
+      pageCountLabel: '4-Page Revision 1 Essay',
+      description:
+        'Current CXO article revision sent to Kayla Glass and David Jones explicitly crediting ODEN\'s "Present, don\'t conclude" human-first AI foundation, March 2026 OSINT/trafficking adoption, and the About ODEN\'s Origins section.'
     },
     {
       id: 'cover-story-spread',
-      stageTag: 'Updated Layout Spread',
-      title: 'Cover Story Magazine Spread (Nov 20 Rev)',
-      subtitle: 'Updated Print & Digital Spread After QA Edits',
+      documentGroup: 'draft-archive',
+      stageTag: 'Layout Spread Draft',
+      title: 'Cover Story Magazine Spread (Nov 20)',
+      subtitle: 'Multi-Column Print Layout Proof Prior to RedLotus Revisions',
       pdfPath: '/assets/aistudio/Christopher_Barnes_Cover_Story__1__97223ec4.pdf',
       pageCountLabel: '3 Spreads (6 Pages)',
       description:
-        'Updated multi-column magazine layout incorporating quote fixes, phrasing corrections, and page-6 metric crop adjustments ahead of final launch sign-off.'
+        'Multi-column magazine layout spread incorporating Nov 18–20 quote and metric crop fixes prior to integrating final Revision 1 text changes.'
+    },
+    {
+      id: 'cover-story-rev2',
+      documentGroup: 'draft-archive',
+      stageTag: 'Intermediate Draft · Rev 2',
+      title: 'Cover Story · RedLotus Draft (Rev 2)',
+      subtitle: 'Intermediate RedLotus / ODEN System Attribution Markups',
+      pdfPath:
+        '/assets/aistudio/MR_Cover_Story_Christopher_Barnes_-_Reviewed_2_-_RedLotus_ODEN_System__Methodology___AI__843282e4.pdf',
+      pageCountLabel: '7-Page Intermediate Markup',
+      description:
+        'Intermediate Cover Story markup adding initial RedLotus / OdenSystem.com attribution blocks ahead of formal Kayla Glass Revision 1 refinements.'
+    },
+    {
+      id: 'cxo-article-rev2',
+      documentGroup: 'draft-archive',
+      stageTag: 'Intermediate Draft · Rev 2',
+      title: 'CXO Article · RedLotus Draft (Rev 2)',
+      subtitle: 'Intermediate RedLotus / ODEN Reference Markups',
+      pdfPath:
+        '/assets/aistudio/MR_CXO_Article__Christopher_Barnes_-_Reviewed_2_-_RedLotus_ODEN_System__Methodology___AI__0ea57ff0.pdf',
+      pageCountLabel: '3-Page Intermediate Markup',
+      description:
+        'Intermediate CXO essay draft inserting initial RedLotus OdenSystem.com citations before expanding into Revision 1 with formal Kayla Glass & ODEN-AI distinctions.'
     },
     {
       id: 'cover-story',
-      stageTag: 'Editorial Draft',
-      title: 'Reviewed Cover Story Manuscript',
-      subtitle: 'Designing Resilience Across Technology, People, and the Physical World',
+      documentGroup: 'draft-archive',
+      stageTag: 'Earlier Reviewed Draft',
+      title: 'Cover Story · Initial Reviewed Draft',
+      subtitle: 'Nov 18 Writing-Coach Proofed Manuscript',
       pdfPath: '/assets/aistudio/MR_Cover_Story_Christopher_Barnes_-_Reviewed_ea23996b.pdf',
-      pageCountLabel: '7-Page Reviewed Draft',
+      pageCountLabel: '7-Page Initial Proof',
       description:
-        'Reviewed leadership cover story manuscript verifying Citi Equity Derivatives 99.98% uptime, Revature DevOps CI/CD metrics, and BarnesVentures.site domain attribution.'
+        'Earlier writing-coach proofed manuscript verifying Citi 99.98% uptime, Revature DevOps metrics, and BarnesVentures.site domains.'
     },
     {
       id: 'cxo-article',
-      stageTag: 'Editorial Draft',
-      title: 'Reviewed CXO Article',
-      subtitle: 'Seeing Around Corners: A Systems Approach to AI Resilience',
+      documentGroup: 'draft-archive',
+      stageTag: 'Earlier Reviewed Draft',
+      title: 'CXO Article · Initial Reviewed Draft',
+      subtitle: 'Seeing Around Corners — Early Reviewed Essay',
       pdfPath: '/assets/aistudio/MR_CXO_Article__Christopher_Barnes_-_Reviewed_ee03dae3.pdf',
-      pageCountLabel: '3-Page Reviewed Essay',
+      pageCountLabel: '3-Page Initial Proof',
       description:
-        'Reviewed two-page executive thought-leadership article covering neurodivergent systems thinking, deterministic AI boundaries, day-one resilience, and observability.'
+        'Earlier reviewed executive essay covering neurodivergent systems thinking, deterministic AI boundaries, and predictive observability.'
     },
     {
       id: 'portfolio-feature',
-      stageTag: 'Editorial Draft',
+      documentGroup: 'draft-archive',
+      stageTag: 'Early Draft Submission',
       title: 'BarnesVentures Feature Copy',
       subtitle: 'Expanded 3-Part Portfolio & Leadership Manuscript',
       pdfPath: '/assets/aistudio/MIRROR_REVIEW_FEATURE_f6d0404b.pdf',
-      pageCountLabel: '5-Page Manuscript',
+      pageCountLabel: '5-Page Early Draft',
       description:
-        'Expanded editorial submission breaking down the three BarnesVentures branches, the Common Thread thesis, and systems-architecture lessons across all six platforms.'
+        'Early editorial submission detailing the three BarnesVentures branches and the Common Thread thesis.'
     },
     {
       id: 'interview-qa',
-      stageTag: 'Initial Q&A Input',
+      documentGroup: 'draft-archive',
+      stageTag: 'Source Input',
       title: 'Interview Questionnaire (MR IQ)',
       subtitle: 'Structured Founder Q&A Submission (Oct 2026)',
       pdfPath: '/assets/aistudio/MR_IQ_-_Christopher_B._3bf08b92.pdf',
       pageCountLabel: '6-Page Source Q&A',
       description:
-        'Original 13-question structured interview submission establishing factual metrics, timelines, and quotes for the Mirror Review editorial team.'
+        'Original 13-question structured interview submission establishing factual metrics, timelines, and quotes.'
     }
   ],
   b2bDeal: {
@@ -200,7 +254,7 @@ export const mirrorReviewFeature: MirrorReviewFeatureData = {
     editionTitle:
       'Resilience Architects: The DevOps & SRE Visionaries Building Unbreakable Systems for Fintech, Climate-Tech & Legal-Tech in 2026',
     targetPublicationDate: 'December 17, 2026',
-    launchStatus: 'Final Proof QA & Asset Clearance (Pre-Publication)',
+    launchStatus: 'Final Attribution & Proof Review Hold (Pending Collaborator Sign-Off Ahead of Dec 17)',
     liveArticleUrl: null,
     commercialModel:
       'Pay-After-Publication B2B Sponsored Editorial Program: full editorial drafting, visual layout design, live web deployment, and final PDF review completed prior to final settlement.',
@@ -298,44 +352,44 @@ export const mirrorReviewFeature: MirrorReviewFeatureData = {
     {
       id: 'stage-final-revisions',
       phase: 'Phase 05',
-      dateRange: 'Nov 20 – Nov 27, 2026',
-      title: 'Updated Magazine Spread QA & BarnesVentures Domain Sync',
+      dateRange: 'Nov 20 – Nov 28, 2026',
+      title: 'Revision 1 & Rev 2 Drafts Sent to Kayla Glass & David Jones',
       summary:
-        'Verified Nov 20 layout revision (Cover Story (1)), adjusted final-page layout margin for direct LinkedIn/contact CTA, aligned portfolio domain references to BarnesVentures.site, and finalized team photo clearances.',
-      artifacts: ['Cover Story Magazine Spread (Nov 20 Rev)', 'Front Cover Placement'],
+        'Delivered updated Revision 1 Cover Story and CXO Article PDFs to Kayla Glass (RedLotus) and Mirror Review representative David Jones — formalizing UnverifiableOnline.com / OdenSystem.com / ODEN-AI.com attribution, 2025 vs. 2026 timelines, and "Present, don\'t conclude" credit — alongside finalized Front Cover Placement.',
+      artifacts: ['Front Cover Placement (Final Draft)', 'Cover Story Revision 1 PDF', 'CXO Article Revision 1 PDF'],
       status: 'Active QA'
     },
     {
       id: 'stage-launch-release',
       phase: 'Phase 06',
       dateRange: 'Target: Dec 17, 2026',
-      title: 'Final Sign-Off, Live Web Publication & Print Fulfillment',
+      title: 'Collaborator PDF Review, Final Sign-Off, Web Launch & Print Fulfillment',
       summary:
-        'Upon final PDF approval, Mirror Review publishes the permanent web edition with do-follow BarnesVentures.site backlink, issues the shareable HD PDF and recognition certificate, and ships 5 print copies.',
-      artifacts: ['Live MirrorReview.com URL (Pending)', 'HD Digital PDF', '5 Print Issues'],
+        'Share final revised PDFs with Kayla Glass (RedLotus) prior to Mirror Review sign-off; upon approval, publish permanent MirrorReview.com web edition with do-follow BarnesVentures.site backlink, issue HD PDF & certificate, and ship 5 print copies.',
+      artifacts: ['Collaborator PDF Sign-Off', 'Live MirrorReview.com URL (Pending)', 'HD PDF & 5 Print Issues'],
       status: 'Pending Launch'
     }
   ],
   revisionNotes: [
     {
-      location: 'Cover Story · Page 1, Lead Paragraph',
-      changeSummary: 'Replaced "significant financial losses" with "catastrophic financial losses"',
-      rationale: 'Accurately conveys $2.5M+/day equity derivatives trading-floor downtime exposure.'
+      location: 'Cover Story & Ventures Manuscript · Formal Creator Attribution',
+      changeSummary: 'Formally attributed "Kayla Glass (RedLotus)" with UnverifiableOnline.com, OdenSystem.com & separate ODEN-AI (Oden-AI.com)',
+      rationale: 'Credits Kayla Glass for conceiving, naming, and building ODEN (Oct 2025–2026) while keeping ODEN-AI distinct.'
     },
     {
-      location: 'Cover Story · Page 2, Core Thesis Quote',
-      changeSummary: 'Restored missing clause: "The goal isn\'t to avoid failure, but to make failure survivable."',
-      rationale: 'Preserves exact architectural meaning verified against initial draft and interview Q&A.'
+      location: 'Portfolio & Manuscript · Timeline & Terminology Standardization',
+      changeSummary: 'Scoped Barnes Ventures (2025–Present) vs. ODEN Nexus derivative (2026–Present) and standardized on "ODEN investigative methodology and computational framework"',
+      rationale: 'Resolves 2025–2026 chronology ambiguity and removes non-original methodology naming.'
     },
     {
-      location: 'Cover Story · Page 3, Portfolio Attribution',
-      changeSummary: 'Aligned portfolio domain references to BarnesVentures.site and NorthWestSheds (NWSheds.com)',
-      rationale: 'Ensures published SEO backlinks and venture labels match live public URLs.'
+      location: 'CXO Essay ("Seeing Around Corners") · Human-First AI & Foundation Distinction',
+      changeSummary: 'Credited ODEN\'s "Present, don\'t conclude" human-first AI philosophy and separated Structural Silence from Guardian Investigative Breadcrumbs',
+      rationale: 'Recognizes intentional original design while distinguishing Nexus write-time middleware, IdentityManager, Temporal Playback, AES-GCM & PII redaction.'
     },
     {
-      location: 'Cover Story · Page 5–6, Layout & Visuals',
-      changeSummary: 'Adjusted "individual needs, within mentoring", unclipped 99.98% graphic, and cleared group photo',
-      rationale: 'Eliminates awkward double preposition and ensures crisp metric legibility on print spreads.'
+      location: 'Cover Story · Page 1–6 Copy & Layout Polish (Nov 18–20)',
+      changeSummary: 'Updated "catastrophic financial losses", restored Page 2 quote clause, fixed double preposition, unclipped 99.98% graphic & held approval pending final PDF review',
+      rationale: 'Ensures technical accuracy, print legibility, and full collaborator verification ahead of Dec 17, 2026 release.'
     }
   ]
 };
