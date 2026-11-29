@@ -3,7 +3,7 @@
 ```
 /
 ├── server.ts                              # Express server with Vite middleware & portfolio API
-├── package.json                           # Package metadata & scripts (barnesventures v2.4.3)
+├── package.json                           # Package metadata & scripts (barnesventures v2.4.4)
 ├── metadata.json                          # AI Studio applet configuration & permissions
 ├── index.html                             # HTML entry point with favicon, GA4 (G-N0QKPX8G9P), Vemetric & SEO meta tags
 ├── firestore.rules                        # Cloud Firestore security rules
@@ -19,7 +19,7 @@
 │   ├── INDEX_ROADMAP.md                   # SRE consulting roadmap & complexity triggers
 │   ├── INDEX_AUDIT.md                     # NASA JPL Power of 10 & WCAG AA scorecard
 │   └── INDEX_MARKETING.md                 # Social broadcast, LinkedIn copy & marketing playbook
-├── public/assets/aistudio/                # Public MirrorReview editorial cover & feature PDFs
+├── public/assets/aistudio/                # Public portrait photo, Revature & MirrorReview editorial PDFs
 ├── tests/unit/
 │   └── portfolio.test.ts                  # Vitest invariants for ventures, routing & MirrorReview
 └── src/

@@ -28,11 +28,22 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
       <div className="absolute -top-24 -right-24 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Header with dual persona toggle */}
+      {/* Header with portrait & dual persona toggle */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl shadow-inner" aria-hidden="true">
-            {isAstro ? '🎮' : '🛠️'}
+        <div className="flex items-center gap-4">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-950 border border-slate-700 ring-2 ring-sky-500/25 overflow-hidden shadow-lg shrink-0 flex items-center justify-center">
+            {profile.avatar.startsWith('/') || profile.avatar.startsWith('http') ? (
+              <img
+                src={profile.avatar}
+                alt={`Portrait of ${profile.realName}, Founder of BarnesVentures`}
+                className="w-full h-full object-cover object-center"
+                loading="eager"
+              />
+            ) : (
+              <span className="text-2xl" aria-hidden="true">
+                {isAstro ? '🎮' : profile.avatar}
+              </span>
+            )}
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">

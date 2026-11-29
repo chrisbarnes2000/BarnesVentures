@@ -12,6 +12,7 @@ import { db, FIREBASE_MEASUREMENT_ID } from '../../src/utils/firebase';
 describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
   it('enforces Christopher Barnes ex-Citi SRE identity invariants', () => {
     expect(astroNightProfile.realName).toContain('Christopher');
+    expect(astroNightProfile.avatar).toBe('/assets/aistudio/Chris1_e544347d.png');
     expect(astroNightProfile.pronouns).toBe('He/They');
     expect(astroNightProfile.heroTagline).toBe('I see systems where others see only code.');
     expect(astroNightProfile.sponsorshipStatement).toBeDefined();

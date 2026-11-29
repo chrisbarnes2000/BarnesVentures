@@ -11,7 +11,7 @@ export const astroNightProfile: FounderProfile = {
   heroSubtitle: "Resilience is designed in, not patched on.",
   elevatorPitch: "Systems thinker, founder, and mission-driven engineer who transforms high-stakes reliability challenges into automated, resilient systems. Maintained 99.98% uptime for Citi's equity derivatives trading floor while reducing incident resolution by 30% through intelligent automation and cross-regional collaboration.",
   sponsorshipStatement: "Seeking sponsors, not just employers—leaders who understand that inclusion isn't simply about accommodation, but about unlocking perspectives that see around corners.",
-  avatar: "🌌",
+  avatar: "/assets/aistudio/Chris1_e544347d.png",
   email: "Chris.Barnes.2000@me.com",
   phone: "+1 (253) 224-1952",
   github: "https://github.com/ChrisBarnes2000",

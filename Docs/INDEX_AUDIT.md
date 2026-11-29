@@ -89,7 +89,7 @@
 | File Path | Total Lines | Target (<500 lines) | Status |
 | :--- | :--- | :--- | :--- |
 | `/src/components/MirrorReviewPage.tsx` | 402 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/ProfileHeroCard.tsx` | 360 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/ProfileHeroCard.tsx` | 371 lines | < 500 lines | **OPTIMAL** |
 | `/src/types.ts` | 341 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/VenturesSection.tsx` | 310 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/VentureDetailPage.tsx` | 306 lines | < 500 lines | **OPTIMAL** |
@@ -110,7 +110,7 @@
 | `/src/utils/analytics.ts` | 63 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/routing.ts` | 58 lines | < 500 lines | **OPTIMAL** |
 | `/server.ts` | 55 lines | < 500 lines | **OPTIMAL** |
-| `/tests/unit/portfolio.test.ts` | 260 lines | < 500 lines | **OPTIMAL** |
+| `/tests/unit/portfolio.test.ts` | 261 lines | < 500 lines | **OPTIMAL** |
 
 ---
 

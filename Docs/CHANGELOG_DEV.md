@@ -4,6 +4,15 @@
 
 ---
 
+## [2.4.4] - 2026-11-28
+### Added Founder Portrait Photo to Overview Hero Card (`ProfileHeroCard.tsx`, `mockData.ts`)
+- **Portrait Integration (`src/data/mockData.ts`, `src/components/ProfileHeroCard.tsx`)**:
+  - Updated `astroNightProfile.avatar` to `/assets/aistudio/Chris1_e544347d.png` and upgraded the Overview hero header badge to render a crisp framed `<img>` portrait (`w-16 h-16 sm:w-20 sm:h-20`, `rounded-2xl`, descriptive WCAG `alt` attribute) with clean fallback handling.
+- **Tests & Versioning (`package.json`, `server.ts`, `tests/unit/portfolio.test.ts`, `Docs/*`)**:
+  - Bumped `package.json` & `/api/health` to `2.4.4`, added Vitest assertion verifying `astroNightProfile.avatar`, and updated documentation.
+
+---
+
 ## [2.4.3] - 2026-11-28
 ### MirrorReview Revision 1 & Rev 2 PDFs, Final Cover Separation & Published Copy (Coming Soon) Section (`v2.4.3`)
 - **4 Collaborator Review & Markup PDFs Integrated (`src/types.ts`, `src/data/mirrorReviewData.ts`)**:
