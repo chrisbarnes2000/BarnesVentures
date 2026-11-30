@@ -8,6 +8,7 @@ import {
   GitBranch
 } from 'lucide-react';
 import { FoundingVenture, VentureBranch } from '../types';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 interface VenturesSectionProps {
   ventures: FoundingVenture[];
@@ -114,7 +115,10 @@ export const VenturesSection: React.FC<VenturesSectionProps> = ({
               role="tab"
               id={`tab-branch-${tab.id}`}
               aria-selected={isSelected}
-              onClick={() => setActiveBranch(tab.id)}
+              onClick={() => {
+                setActiveBranch(tab.id);
+                trackAnalyticsEvent('venture_branch_filtered', { branch: tab.id });
+              }}
               className={`px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:ring-2 focus-visible:ring-sky-400 outline-none ${
                 isSelected
                   ? 'bg-sky-500 text-slate-950 font-bold shadow'
@@ -248,7 +252,14 @@ export const VenturesSection: React.FC<VenturesSectionProps> = ({
                   <button
                     id={`btn-venture-detail-${slugId}`}
                     type="button"
-                    onClick={() => onNavigate(venture.routePath)}
+                    onClick={() => {
+                      trackAnalyticsEvent('venture_detail_click', {
+                        venture: venture.slug,
+                        branch: venture.branch,
+                        placement: 'ventures_grid'
+                      });
+                      onNavigate(venture.routePath);
+                    }}
                     className="flex-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
                   >
                     <span>Dedicated Page</span>
@@ -260,6 +271,7 @@ export const VenturesSection: React.FC<VenturesSectionProps> = ({
                     href={venture.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackAnalyticsEvent('venture_external_click', { venture: venture.slug })}
                     className="flex-1 px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-sky-300 outline-none"
                   >
                     <span>Live App</span>
@@ -272,6 +284,12 @@ export const VenturesSection: React.FC<VenturesSectionProps> = ({
                     href={venture.secondaryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackAnalyticsEvent('venture_external_click', {
+                        venture: venture.slug,
+                        placement: 'secondary_link'
+                      })
+                    }
                     className="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-slate-950/70 hover:bg-slate-800 text-amber-300 border border-slate-800 text-[11px] font-medium transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-400 outline-none"
                   >
                     <span>{venture.secondaryLabel || venture.secondaryUrl}</span>
@@ -285,6 +303,12 @@ export const VenturesSection: React.FC<VenturesSectionProps> = ({
                       href="https://unverifiableonline.com"
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackAnalyticsEvent('oden_ecosystem_click', {
+                          target_label: 'Unverifiable Online',
+                          placement: 'ventures_grid'
+                        })
+                      }
                       className="text-amber-300/90 hover:text-amber-200 underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-amber-400 rounded outline-none"
                     >
                       Unverifiable Online
@@ -294,6 +318,12 @@ export const VenturesSection: React.FC<VenturesSectionProps> = ({
                       href="https://oden-ai.com"
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackAnalyticsEvent('oden_ecosystem_click', {
+                          target_label: 'ODEN-AI (Separate)',
+                          placement: 'ventures_grid'
+                        })
+                      }
                       className="text-amber-300/90 hover:text-amber-200 underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-amber-400 rounded outline-none"
                     >
                       ODEN-AI (Separate)

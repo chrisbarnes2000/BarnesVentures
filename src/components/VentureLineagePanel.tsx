@@ -1,6 +1,7 @@
 import React from 'react';
 import { GitBranch, ExternalLink, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { VentureOriginLineage } from '../types';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 interface VentureLineagePanelProps {
   lineage: VentureOriginLineage;
@@ -87,6 +88,12 @@ export const VentureLineagePanel: React.FC<VentureLineagePanelProps> = ({ lineag
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackAnalyticsEvent('oden_ecosystem_click', {
+                  target_label: link.label,
+                  placement: 'lineage_panel'
+                })
+              }
               className="min-h-[44px] p-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 transition-colors flex flex-col justify-between gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
               <div className="flex items-center justify-between gap-2 text-xs font-bold text-amber-300">

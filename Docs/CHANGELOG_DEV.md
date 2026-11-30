@@ -4,6 +4,35 @@
 
 ---
 
+## [2.4.7] - 2026-11-29
+### Full Portfolio Section Views, Venture Funnels & Community Attribution (`v2.4.7`)
+- **Section Views & Community UTM Attribution (`src/utils/funnels.ts`, `src/utils/analytics.ts`, `src/App.tsx`)**:
+  - Added `src/utils/funnels.ts` parsing `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, and `ref` / `document.referrer` into normalized attribution context automatically merged onto every GA4 (`G-N0QKPX8G9P`) and Vemetric (`A04avu3zuNVrKvWs`) event.
+  - Wired single-shot `IntersectionObserver` section impressions (`useHomeSectionFunnels`, `threshold: 0.25`) emitting `portfolio_section_viewed` and dedicated funnel milestones (`funnel_overview_viewed` through `funnel_consulting_viewed`) with deterministic cleanup.
+  - Added route-level funnel events `community_landing`, `venture_page_viewed`, and `mr_hub_viewed` in `src/App.tsx`.
+- **Venture, Lineage, Revature, MirrorReview & Lead Funnels (`VenturesSection.tsx`, `VentureDetailPage.tsx`, `VentureLineagePanel.tsx`, `MirrorReviewLandingSection.tsx`, `ExperienceTimeline.tsx`, `ProfileHeroCard.tsx`, `ConsultingSection.tsx`, `SiteHeader.tsx`, `SiteFooter.tsx`)**:
+  - Instrumented Dedicated Page clicks (`venture_detail_click`), outbound Venture/Secondary/ODEN ecosystem clicks (`venture_external_click`, `oden_ecosystem_click`), sibling switches (`venture_sibling_click`), MirrorReview spotlight clicks (`mr_landing_hub_click`, `mr_landing_pdf_click`), Revature profile/PDF clicks (`experience_resource_click`), profile contact/CTA clicks (`profile_contact_click`, `profile_consult_cta_click`), Consulting form start (`consulting_form_started`), and header/footer nav clicks (`nav_section_click`, `footer_route_click`).
+- **Funnel Documentation & Tests (`Docs/INDEX_ANALYTICS_FUNNELS.md`, `tests/unit/portfolio.test.ts`, `Docs/*`)**:
+  - Added `/Docs/INDEX_ANALYTICS_FUNNELS.md` with step-by-step Firebase GA4 Explore & Vemetric funnel definitions and UTM templates, plus Vitest test #16 validating attribution sanitization and single-shot section impressions (16/16 passing).
+
+---
+
+## [2.4.6] - 2026-11-29
+### Implemented 2-Tier GDPR/ePrivacy Consent Mode v2, GA4 Deduplication & Conversion Events (`v2.4.6`)
+- **Google Consent Mode v2 & Consent-Gated Vemetric (`index.html`, `src/utils/consent.ts`, `src/utils/analytics.ts`)**:
+  - Set Consent Mode v2 defaults (`ad_storage`, `ad_user_data`, `ad_personalization`, `analytics_storage` = `'denied'`) prior to `gtag('config', 'G-N0QKPX8G9P', { send_page_view: false })` and deferred Vemetric script injection (`cdn.vemetric.com/main.js`, `A04avu3zuNVrKvWs`) until explicit user opt-in.
+  - Added `src/utils/consent.ts` (`bv_privacy_consent_v1`) managing **Tier 1 · Strictly Essential** and **Tier 2 · Analytics & Performance** preferences with defensive parsing.
+  - Deduplicated GA4 tracking in `src/utils/analytics.ts` by dispatching `page_view` and custom events cleanly once via `gtag` while wiring `setAnalyticsCollectionEnabled` on Firebase Analytics (`getFirebaseAnalytics()`).
+- **Accessible 2-Tier Privacy Banner & Modal (`src/components/ConsentBanner.tsx`, `src/components/PrivacyPreferencesModal.tsx`, `src/components/SiteFooter.tsx`, `src/App.tsx`)**:
+  - Added non-blocking bottom banner with equal-prominence **Essential Only**, **Manage Tiers**, and **Accept Analytics** controls (`min-h-[44px]`, WCAG 2.1/2.2 AA contrast & focus rings).
+  - Added accessible modal (`role="dialog"`, Escape key dismissal, focus management, `role="switch"` toggle) paired with a persistent **Privacy & Cookie Preferences** button in `SiteFooter.tsx`.
+- **Expanded Opt-In Event Tracking (`ConsultingSection.tsx`, `ProfileHeroCard.tsx`, `VenturesSection.tsx`)**:
+  - Wired `trackAnalyticsEvent` for `consulting_inquiry_submitted`, `consulting_track_selected`, `persona_switched`, `venture_branch_filtered`, and `venture_external_click` (active only when analytics consent is granted).
+- **Tests & Versioning (`tests/unit/portfolio.test.ts`, `package.json`, `server.ts`, `README.md`, `Docs/*`)**:
+  - Added Vitest test #15 covering default-denied consent invariants, JSON validation, and `syncAnalyticsConsent` toggling (15/15 passing).
+
+---
+
 ## [2.4.5] - 2026-11-29
 ### Public Release Cut (`v2.4.5`), Project README & SEO / Portfolio Meta Files
 - **Public Milestone Release Promotion (`Docs/CHANGELOG.md`, `CHANGELOG.md`, `Docs/INDEX_ROADMAP.md`, `Docs/INDEX_MARKETING.md`)**:

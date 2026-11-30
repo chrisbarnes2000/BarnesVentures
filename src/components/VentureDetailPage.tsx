@@ -11,6 +11,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { FoundingVenture } from '../types';
+import { trackAnalyticsEvent } from '../utils/analytics';
 import { VentureLineagePanel } from './VentureLineagePanel';
 
 interface VentureDetailPageProps {
@@ -65,7 +66,10 @@ export const VentureDetailPage: React.FC<VentureDetailPageProps> = ({
 
         <button
           type="button"
-          onClick={() => onNavigate('/mirror-review')}
+          onClick={() => {
+            trackAnalyticsEvent('venture_to_mr_click', { venture: venture.slug });
+            onNavigate('/mirror-review');
+          }}
           className="text-xs font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-400 rounded outline-none"
         >
           <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
@@ -133,6 +137,12 @@ export const VentureDetailPage: React.FC<VentureDetailPageProps> = ({
               href={venture.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackAnalyticsEvent('venture_external_click', {
+                  venture: venture.slug,
+                  placement: 'venture_hero'
+                })
+              }
               className="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-md whitespace-nowrap focus-visible:ring-2 focus-visible:ring-sky-300 outline-none"
             >
               <span>Launch {venture.project}</span>
@@ -144,6 +154,12 @@ export const VentureDetailPage: React.FC<VentureDetailPageProps> = ({
                 href={venture.secondaryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackAnalyticsEvent('venture_external_click', {
+                    venture: venture.slug,
+                    placement: 'venture_hero_secondary'
+                  })
+                }
                 className="px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-300 border border-slate-700 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-amber-400 outline-none"
               >
                 <span>{venture.secondaryLabel || venture.secondaryUrl}</span>
@@ -286,7 +302,13 @@ export const VentureDetailPage: React.FC<VentureDetailPageProps> = ({
             <button
               key={sibling.slug}
               type="button"
-              onClick={() => onNavigate(sibling.routePath)}
+              onClick={() => {
+                trackAnalyticsEvent('venture_sibling_click', {
+                  from_venture: venture.slug,
+                  to_venture: sibling.slug
+                });
+                onNavigate(sibling.routePath);
+              }}
               className="p-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-left transition-colors flex flex-col justify-between gap-2 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
             >
               <div>

@@ -6,7 +6,21 @@ import { NAV_SECTIONS } from '../../src/App';
 import { resolveRoute, getCanonicalPath, normalizePathname } from '../../src/utils/routing';
 import { shouldShowBackToTop, computeScrollProgress } from '../../src/utils/scroll';
 import { getRouteSeoMetadata } from '../../src/utils/seo';
-import { GA_MEASUREMENT_ID, VEMETRIC_PROJECT_TOKEN } from '../../src/utils/analytics';
+import {
+  createConsentPreferences,
+  parseConsentPreferences
+} from '../../src/utils/consent';
+import {
+  GA_MEASUREMENT_ID,
+  VEMETRIC_PROJECT_TOKEN,
+  isAnalyticsConsentGranted,
+  syncAnalyticsConsent
+} from '../../src/utils/analytics';
+import {
+  PORTFOLIO_SECTION_FUNNELS,
+  dispatchSectionImpression,
+  extractCommunityAttribution
+} from '../../src/utils/funnels';
 import firebaseConfig from '../../firebase-applet-config.json';
 import { db, FIREBASE_MEASUREMENT_ID } from '../../src/utils/firebase';
 
@@ -275,5 +289,48 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
     const odenMeta = getRouteSeoMetadata({ page: 'venture', slug: 'OdenNexus' }, oden);
     expect(odenMeta.title).toContain('ODEN Nexus');
     expect(odenMeta.canonicalPath).toBe('/OdenNexus');
+  });
+
+  it('enforces default-denied 2-tier consent parsing and analytics consent toggling', () => {
+    expect(isAnalyticsConsentGranted()).toBe(false);
+
+    const accepted = createConsentPreferences(true);
+    expect(accepted.essential).toBe(true);
+    expect(accepted.analytics).toBe(true);
+    expect(parseConsentPreferences(JSON.stringify(accepted))?.analytics).toBe(true);
+
+    expect(parseConsentPreferences(null)).toBeNull();
+    expect(parseConsentPreferences('{invalid-json')).toBeNull();
+    expect(
+      parseConsentPreferences(JSON.stringify({ version: 1, essential: false, analytics: true }))
+    ).toBeNull();
+
+    syncAnalyticsConsent(true);
+    expect(isAnalyticsConsentGranted()).toBe(true);
+    syncAnalyticsConsent(false);
+    expect(isAnalyticsConsentGranted()).toBe(false);
+  });
+
+  it('extracts community UTM attribution safely and fires section funnels once per session', () => {
+    const linkedIn = extractCommunityAttribution(
+      '?utm_source=LinkedIn&utm_medium=social&utm_campaign=V2_4_Release',
+      ''
+    );
+    expect(linkedIn).toEqual({
+      traffic_source: 'linkedin',
+      traffic_medium: 'social',
+      traffic_campaign: 'v2_4_release',
+      traffic_ref: 'none'
+    });
+
+    const referrerOnly = extractCommunityAttribution('', 'https://app.revature.com/profile/ChrisBarnes');
+    expect(referrerOnly.traffic_source).toBe('app.revature.com');
+    expect(referrerOnly.traffic_medium).toBe('referral');
+
+    expect(PORTFOLIO_SECTION_FUNNELS.length).toBe(7);
+    const fired = new Set<string>();
+    const venturesSpec = PORTFOLIO_SECTION_FUNNELS[2];
+    expect(dispatchSectionImpression(venturesSpec, 3, fired)).toBe(true);
+    expect(dispatchSectionImpression(venturesSpec, 3, fired)).toBe(false);
   });
 });

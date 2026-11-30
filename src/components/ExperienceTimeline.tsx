@@ -16,6 +16,7 @@ import {
   VolunteerLeadershipItem,
   ExternalResourceLink
 } from '../types';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 const MAX_TIMELINE_ENTRIES = 20;
 const MAX_RESOURCE_LINKS = 6;
@@ -45,6 +46,13 @@ const ResourceLinksRow: React.FC<ResourceLinksRowProps> = ({ resources, contextL
             href={res.url}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackAnalyticsEvent('experience_resource_click', {
+                context: contextLabel,
+                label: res.label,
+                kind: res.kind
+              })
+            }
             aria-label={`${res.label} for ${contextLabel} (opens in new tab)`}
             className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
               isProfile

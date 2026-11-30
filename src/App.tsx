@@ -14,10 +14,26 @@ import { SiteHeader, NAV_SECTIONS } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { PageBackgroundFlow } from './components/PageBackgroundFlow';
 import { BackToTopButton } from './components/BackToTopButton';
+import { ConsentBanner } from './components/ConsentBanner';
+import { PrivacyPreferencesModal } from './components/PrivacyPreferencesModal';
 import { AppRoute, resolveRoute, getCanonicalPath } from './utils/routing';
 import { shouldShowBackToTop, prefersReducedMotion } from './utils/scroll';
-import { trackPageView } from './utils/analytics';
+import {
+  setAnalyticsAttribution,
+  syncAnalyticsConsent,
+  trackAnalyticsEvent,
+  trackPageView
+} from './utils/analytics';
+import {
+  extractCommunityAttribution,
+  useHomeSectionFunnels
+} from './utils/funnels';
 import { applyRouteSeoMetadata } from './utils/seo';
+import {
+  ConsentPreferences,
+  readStoredConsent,
+  saveConsentPreferences
+} from './utils/consent';
 
 export { NAV_SECTIONS };
 export type { NavSection } from './components/SiteHeader';
@@ -32,8 +48,33 @@ export default function App() {
   const [sensoryMenuOpen, setSensoryMenuOpen] = useState<boolean>(false);
   const [largeText, setLargeText] = useState<boolean>(false);
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
+  const [consentPreferences, setConsentPreferences] = useState<ConsentPreferences | null>(() => {
+    const stored = readStoredConsent();
+    if (stored) {
+      syncAnalyticsConsent(stored.analytics);
+    }
+    return stored;
+  });
+  const [privacyModalOpen, setPrivacyModalOpen] = useState<boolean>(false);
+  const communityLandingSentRef = useRef<boolean>(false);
 
   const mainRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const attribution = extractCommunityAttribution(
+      window.location.search,
+      document.referrer || ''
+    );
+    setAnalyticsAttribution({ ...attribution });
+  }, []);
+
+  useHomeSectionFunnels(
+    activeRoute.page === 'home',
+    Boolean(consentPreferences?.analytics)
+  );
 
   const scrollToElement = (elementId: string) => {
     const el = document.getElementById(elementId);
@@ -96,7 +137,7 @@ export default function App() {
     };
   }, []);
 
-  // Sync route SEO tags and report SPA route changes to Firebase/GCP Analytics
+  // Sync route SEO tags and report SPA route/funnel views when analytics consent is active
   useEffect(() => {
     const canonical = getCanonicalPath(activeRoute);
     const routeVenture =
@@ -107,7 +148,34 @@ export default function App() {
       typeof window !== 'undefined' ? window.location.origin : 'https://barnesventures.site';
     const seoMeta = applyRouteSeoMetadata(activeRoute, origin, routeVenture);
     trackPageView(canonical, seoMeta.title);
-  }, [activeRoute]);
+
+    if (consentPreferences?.analytics) {
+      if (!communityLandingSentRef.current) {
+        communityLandingSentRef.current = true;
+        trackAnalyticsEvent('community_landing', { landing_path: canonical });
+      }
+      if (activeRoute.page === 'venture' && routeVenture) {
+        trackAnalyticsEvent('venture_page_viewed', {
+          venture: routeVenture.slug,
+          venture_name: routeVenture.project,
+          branch: routeVenture.branch
+        });
+      } else if (activeRoute.page === 'mirror-review') {
+        trackAnalyticsEvent('mr_hub_viewed', { landing_path: canonical });
+      }
+    }
+  }, [activeRoute, consentPreferences?.analytics]);
+
+  const handleSaveConsent = (analyticsEnabled: boolean) => {
+    const saved = saveConsentPreferences(analyticsEnabled);
+    syncAnalyticsConsent(saved.analytics);
+    setConsentPreferences(saved);
+    setPrivacyModalOpen(false);
+    if (saved.analytics) {
+      const canonical = getCanonicalPath(activeRoute);
+      trackPageView(canonical, document.title);
+    }
+  };
 
   const handleBackToTop = () => {
     window.scrollTo({
@@ -301,10 +369,29 @@ export default function App() {
           )}
         </main>
 
-        <SiteFooter ventures={founderVentures} onNavigate={navigateTo} />
+        <SiteFooter
+          ventures={founderVentures}
+          onNavigate={navigateTo}
+          analyticsConsentEnabled={Boolean(consentPreferences?.analytics)}
+          onOpenPrivacyPreferences={() => setPrivacyModalOpen(true)}
+        />
       </div>
 
       <BackToTopButton visible={showBackToTop} onClick={handleBackToTop} />
+
+      <ConsentBanner
+        visible={consentPreferences === null && !privacyModalOpen}
+        onAcceptAnalytics={() => handleSaveConsent(true)}
+        onEssentialOnly={() => handleSaveConsent(false)}
+        onOpenPreferences={() => setPrivacyModalOpen(true)}
+      />
+
+      <PrivacyPreferencesModal
+        isOpen={privacyModalOpen}
+        initialAnalyticsEnabled={Boolean(consentPreferences?.analytics)}
+        onSavePreferences={handleSaveConsent}
+        onClose={() => setPrivacyModalOpen(false)}
+      />
     </div>
   );
 }

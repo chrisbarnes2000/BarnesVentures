@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sliders } from 'lucide-react';
 import { AppRoute } from '../utils/routing';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 export interface NavSection {
   id: string;
@@ -84,7 +85,10 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
                 key={section.id}
                 id={`nav-btn-${section.id}`}
                 type="button"
-                onClick={() => onSelectSection(section.id)}
+                onClick={() => {
+                  trackAnalyticsEvent('nav_section_click', { section: section.id });
+                  onSelectSection(section.id);
+                }}
                 aria-current={active ? 'page' : undefined}
                 className={`px-2.5 py-1.5 rounded-lg transition-colors duration-200 whitespace-nowrap shrink-0 border focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-900 outline-none ${
                   active

@@ -88,30 +88,34 @@
 
 | File Path | Total Lines | Target (<500 lines) | Status |
 | :--- | :--- | :--- | :--- |
-| `/src/components/MirrorReviewPage.tsx` | 402 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/ProfileHeroCard.tsx` | 371 lines | < 500 lines | **OPTIMAL** |
-| `/src/types.ts` | 341 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/VenturesSection.tsx` | 310 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/VentureDetailPage.tsx` | 306 lines | < 500 lines | **OPTIMAL** |
-| `/src/App.tsx` | 309 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/ConsultingSection.tsx` | 274 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/ExperienceTimeline.tsx` | 230 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/SiteHeader.tsx` | 161 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/MirrorReviewLandingSection.tsx` | 156 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/MirrorReviewPage.tsx` | 403 lines | < 500 lines | **OPTIMAL** |
+| `/src/App.tsx` | 397 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/ProfileHeroCard.tsx` | 387 lines | < 500 lines | **OPTIMAL** |
+| `/src/types.ts` | 342 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/VenturesSection.tsx` | 340 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/VentureDetailPage.tsx` | 328 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/ConsultingSection.tsx` | 296 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/ExperienceTimeline.tsx` | 238 lines | < 500 lines | **OPTIMAL** |
+| `/src/utils/funnels.ts` | 176 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/MirrorReviewLandingSection.tsx` | 169 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/PrivacyPreferencesModal.tsx` | 165 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/SiteHeader.tsx` | 165 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewTextArchive.tsx` | 144 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewPdfViewer.tsx` | 125 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewDocSelector.tsx` | 118 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/CompetenciesMatrix.tsx` | 112 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/VentureLineagePanel.tsx` | 103 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/NeurodiversitySection.tsx` | 100 lines | < 500 lines | **OPTIMAL** |
+| `/src/utils/analytics.ts` | 110 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/VentureLineagePanel.tsx` | 110 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/SiteFooter.tsx` | 106 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/NeurodiversitySection.tsx` | 101 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewPublishedSection.tsx` | 90 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/firebase.ts` | 90 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/SiteFooter.tsx` | 79 lines | < 500 lines | **OPTIMAL** |
-| `/src/utils/analytics.ts` | 63 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/seo.ts` | 81 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/ConsentBanner.tsx` | 75 lines | < 500 lines | **OPTIMAL** |
+| `/src/utils/consent.ts` | 72 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/routing.ts` | 58 lines | < 500 lines | **OPTIMAL** |
 | `/server.ts` | 55 lines | < 500 lines | **OPTIMAL** |
-| `/tests/unit/portfolio.test.ts` | 279 lines | < 500 lines | **OPTIMAL** |
+| `/tests/unit/portfolio.test.ts` | 336 lines | < 500 lines | **OPTIMAL** |
 
 ---
 
@@ -119,7 +123,7 @@
 
 | Test Suite | Framework | Status | Metrics |
 | :--- | :--- | :--- | :--- |
-| `/tests/unit/portfolio.test.ts` | Vitest v5.0 | **PASSED** | 14 tests passed (100% pass rate in vitest) |
+| `/tests/unit/portfolio.test.ts` | Vitest v5.0 | **PASSED** | 16 tests passed (100% pass rate in vitest) |
 | - *Identity Invariants (Christopher Barnes & ex-Citi EQD)* | Vitest | **PASSED** | Validates 99.98% uptime, $2.5M+/day, pronouns, tagline |
 | - *ExperienceTimeline Industry Focus (No Venture Duplication)* | Vitest | **PASSED** | Validates 3 industry roles (Citi, Revature, New Harmony Cafe) without BarnesVentures duplication |
 | - *BarnesVentures 3-Branch Taxonomy, Routes & Live URLs* | Vitest | **PASSED** | Validates all 6 ventures, branches, external links, NorthWestSheds & RedLotus attribution |
@@ -134,4 +138,6 @@
 | - *MirrorReview Text-Only Outputs & Analytics Config* | Vitest | **PASSED** | Validates 4 text outputs and `G-N0QKPX8G9P` / `A04avu3zuNVrKvWs` analytics constants |
 | - *Kayla Glass (RedLotus) ODEN Attribution & Lineage Boundaries* | Vitest | **PASSED** | Validates `2026 – Present` Nexus timeline, `Present, don't conclude`, ecosystem URLs & methodology naming |
 | - *Route-Aware SEO Metadata Resolver* | Vitest | **PASSED** | Validates home, `/mirror-review`, and venture `<title>`, `<meta description>` bounds, and canonical paths |
+| - *Default-Denied 2-Tier Consent & Analytics Gating* | Vitest | **PASSED** | Validates default `denied` state, strict preference JSON parsing, and `syncAnalyticsConsent` gating |
+| - *Community UTM Attribution & Single-Shot Section Funnels* | Vitest | **PASSED** | Validates UTM/referrer normalization and deduplicated session section impressions |
 

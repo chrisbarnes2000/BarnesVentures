@@ -4,6 +4,7 @@ import {
   MapPin, Sparkles, ExternalLink, Gamepad2, Play, MessageSquare
 } from 'lucide-react';
 import { FounderProfile } from '../types';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 interface ProfileHeroCardProps {
   profile: FounderProfile;
@@ -77,7 +78,10 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
             id="btn-persona-christopher"
             type="button"
             aria-pressed={!isAstro}
-            onClick={() => setActivePersona('christopher')}
+            onClick={() => {
+              setActivePersona('christopher');
+              trackAnalyticsEvent('persona_switched', { persona: 'christopher' });
+            }}
             className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none ${
               !isAstro 
                 ? 'bg-sky-500 text-slate-950 shadow-md font-bold' 
@@ -91,7 +95,10 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
             id="btn-persona-astronight"
             type="button"
             aria-pressed={isAstro}
-            onClick={() => setActivePersona('astronight')}
+            onClick={() => {
+              setActivePersona('astronight');
+              trackAnalyticsEvent('persona_switched', { persona: 'astronight' });
+            }}
             className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-purple-400 outline-none ${
               isAstro 
                 ? 'bg-purple-500 text-white shadow-md font-bold' 
@@ -163,6 +170,7 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
             <a 
               id="link-profile-email"
               href={`mailto:${profile.email}`}
+              onClick={() => trackAnalyticsEvent('profile_contact_click', { channel: 'email' })}
               aria-label={`Send email to Christopher Barnes at ${profile.email}`}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
             >
@@ -173,6 +181,7 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
             <a 
               id="link-profile-phone"
               href={`tel:${profile.phone.replace(/[^0-9]/g, '')}`}
+              onClick={() => trackAnalyticsEvent('profile_contact_click', { channel: 'phone' })}
               aria-label={`Call Christopher Barnes at ${profile.phone}`}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors focus-visible:ring-2 focus-visible:ring-emerald-400 outline-none"
             >
@@ -185,6 +194,7 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
               href={profile.github}
               target="_blank" 
               rel="noopener noreferrer"
+              onClick={() => trackAnalyticsEvent('profile_contact_click', { channel: 'github' })}
               aria-label="View Christopher Barnes GitHub profile (opens in new tab)"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors focus-visible:ring-2 focus-visible:ring-indigo-400 outline-none"
             >
@@ -198,6 +208,7 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
               href={profile.linkedin}
               target="_blank" 
               rel="noopener noreferrer"
+              onClick={() => trackAnalyticsEvent('profile_contact_click', { channel: 'linkedin' })}
               aria-label="View Christopher Barnes LinkedIn profile (opens in new tab)"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors focus-visible:ring-2 focus-visible:ring-blue-400 outline-none"
             >
@@ -259,6 +270,7 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
                       href={gaming.platforms.youtube} 
                       target="_blank" 
                       rel="noopener noreferrer"
+                      onClick={() => trackAnalyticsEvent('profile_contact_click', { channel: 'youtube' })}
                       aria-label="Visit AstroNight on YouTube"
                       className="inline-flex items-center gap-1 text-red-400 hover:text-red-300 transition-colors font-medium text-[11px] focus-visible:ring-2 focus-visible:ring-red-400 outline-none"
                     >
@@ -271,6 +283,7 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
                       href={gaming.platforms.discord} 
                       target="_blank" 
                       rel="noopener noreferrer"
+                      onClick={() => trackAnalyticsEvent('profile_contact_click', { channel: 'discord' })}
                       aria-label="Join AstroNight Discord Community"
                       className="inline-flex items-center gap-1 text-indigo-400 hover:text-indigo-300 transition-colors font-medium text-[11px] focus-visible:ring-2 focus-visible:ring-indigo-400 outline-none"
                     >
@@ -358,7 +371,10 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
             <button
               id="btn-inquire-consult-quick"
               type="button"
-              onClick={() => onNavigateToSection('consulting')}
+              onClick={() => {
+                trackAnalyticsEvent('profile_consult_cta_click', { placement: 'hero_footer' });
+                onNavigateToSection('consulting');
+              }}
               className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition-all flex items-center gap-1.5 shadow focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
             >
               <span>Book Architecture Consultation</span>

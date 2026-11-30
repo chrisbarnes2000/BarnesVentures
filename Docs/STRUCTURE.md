@@ -3,7 +3,7 @@
 ```
 /
 ├── server.ts                              # Express server with Vite middleware & portfolio API
-├── package.json                           # Package metadata, SEO keywords & scripts (barnesventures v2.4.5)
+├── package.json                           # Package metadata, SEO keywords & scripts (barnesventures v2.4.7)
 ├── metadata.json                          # AI Studio applet configuration & permissions
 ├── index.html                             # HTML entry with SEO/OG/Twitter/JSON-LD, manifest, GA4 & Vemetric
 ├── README.md                              # Root portfolio overview, venture taxonomy & developer setup guide
@@ -20,7 +20,8 @@
 │   ├── STRUCTURE.md                       # Directory mapping & file tree
 │   ├── INDEX_ROADMAP.md                   # SRE consulting roadmap & complexity triggers
 │   ├── INDEX_AUDIT.md                     # NASA JPL Power of 10 & WCAG AA scorecard
-│   └── INDEX_MARKETING.md                 # Social broadcast, LinkedIn copy & marketing playbook
+│   ├── INDEX_MARKETING.md                 # Social broadcast, LinkedIn copy & marketing playbook
+│   └── INDEX_ANALYTICS_FUNNELS.md         # Firebase GA4 & Vemetric funnel definitions & UTM guide
 ├── public/
 │   ├── favicon.ico                        # Site favicon icon
 │   ├── robots.txt                         # Search crawler allow directives & sitemap reference
@@ -57,10 +58,14 @@
     │   ├── NeurodiversitySection.tsx        # Cognitive superpower & PDF/DOCX accessibility prefs
     │   ├── ConsultingSection.tsx          # Advisory services & Firestore inquiry form
     │   ├── PageBackgroundFlow.tsx         # Vertical architectural spine & downward flow backdrop
-    │   └── BackToTopButton.tsx            # Accessible floating return-to-top button past Overview
+    │   ├── BackToTopButton.tsx            # Accessible floating return-to-top button past Overview
+    │   ├── ConsentBanner.tsx              # Non-blocking 2-tier privacy consent prompt
+    │   └── PrivacyPreferencesModal.tsx    # WCAG AA modal for Essential vs. Analytics consent
     └── utils/
-        ├── analytics.ts                   # Firebase/GA4 (G-N0QKPX8G9P) & Vemetric (A04avu3zuNVrKvWs) tracking
+        ├── analytics.ts                   # Consent-gated GA4 (G-N0QKPX8G9P) & Vemetric (A04avu3zuNVrKvWs) tracking
+        ├── consent.ts                     # Bounded 2-tier privacy preference persistence & parser
         ├── firebase.ts                    # Firebase Firestore/Analytics initialization & error handling
+        ├── funnels.ts                     # Community UTM attribution & section/venture funnel observer
         ├── routing.ts                     # Deterministic History API route resolver & normalizer
         ├── scroll.ts                      # Bounded scroll visibility & progress invariants
         └── seo.ts                         # Route-aware title, description, OG & canonical updater

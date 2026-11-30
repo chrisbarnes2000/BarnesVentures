@@ -48,7 +48,7 @@ Chris harnesses neurodivergent cognition (Dyslexia & Dyscalculia) as a system-th
 
 ## 📊 Telemetry, SEO & Meta Architecture
 
-- **Analytics**: Google Analytics 4 / Firebase Analytics (`G-N0QKPX8G9P`) and Vemetric (`A04avu3zuNVrKvWs`) wired in `index.html`, `src/utils/firebase.ts`, and `src/utils/analytics.ts`.
+- **Analytics & 2-Tier Consent (`Google Consent Mode v2`)**: Opt-in **Tier 2 Analytics** (`G-N0QKPX8G9P` GA4/Firebase Analytics & `A04avu3zuNVrKvWs` Vemetric) defaults to `denied` until accepted via the accessible privacy banner or footer **Privacy & Cookie Preferences** dialog (`src/utils/consent.ts`, `src/components/ConsentBanner.tsx`, `src/components/PrivacyPreferencesModal.tsx`). Zero ad/retargeting storage is ever enabled.
 - **SEO & Social Cards**: Route-aware `document.title`, canonical URLs, `<meta name="description">`, OpenGraph, Twitter Cards, Schema.org JSON-LD (`Person` + `ProfessionalService`), `public/site.webmanifest`, `public/robots.txt`, and `public/sitemap.xml`.
 
 ---

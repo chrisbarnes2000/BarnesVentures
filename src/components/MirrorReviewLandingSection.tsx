@@ -1,6 +1,7 @@
 import React from 'react';
 import { BookOpen, ArrowRight, ExternalLink, FileText, ShieldCheck, Layers } from 'lucide-react';
 import { mirrorReviewFeature } from '../data/mirrorReviewData';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 interface MirrorReviewLandingSectionProps {
   onNavigate: (path: string) => void;
@@ -43,6 +44,9 @@ export const MirrorReviewLandingSection: React.FC<MirrorReviewLandingSectionProp
               href={mirrorReviewFeature.publicationUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackAnalyticsEvent('mr_landing_pdf_click', { target: 'publication_site' })
+              }
               className="text-sky-400 hover:text-sky-300 underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-sky-400 rounded outline-none"
             >
               Mirror Review
@@ -62,7 +66,10 @@ export const MirrorReviewLandingSection: React.FC<MirrorReviewLandingSectionProp
           <button
             id="btn-open-mirror-review-hub"
             type="button"
-            onClick={() => onNavigate('/mirror-review')}
+            onClick={() => {
+              trackAnalyticsEvent('mr_landing_hub_click', { source: 'landing_spotlight' });
+              onNavigate('/mirror-review');
+            }}
             className="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shadow-md whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-sky-300 outline-none"
           >
             <span>Read Editorial Hub</span>
@@ -74,6 +81,9 @@ export const MirrorReviewLandingSection: React.FC<MirrorReviewLandingSectionProp
               href={coverPdf.pdfPath}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackAnalyticsEvent('mr_landing_pdf_click', { doc_id: coverPdf.id })
+              }
               className="flex-1 px-3 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
             >
               <FileText className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
@@ -85,6 +95,9 @@ export const MirrorReviewLandingSection: React.FC<MirrorReviewLandingSectionProp
               href={storyPdf.pdfPath}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackAnalyticsEvent('mr_landing_pdf_click', { doc_id: storyPdf.id })
+              }
               className="flex-1 px-3 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
             >
               <FileText className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />

@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { 
   Send, CheckCircle2, Shield, AlertCircle, 
   HelpCircle, Clock, Calendar, Mail, FileText 
 } from 'lucide-react';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../utils/firebase';
+import { trackAnalyticsEvent } from '../utils/analytics';
 import { consultingServices } from '../data/mockData';
 
 export const ConsultingSection: React.FC = () => {
@@ -16,6 +17,17 @@ export const ConsultingSection: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const hasStartedFormRef = useRef<boolean>(false);
+
+  const handleFormStart = () => {
+    if (hasStartedFormRef.current) {
+      return;
+    }
+    hasStartedFormRef.current = true;
+    trackAnalyticsEvent('consulting_form_started', {
+      has_prefilled_topic: Boolean(selectedTopic.trim())
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,6 +57,10 @@ export const ConsultingSection: React.FC = () => {
       };
 
       await addDoc(collection(db, 'vetted_requests'), payload);
+      trackAnalyticsEvent('consulting_inquiry_submitted', {
+        has_company: Boolean(affiliation.trim()),
+        topic: resolvedTopic
+      });
       setSubmitted(true);
     } catch (err: any) {
       console.error('Error submitting consultation inquiry:', err);
@@ -108,6 +124,7 @@ export const ConsultingSection: React.FC = () => {
               type="button"
               onClick={() => {
                 setSelectedTopic(service.title);
+                trackAnalyticsEvent('consulting_track_selected', { service_id: service.id });
                 const formEl = document.getElementById('inquiry-form');
                 formEl?.scrollIntoView({ behavior: 'smooth' });
                 const nameInput = document.getElementById('consulting-full-name');
@@ -157,7 +174,12 @@ export const ConsultingSection: React.FC = () => {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} aria-labelledby="form-consultation-title" className="space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              onFocusCapture={handleFormStart}
+              aria-labelledby="form-consultation-title"
+              className="space-y-4"
+            >
               {errorMessage && (
                 <div role="alert" aria-live="assertive" className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 flex items-start gap-2.5">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />

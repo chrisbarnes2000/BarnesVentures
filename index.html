@@ -62,27 +62,29 @@
         ]
       }
     </script>
-    <!-- Google tag (gtag.js) - Firebase / GCP Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N0QKPX8G9P"></script>
+    <!-- Google tag (gtag.js) - Consent Mode v2 (Denied by default until user opts in) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
       gtag('js', new Date());
-      gtag('config', 'G-N0QKPX8G9P');
+      gtag('config', 'G-N0QKPX8G9P', { send_page_view: false });
     </script>
-    <!-- Vemetric Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N0QKPX8G9P"></script>
+    <!-- Vemetric Analytics Queue (Script loaded on opt-in analytics consent) -->
     <script>
       window.vmtrcq = window.vmtrcq || [];
       window.vmtrc = window.vmtrc || function () {
         window.vmtrcq.push(Array.prototype.slice.call(arguments));
       };
     </script>
-    <script
-      defer
-      src="https://cdn.vemetric.com/main.js"
-      id="vmtrc-scr"
-      data-token="A04avu3zuNVrKvWs"
-    ></script>
   </head>
   <body>
     <div id="root"></div>
