@@ -5,6 +5,7 @@ import { mirrorReviewTextOutputs } from '../../src/data/mirrorReviewTexts';
 import { NAV_SECTIONS } from '../../src/App';
 import { resolveRoute, getCanonicalPath, normalizePathname } from '../../src/utils/routing';
 import { shouldShowBackToTop, computeScrollProgress } from '../../src/utils/scroll';
+import { getRouteSeoMetadata } from '../../src/utils/seo';
 import { GA_MEASUREMENT_ID, VEMETRIC_PROJECT_TOKEN } from '../../src/utils/analytics';
 import firebaseConfig from '../../firebase-applet-config.json';
 import { db, FIREBASE_MEASUREMENT_ID } from '../../src/utils/firebase';
@@ -257,5 +258,22 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
     expect(serializedOdenAndMr).toContain('Kayla Glass (RedLotus)');
     expect(serializedOdenAndMr).toContain("Present, don't conclude");
     expect(serializedOdenAndMr.toLowerCase()).not.toContain('traceability matrix methodology');
+  });
+
+  it('resolves route-specific SEO titles, descriptions, and canonical paths cleanly', () => {
+    const homeMeta = getRouteSeoMetadata({ page: 'home' });
+    expect(homeMeta.title).toContain('BarnesVentures');
+    expect(homeMeta.description.length).toBeGreaterThanOrEqual(120);
+    expect(homeMeta.description.length).toBeLessThanOrEqual(160);
+    expect(homeMeta.canonicalPath).toBe('/');
+
+    const mrMeta = getRouteSeoMetadata({ page: 'mirror-review' });
+    expect(mrMeta.title).toContain('Mirror Review 2026');
+    expect(mrMeta.canonicalPath).toBe('/mirror-review');
+
+    const oden = founderVentures.find((v) => v.slug === 'OdenNexus');
+    const odenMeta = getRouteSeoMetadata({ page: 'venture', slug: 'OdenNexus' }, oden);
+    expect(odenMeta.title).toContain('ODEN Nexus');
+    expect(odenMeta.canonicalPath).toBe('/OdenNexus');
   });
 });

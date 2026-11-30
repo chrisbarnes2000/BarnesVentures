@@ -93,7 +93,7 @@
 | `/src/types.ts` | 341 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/VenturesSection.tsx` | 310 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/VentureDetailPage.tsx` | 306 lines | < 500 lines | **OPTIMAL** |
-| `/src/App.tsx` | 302 lines | < 500 lines | **OPTIMAL** |
+| `/src/App.tsx` | 309 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/ConsultingSection.tsx` | 274 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/ExperienceTimeline.tsx` | 230 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/SiteHeader.tsx` | 161 lines | < 500 lines | **OPTIMAL** |
@@ -108,9 +108,10 @@
 | `/src/utils/firebase.ts` | 90 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/SiteFooter.tsx` | 79 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/analytics.ts` | 63 lines | < 500 lines | **OPTIMAL** |
+| `/src/utils/seo.ts` | 81 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/routing.ts` | 58 lines | < 500 lines | **OPTIMAL** |
 | `/server.ts` | 55 lines | < 500 lines | **OPTIMAL** |
-| `/tests/unit/portfolio.test.ts` | 261 lines | < 500 lines | **OPTIMAL** |
+| `/tests/unit/portfolio.test.ts` | 279 lines | < 500 lines | **OPTIMAL** |
 
 ---
 
@@ -118,7 +119,7 @@
 
 | Test Suite | Framework | Status | Metrics |
 | :--- | :--- | :--- | :--- |
-| `/tests/unit/portfolio.test.ts` | Vitest v5.0 | **PASSED** | 13 tests passed (100% pass rate in vitest) |
+| `/tests/unit/portfolio.test.ts` | Vitest v5.0 | **PASSED** | 14 tests passed (100% pass rate in vitest) |
 | - *Identity Invariants (Christopher Barnes & ex-Citi EQD)* | Vitest | **PASSED** | Validates 99.98% uptime, $2.5M+/day, pronouns, tagline |
 | - *ExperienceTimeline Industry Focus (No Venture Duplication)* | Vitest | **PASSED** | Validates 3 industry roles (Citi, Revature, New Harmony Cafe) without BarnesVentures duplication |
 | - *BarnesVentures 3-Branch Taxonomy, Routes & Live URLs* | Vitest | **PASSED** | Validates all 6 ventures, branches, external links, NorthWestSheds & RedLotus attribution |
@@ -132,4 +133,5 @@
 | - *Revature Profile URL & PDF Resource Links* | Vitest | **PASSED** | Validates `https://app.revature.com/profile/ChrisBarnes` and all 4 Revature PDF paths |
 | - *MirrorReview Text-Only Outputs & Analytics Config* | Vitest | **PASSED** | Validates 4 text outputs and `G-N0QKPX8G9P` / `A04avu3zuNVrKvWs` analytics constants |
 | - *Kayla Glass (RedLotus) ODEN Attribution & Lineage Boundaries* | Vitest | **PASSED** | Validates `2026 – Present` Nexus timeline, `Present, don't conclude`, ecosystem URLs & methodology naming |
+| - *Route-Aware SEO Metadata Resolver* | Vitest | **PASSED** | Validates home, `/mirror-review`, and venture `<title>`, `<meta description>` bounds, and canonical paths |
 

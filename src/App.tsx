@@ -17,6 +17,7 @@ import { BackToTopButton } from './components/BackToTopButton';
 import { AppRoute, resolveRoute, getCanonicalPath } from './utils/routing';
 import { shouldShowBackToTop, prefersReducedMotion } from './utils/scroll';
 import { trackPageView } from './utils/analytics';
+import { applyRouteSeoMetadata } from './utils/seo';
 
 export { NAV_SECTIONS };
 export type { NavSection } from './components/SiteHeader';
@@ -95,10 +96,17 @@ export default function App() {
     };
   }, []);
 
-  // Report SPA route changes to Firebase/GCP Analytics
+  // Sync route SEO tags and report SPA route changes to Firebase/GCP Analytics
   useEffect(() => {
     const canonical = getCanonicalPath(activeRoute);
-    trackPageView(canonical, document.title);
+    const routeVenture =
+      activeRoute.page === 'venture'
+        ? founderVentures.find((v) => v.slug === activeRoute.slug) || founderVentures[0]
+        : null;
+    const origin =
+      typeof window !== 'undefined' ? window.location.origin : 'https://barnesventures.site';
+    const seoMeta = applyRouteSeoMetadata(activeRoute, origin, routeVenture);
+    trackPageView(canonical, seoMeta.title);
   }, [activeRoute]);
 
   const handleBackToTop = () => {

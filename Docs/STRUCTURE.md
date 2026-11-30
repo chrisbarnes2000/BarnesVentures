@@ -3,9 +3,11 @@
 ```
 /
 ├── server.ts                              # Express server with Vite middleware & portfolio API
-├── package.json                           # Package metadata & scripts (barnesventures v2.4.4)
+├── package.json                           # Package metadata, SEO keywords & scripts (barnesventures v2.4.5)
 ├── metadata.json                          # AI Studio applet configuration & permissions
-├── index.html                             # HTML entry point with favicon, GA4 (G-N0QKPX8G9P), Vemetric & SEO meta tags
+├── index.html                             # HTML entry with SEO/OG/Twitter/JSON-LD, manifest, GA4 & Vemetric
+├── README.md                              # Root portfolio overview, venture taxonomy & developer setup guide
+├── SUPPORT.md                             # Contributor & human support guidelines for BarnesVentures
 ├── firestore.rules                        # Cloud Firestore security rules
 ├── firebase-applet-config.json            # Firebase client credentials
 ├── AGENTS.md                              # Agent persistent persona, workflow, Power of 10 & WCAG rules
@@ -19,9 +21,14 @@
 │   ├── INDEX_ROADMAP.md                   # SRE consulting roadmap & complexity triggers
 │   ├── INDEX_AUDIT.md                     # NASA JPL Power of 10 & WCAG AA scorecard
 │   └── INDEX_MARKETING.md                 # Social broadcast, LinkedIn copy & marketing playbook
-├── public/assets/aistudio/                # Public portrait photo, Revature & MirrorReview editorial PDFs
+├── public/
+│   ├── favicon.ico                        # Site favicon icon
+│   ├── robots.txt                         # Search crawler allow directives & sitemap reference
+│   ├── sitemap.xml                        # Canonical route index for home, MirrorReview & 6 ventures
+│   ├── site.webmanifest                   # Web application manifest metadata
+│   └── assets/aistudio/                   # Public portrait photo, Revature & MirrorReview editorial PDFs
 ├── tests/unit/
-│   └── portfolio.test.ts                  # Vitest invariants for ventures, routing & MirrorReview
+│   └── portfolio.test.ts                  # Vitest invariants for ventures, routing, SEO & MirrorReview
 └── src/
     ├── main.tsx                           # React client entry point
     ├── App.tsx                            # Master SPA route controller & portfolio shell
@@ -55,5 +62,6 @@
         ├── analytics.ts                   # Firebase/GA4 (G-N0QKPX8G9P) & Vemetric (A04avu3zuNVrKvWs) tracking
         ├── firebase.ts                    # Firebase Firestore/Analytics initialization & error handling
         ├── routing.ts                     # Deterministic History API route resolver & normalizer
-        └── scroll.ts                      # Bounded scroll visibility & progress invariants
+        ├── scroll.ts                      # Bounded scroll visibility & progress invariants
+        └── seo.ts                         # Route-aware title, description, OG & canonical updater
 ```

@@ -66,17 +66,17 @@ From maintaining 99.98% uptime on Citi Equity Derivatives desks to founding Rapp
 ### 💬 Discord / Community Broadcast (Builder-Centric)
 
 ```markdown
-Hey everyone! 👋 Just published a major update to **BarnesVentures** (`BarnesVentures.site`, v2.3.0)!
+Hey everyone! 👋 Just shipped **BarnesVentures** `v2.4.5` (`BarnesVentures.site`)!
 
-For those who don't know me, I'm Chris (**AstroNight**), ex-Citi Equity Derivatives SRE lead and founder of RapportVerse & Ascend ATS.
+For those who don't know me, I'm Chris (**AstroNight**), ex-Citi Equity Derivatives SRE lead and founder of **Barnes Ventures** (**RapportVerse**, **Ascend ATS**, **Mentra Collective**, **MiniBarnMaster**, **LifeCreatesArt**, **ODEN Nexus**).
 
-We just streamlined our engineering showcase:
-- Clean Bento Grid UI built with React 19, TypeScript, Tailwind, and Express
-- Dedicated in-app deep dives + live external links for all 6 BarnesVentures platforms
-- Accessible text scaling (`+10%`), keyboard-first focus rings, and clear PDF/DOCX accessibility documentation
-- Full audit adherence to NASA JPL Power of 10 safety-critical rules and WCAG AA standards
+What's new in `v2.4.5`:
+- **Founder Portrait & Smooth Scroll Flow**: New portrait on the overview card, subtle downward architectural flow, and a quick Back-to-Top button past Overview
+- **Revamped `/mirror-review` Hub**: B2B deal scope, 6-phase editorial drafting tracker, separated Final Cover / Revision 1 PDFs (Fit-to-Height resizable viewer), plain-text `.txt` archive, and Dec 17 Coming Soon release slot
+- **ODEN Nexus Attribution Clarity**: Dedicated lineage panel crediting **Kayla Glass (RedLotus)** for the original **ODEN** framework (`OdenSystem.com`) and `"Present, don't conclude"` philosophy alongside **Barnes Ventures** enhancements
+- **Revature & Consulting Updates**: Direct link to `app.revature.com/profile/ChrisBarnes` + portfolio/ambassador PDFs, optional Company intake, and full route-aware SEO + WCAG AA compliance
 
-Drop in, test out the dual-persona switch (AstroNight vs. Christopher Barnes), and let me know your feedback on the layout and performance! 🚀
+Check out the new layout, toggle between Christopher Barnes SRE and AstroNight, and let me know your feedback! 🚀
 ```
 
 ---
@@ -90,5 +90,5 @@ Drop in, test out the dual-persona switch (AstroNight vs. Christopher Barnes), a
    - Share architecture blueprints in SRE, DevOps, and Neurodiversity in Tech communities.
    - Solicit peer code reviews on open-source repositories and ventures.
 3. **Telemetry & Conversion**:
-   - Monitor consulting inquiry submissions in the Firestore `vetted_requests` collection.
-   - Track inquiry topics: Reliability Audits, Zero-Downtime Pipelines, Telemetry Design, and Neurodiversity Tech Advisory.
+   - Track route views and engagement via **Google Tag / Firebase Analytics** (`G-N0QKPX8G9P`) and **Vemetric** (`A04avu3zuNVrKvWs`), coordinating scheduled social campaigns via **FeedHive**.
+   - Monitor consulting inquiry submissions in the Cloud Firestore `vetted_requests` collection across free-text engineering and neurodiversity advisory topics.

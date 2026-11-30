@@ -4,6 +4,22 @@
 
 ---
 
+## [2.4.5] - 2026-11-29
+### Public Release Cut (`v2.4.5`), Project README & SEO / Portfolio Meta Files
+- **Public Milestone Release Promotion (`Docs/CHANGELOG.md`, `CHANGELOG.md`, `Docs/INDEX_ROADMAP.md`, `Docs/INDEX_MARKETING.md`)**:
+  - Promoted unreleased engineering iterations `v2.3.1` through `v2.4.5` into an official public milestone release **`v2.4.5`** across `Docs/CHANGELOG.md` and root `CHANGELOG.md`.
+  - Logged Milestone 2.7 (`v2.4.5`) in `Docs/INDEX_ROADMAP.md` and updated `Docs/INDEX_MARKETING.md` social copy and GA4 (`G-N0QKPX8G9P`) / Vemetric (`A04avu3zuNVrKvWs`) / FeedHive telemetry guidance.
+- **README & Documentation Alignment (`README.md`, `Docs/README.md`, `SUPPORT.md`, `Docs/STRUCTURE.md`, `Docs/INDEX_AUDIT.md`)**:
+  - Updated root `README.md` and `Docs/README.md` to document the founder portrait (`Chris1_e544347d.png`), downward architectural flow + `#btn-back-to-top`, the 5-stage `/mirror-review` hub (10 separated PDFs, Fit-to-Height viewer, text archive, Dec 17 Coming Soon slot), `Barnes Ventures (2025–Present)` vs. `ODEN Nexus (2026–Present)` + formal `Kayla Glass (RedLotus)` attribution, Revature profile & PDFs, optional Consulting form fields, and analytics/SEO configuration.
+  - Updated `SUPPORT.md` from legacy `Mentra Collective` wording to current `BarnesVentures` engineering, accessibility, attribution, and Revature Client & Alumni Ambassador channels.
+- **Meta, SEO & Route-Aware Metadata (`index.html`, `metadata.json`, `package.json`, `server.ts`, `public/robots.txt`, `public/sitemap.xml`, `public/site.webmanifest`, `src/utils/seo.ts`, `src/App.tsx`)**:
+  - Upgraded `index.html` with concise `<title>`, 148-char `<meta name="description">`, canonical link, OpenGraph (`og:type`, `og:site_name`, `og:url`, `og:image`), Twitter Cards (`summary_large_image`), `theme-color`, `site.webmanifest`, and Schema.org JSON-LD (`Person` + `ProfessionalService`) while preserving GA4 (`G-N0QKPX8G9P`) and Vemetric (`A04avu3zuNVrKvWs`).
+  - Updated `metadata.json` description (preserving `"name": "StrayStromStudios"`), added `description`/`homepage`/`author`/`keywords` to `package.json` (`v2.4.5`), synced `server.ts` `/api/health` (`2.4.5`), created `public/robots.txt`, `public/sitemap.xml`, `public/site.webmanifest`, and wired `src/utils/seo.ts` (`applyRouteSeoMetadata`) into `src/App.tsx`.
+- **Tests (`tests/unit/portfolio.test.ts`)**:
+  - Added Vitest test #14 validating `getRouteSeoMetadata` across Home, `/mirror-review`, and `/OdenNexus` routes.
+
+---
+
 ## [2.4.4] - 2026-11-28
 ### Added Founder Portrait Photo to Overview Hero Card (`ProfileHeroCard.tsx`, `mockData.ts`)
 - **Portrait Integration (`src/data/mockData.ts`, `src/components/ProfileHeroCard.tsx`)**:

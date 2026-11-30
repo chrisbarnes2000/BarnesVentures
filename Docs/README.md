@@ -9,20 +9,22 @@ This directory contains the architecture specifications, component structures, s
 The application is architected as a high-availability, modular single-page portfolio with server-side API routing and Cloud Firestore data persistence.
 
 ### Core Modules
-1. **Profile & Persona Engine (`src/components/ProfileHeroCard.tsx`)**:
-   - Features the primary `#astronight-profile-card` with instant switching between the **AstroNight SME** identity and the **Christopher Barnes SRE** professional profile.
-   - Highlights key production metrics ($2.5M+/day desk coverage, 99.98% availability, -30% MTTR, -60% repeat incidents).
-2. **Barnes Ventures Showcase & Dedicated Pages (`src/components/VenturesSection.tsx`, `src/components/VentureDetailPage.tsx`)**:
-   - Organizes **RapportVerse**, **Ascend ATS**, **Mentra Collective**, **MiniBarnMaster**, **LifeCreatesArt**, and **ODEN Nexus** across three branches (**NeuroDiverse Support**, **Family Ventures**, **Legal / Educational**) with dedicated routes and live external deployment links.
-   - Paired with the **MirrorReview Editorial Spotlight & Hub** (`src/components/MirrorReviewLandingSection.tsx`, `src/components/MirrorReviewPage.tsx`) at `/mirror-review`.
-3. **SRE & Production Timeline (`src/components/ExperienceTimeline.tsx`)**:
-   - Interactive history of Citi Equity Derivatives support, Revature DevOps leadership, academic achievements, and FIRST Robotics mentorship.
-4. **Competencies Matrix (`src/components/CompetenciesMatrix.tsx`)**:
+1. **Profile & Persona Engine (`src/components/ProfileHeroCard.tsx`, `src/components/PageBackgroundFlow.tsx`, `src/components/BackToTopButton.tsx`)**:
+   - Features the primary `#astronight-profile-card` with Chris's framed portrait (`/assets/aistudio/Chris1_e544347d.png`) and instant switching between **Christopher Barnes, SRE** and **AstroNight** gaming identity (`Hytale`, `Minecraft`, `Chess`).
+   - Highlights verified metrics (`$2.5M+/day` desk coverage, `99.98%` availability, `-30%` MTTR, `-60%` repeat incidents) and pairs with a downward architectural backdrop flow and `#btn-back-to-top` button past Overview.
+2. **Barnes Ventures Showcase & Dedicated Pages (`src/components/VenturesSection.tsx`, `src/components/VentureDetailPage.tsx`, `src/components/VentureLineagePanel.tsx`)**:
+   - Organizes **RapportVerse**, **Ascend ATS**, **Mentra Collective**, **MiniBarnMaster** (`NorthWestSheds` / `NWSheds.com`), **LifeCreatesArt**, and **ODEN Nexus (`2026–Present`)** across three branches (**NeuroDiverse Support**, **Family Ventures**, **Legal / Educational**) with dedicated routes and live external deployment links.
+   - Enforces formal **Kayla Glass (`RedLotus`)** ODEN attribution, `"Present, don't conclude"` recognition, and separated **Original ODEN Foundation vs. Independent ODEN Nexus Enhancements** comparison on `/OdenNexus`.
+3. **MirrorReview Editorial Spotlight & 5-Stage Hub (`src/components/MirrorReviewLandingSection.tsx`, `src/components/MirrorReviewPage.tsx`, `MirrorReviewDocSelector.tsx`, `MirrorReviewPdfViewer.tsx`, `MirrorReviewTextArchive.tsx`, `MirrorReviewPublishedSection.tsx`)**:
+   - Covers B2B commercial scope, 6-phase drafting lifecycle, separated Final Cover / Revision 1 / Archive PDF proofs (10 safe PDFs) inside a Fit-to-Height (`FitV`) drag-resizable previewer, text-only `.txt` archive, and **Final Published Magazine Copy (Coming Soon)** targeting Dec 17, 2026.
+4. **SRE & Production Timeline (`src/components/ExperienceTimeline.tsx`)**:
+   - Interactive history of Citi Equity Derivatives support, Revature DevOps leadership (linked to `https://app.revature.com/profile/ChrisBarnes` and 4 Revature PDFs), New Harmony Cafe, and FIRST Robotics + Revature Client Ambassador mentorship.
+5. **Competencies Matrix (`src/components/CompetenciesMatrix.tsx`)**:
    - Interactive categorization across Reliability & SRE, DevOps & IaC, FinTech & FIX protocol, and Distributed Cloud Architecture.
-5. **Neurodiversity & Accessibility Suite (`src/components/NeurodiversitySection.tsx`)**:
-   - Documentation of Chris's system-level cognitive strengths (Dyslexia/Dyscalculia holistic pattern recognition), equitable interview standards, and PDF/DOCX reading preferences (`#E2F0D9` soft-green + Georgia serif).
-6. **Consulting Portal (`src/components/ConsultingSection.tsx`)**:
-   - Inquiry form writing directly to Cloud Firestore `vetted_requests` collection with attribute-based security compliance.
+6. **Neurodiversity & Accessibility Suite (`src/components/NeurodiversitySection.tsx`)**:
+   - Documentation of Chris's system-level cognitive strengths (Dyslexia/Dyscalculia holistic pattern recognition), equitable hiring standards, `+10%` header text scaling, and PDF/DOCX reading preferences (`#E2F0D9` soft-green + Georgia serif).
+7. **Consulting Portal, Telemetry & SEO (`src/components/ConsultingSection.tsx`, `src/utils/firebase.ts`, `src/utils/analytics.ts`, `src/utils/seo.ts`)**:
+   - Inquiry form with optional Company & free-text Topic writing to Cloud Firestore (`vetted_requests` via named `firestoreDatabaseId`), paired with route-aware SEO meta tags, GA4/Firebase (`G-N0QKPX8G9P`), and Vemetric (`A04avu3zuNVrKvWs`) telemetry.
 
 ---
 

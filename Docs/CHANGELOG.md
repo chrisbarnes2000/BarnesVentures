@@ -4,6 +4,23 @@
 
 ---
 
+## [2.4.5] - 2026-11-29
+### Milestone: Mirror Review 2026 Editorial Hub, ODEN Attribution & Portfolio Discovery Release
+- **Mirror Review 2026 5-Stage Editorial Hub (`/mirror-review`)**:
+  - Refocused the dedicated Mirror Review showcase around the **B2B Commercial Scope**, **6-Phase Drafting & Revision Lifecycle**, **Editorial Proofs**, **Text-Only Drafts & Final Output Archive** (clipboard copy & `.txt` download), and **Final Published Magazine Copy (Coming Soon)** ahead of the targeted December 17, 2026 publication date.
+  - Upgraded the PDF proof previewer to default to **Fit Height** with `Fit Page` / `Fit Width` toggles and drag-resizable viewport sizing, while separating **Front Cover Placement (Final Draft)** cleanly from **Revision 1 Collaborator Review** proofs sent to Kayla Glass & David Jones and earlier archived spreads.
+- **ODEN Nexus (`2026 – Present`) Formal Attribution & Lineage Clarity**:
+  - Updated **ODEN Nexus** to clearly distinguish **Barnes Ventures (`2025 – Present`)** from Chris's **ODEN Nexus (`2026 – Present`)** enhancements and formally credit **Kayla Glass (`RedLotus`)** for conceiving the original **ODEN (`Observational Diagnostic Entry Network`)** and the **ODEN investigative methodology and computational framework**.
+  - Added a dedicated side-by-side **Original ODEN Foundation vs. Independent ODEN Nexus Enhancements** panel on `/OdenNexus` highlighting her `"Present, don't conclude"` philosophy and linking directly to **Unverifiable Online**, **ODEN System**, her separate **ODEN-AI** platform, and **GitHub**.
+- **Founder Portrait, Revature Showcase & Streamlined Navigation**:
+  - Added Chris's framed founder portrait to the Overview hero card (`#astronight-profile-card`), introduced a subtle downward architectural background flow, and added a **Back to Top** button that appears once visitors scroll past Overview.
+  - Linked Chris's public **Revature Profile** and embedded Portfolio & Client Ambassador PDFs across the Citi, Revature, and Leadership timeline entries.
+- **Flexible Consulting Intake, Reliability Fix & SEO / Analytics**:
+  - Made **Company / Organization** optional and switched **Focus Area / Topic** to a free-text input in the Consulting form while fixing Cloud Firestore database ID binding (`vetted_requests`).
+  - Configured route-aware SEO metadata, OpenGraph & Twitter share cards, Schema.org structured data, `robots.txt`, `sitemap.xml`, and Google/Firebase Analytics (`G-N0QKPX8G9P`) + Vemetric (`A04avu3zuNVrKvWs`) telemetry.
+
+---
+
 ## [2.3.0] - 2026-11-27
 ### Milestone: Focused UI Streamlining, Favicon Support & Document Accessibility Clarity
 - **Ask SRE AI Retired Ahead of AidBase Integration**:

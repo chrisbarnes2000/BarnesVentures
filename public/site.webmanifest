@@ -1,0 +1,16 @@
+{
+  "name": "BarnesVentures — Christopher Barnes | SRE & Architect",
+  "short_name": "BarnesVentures",
+  "description": "Engineering portfolio, Barnes Ventures showcase, Mirror Review 2026 hub, and SRE advisory portal for Christopher (Chris) Barnes (AstroNight).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

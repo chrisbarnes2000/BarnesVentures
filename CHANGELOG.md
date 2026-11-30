@@ -2,6 +2,13 @@
 
 All notable changes to BarnesVentures / Christopher Barnes portfolio are documented here.
 
+## [2.4.5] - 2026-11-29
+### Added & Changed - Public Release: Mirror Review Hub, ODEN Attribution, Portrait & SEO
+- **Mirror Review 2026 Editorial Hub (`/mirror-review`)**: Refocused around the B2B commercial deal, 6-phase drafting lifecycle, separated Final Cover / Revision 1 / Archive PDF viewer (default `Fit Height`, resizable window), text-only `.txt` output archive, and Dec 17, 2026 Coming Soon release section.
+- **ODEN Nexus (`2026 – Present`) & Kayla Glass (RedLotus) Attribution**: Added side-by-side lineage panel on `/OdenNexus`, distinguished Barnes Ventures (`2025 – Present`) from ODEN Nexus (`2026 – Present`), credited Kayla Glass (`RedLotus`) for the **ODEN investigative methodology and computational framework** and `"Present, don't conclude"` philosophy, and linked `UnverifiableOnline.com`, `OdenSystem.com`, separate `ODEN-AI.com`, and `github.com/redlotus5832`.
+- **Overview Portrait, Revature Resources & Scroll Navigation**: Added founder portrait to `#astronight-profile-card`, downward blueprint flow + Back-to-Top button past Overview, and `https://app.revature.com/profile/ChrisBarnes` + 4 Revature Portfolio/Ambassador PDFs.
+- **Consulting Intake, Firestore Fix, Analytics & SEO**: Resolved named Firestore database ID binding, made Company optional with free-text Focus Topic, configured GA4/Firebase (`G-N0QKPX8G9P`) + Vemetric (`A04avu3zuNVrKvWs`), and added route-aware SEO meta tags, OpenGraph/JSON-LD, `robots.txt`, `sitemap.xml`, and `site.webmanifest`.
+
 ## [2.3.0] - 2026-11-27
 ### Changed - UI Streamlining, Ask SRE AI Removal & Reading Preference Clarity
 - **Removed Ask SRE AI Advisor**: Removed `AskSreAiModal`, UI triggers, and `/api/gemini/consult` endpoint ahead of a future AidBase integration.

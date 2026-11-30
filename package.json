@@ -1,7 +1,20 @@
 {
   "name": "barnesventures",
   "private": true,
-  "version": "2.4.4",
+  "version": "2.4.5",
+  "description": "BarnesVentures — SRE, DevOps & Distributed Systems Portfolio and Founder Ventures Hub for Christopher (Chris) Barnes (AstroNight).",
+  "homepage": "https://barnesventures.site",
+  "author": "Christopher (Chris) Barnes <Chris.Barnes.2000@me.com>",
+  "keywords": [
+    "BarnesVentures",
+    "Christopher Barnes",
+    "AstroNight",
+    "Site Reliability Engineering",
+    "DevOps",
+    "Distributed Systems",
+    "Equity Derivatives",
+    "Neurodiversity"
+  ],
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",

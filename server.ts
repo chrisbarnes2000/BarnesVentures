@@ -13,7 +13,7 @@ const PORT = 3000;
 
 // 1. Health check
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", service: "BarnesVentures Portfolio API", version: "2.4.4" });
+  res.json({ status: "ok", service: "BarnesVentures Portfolio API", version: "2.4.5" });
 });
 
 // 2. API: Get founder ventures

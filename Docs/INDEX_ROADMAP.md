@@ -49,6 +49,15 @@ In accordance with `AGENTS.md` and safety-critical engineering policies:
 
 ---
 
+### Milestone 2.7: MirrorReview Lifecycle Hub, ODEN Attribution & Discovery Release (Completed - v2.4.5)
+- [x] **Firestore Database Binding & Form Flexibility**: Bound Firestore SDK to provisioned `firestoreDatabaseId`, made Company optional, and upgraded Focus Topic to free-text input.
+- [x] **Overview Portrait, Revature Hub & Flow Navigation**: Added portrait to `#astronight-profile-card`, downward blueprint backdrop + Back-to-Top button, and `https://app.revature.com/profile/ChrisBarnes` + 4 Revature PDFs.
+- [x] **MirrorReview 5-Stage Hub & Collaborator Proofs**: Refocused `/mirror-review` around B2B deal, 6-phase drafting lifecycle, separated Final Cover / Revision 1 / Archive PDFs (10 total) with Fit-to-Height resizable viewer, text archive, and Dec 17 Coming Soon section.
+- [x] **Formal Kayla Glass (RedLotus) & ODEN Nexus Attribution**: Clarified `2026 – Present` Nexus timeline, `ODEN investigative methodology and computational framework`, `"Present, don't conclude"` recognition, and `VentureLineagePanel` ecosystem links.
+- [x] **Telemetry, SEO & Public Release Documentation**: Configured GA4/Firebase (`G-N0QKPX8G9P`), Vemetric (`A04avu3zuNVrKvWs`), route-aware SEO tags, JSON-LD, `robots.txt`, `sitemap.xml`, `site.webmanifest`, and updated README/SUPPORT/CHANGELOGs.
+
+---
+
 ### Milestone 3: AidBase Integration, SRE Runbook Simulator & Venture Sandboxes (Planned)
 - [ ] **AidBase Knowledge & Support Connection**: Replace the retired interim advisor with a native AidBase support integration.
 - [ ] **Interactive Terminal Sandbox**: Web-based xterm-styled terminal demonstrating automated Python algorithmic trade validation and FIX message parser.
