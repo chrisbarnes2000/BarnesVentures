@@ -294,6 +294,54 @@ export interface ConsultingInquiry {
   updatedAt?: any;
 }
 
+export type CommunityFeedStatus = 'unconfigured' | 'loading' | 'ready' | 'empty' | 'error';
+
+export interface SubstackPost {
+  id: string;
+  title: string;
+  url: string;
+  publishedAt: string;
+  excerpt: string;
+  readingMinutes?: number;
+}
+
+export interface SubstackFeedState {
+  status: CommunityFeedStatus;
+  configured: boolean;
+  handle: string;
+  publicationUrl: string | null;
+  subscribeEmbedUrl: string | null;
+  posts: SubstackPost[];
+  errorMessage?: string;
+}
+
+export interface LumaEvent {
+  id: string;
+  eventApiId?: string;
+  title: string;
+  startAt: string;
+  endAt?: string;
+  locationLabel: string;
+  summary: string;
+  url: string;
+  status: 'upcoming' | 'past';
+}
+
+export interface LumaFeedState {
+  status: CommunityFeedStatus;
+  configured: boolean;
+  calendarUrl: string | null;
+  events: LumaEvent[];
+  errorMessage?: string;
+}
+
+export interface CommunityFeedPayload {
+  substack: SubstackFeedState;
+  luma: LumaFeedState;
+  fetchedAt: string;
+}
+
+
 // Retain minimal types if referenced elsewhere
 export interface Holding {
   ticker: string;

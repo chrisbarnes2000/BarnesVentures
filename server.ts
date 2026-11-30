@@ -3,6 +3,12 @@ import path from "path";
 import fs from "fs";
 import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
+import { STATIC_CONFIG } from "./src/config";
+import {
+  fetchCombinedCommunityFeed,
+  fetchLumaFeed,
+  fetchSubstackFeed
+} from "./server/community";
 
 dotenv.config();
 
@@ -13,7 +19,11 @@ const PORT = 3000;
 
 // 1. Health check
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", service: "BarnesVentures Portfolio API", version: "2.4.7" });
+  res.json({
+    status: "ok",
+    service: "BarnesVentures Portfolio API",
+    version: STATIC_CONFIG.APP_VERSION
+  });
 });
 
 // 2. API: Get founder ventures
@@ -30,6 +40,23 @@ app.get("/api/portfolio/ventures", (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
+
+// 3. API: Community Substack & Luma aggregation endpoints
+app.get("/api/community/substack", async (_req, res) => {
+  const substack = await fetchSubstackFeed();
+  res.json(substack);
+});
+
+app.get("/api/community/luma", async (_req, res) => {
+  const luma = await fetchLumaFeed();
+  res.json(luma);
+});
+
+app.get("/api/community/feed", async (_req, res) => {
+  const payload = await fetchCombinedCommunityFeed();
+  res.json(payload);
+});
+
 
 // Vite Middleware & Routing
 async function startServer() {

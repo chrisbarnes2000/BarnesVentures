@@ -4,6 +4,21 @@
 
 ---
 
+## [2.4.8] - 2026-11-30
+### Luma Events & Substack Community Hub Integration (`v2.4.8`)
+- **Server-Side Feed Proxy & Safety Parsers (`server.ts`, `server/community.ts`, `server/communityParsers.ts`, `src/config.ts`, `.env.example`)**:
+  - Mounted `GET /api/community/substack`, `GET /api/community/luma`, and `GET /api/community/feed` alongside `STATIC_CONFIG` bounds (`APP_VERSION = '2.4.8'`).
+  - Implemented zero-dependency RSS XML (`parseSubstackRssXml`) and RFC 5545 iCalendar (`parseLumaIcsFeed`) parsers with HTML/script tag stripping, handle sanitization (`sanitizeSubstackHandle`, `sanitizeLumaCalendarId`), `https://` + `lu.ma`/`substack.com` host allowlists rejecting internal/private networks, 6.5s timeouts, and 5-minute TTL caching.
+  - Added optional env keys (`SUBSTACK_HANDLE`, `SUBSTACK_CUSTOM_DOMAIN`, `LUMA_CALENDAR_ID`, `LUMA_ICS_URL`, `LUMA_EVENT_IDS`, server-only `LUMA_API_KEY`) to `.env.example`.
+- **Home Community Section & 8-Item Header Navigation (`src/components/CommunitySection.tsx`, `src/components/SubstackPanel.tsx`, `src/components/LumaEventsPanel.tsx`, `src/components/SiteHeader.tsx`, `src/utils/community.ts`, `src/App.tsx`, `src/types.ts`)**:
+  - Added the 8th sticky navigation button (**Community** -> `#community-section`) in `SiteHeader.tsx` and mounted `<CommunitySection />` between Cognitive and Consulting on `/`.
+  - Built `SubstackPanel.tsx` (inline official subscribe iframe widget + direct subscribe fallback + up to 4 live RSS essay cards) and `LumaEventsPanel.tsx` (up to 4 chronological event cards with Luma `checkout-button.js` inline RSVP overlay when `evt-*` IDs are present), both rendering crisp unconfigured empty states when env handles are unset.
+- **Consent-Gated Community Funnels & Automated Tests (`src/utils/funnels.ts`, `tests/unit/community.test.ts`, `tests/unit/portfolio.test.ts`, `Docs/*`)**:
+  - Added `funnel_community_viewed` to `PORTFOLIO_SECTION_FUNNELS` and tracked `community_substack_subscribe`, `community_substack_post_click`, and `community_luma_rsvp_open`.
+  - Added 6 Vitest tests in `tests/unit/community.test.ts` and updated `tests/unit/portfolio.test.ts` (22/22 tests passing across 2 suites), incremented `package.json` to `2.4.8`, and updated `Docs/STRUCTURE.md`, `Docs/INDEX_AUDIT.md`, `Docs/INDEX_ANALYTICS_FUNNELS.md`, and `README.md`.
+
+---
+
 ## [2.4.7] - 2026-11-29
 ### Full Portfolio Section Views, Venture Funnels & Community Attribution (`v2.4.7`)
 - **Section Views & Community UTM Attribution (`src/utils/funnels.ts`, `src/utils/analytics.ts`, `src/App.tsx`)**:

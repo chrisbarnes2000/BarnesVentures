@@ -158,7 +158,7 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
   });
 
   it('validates dynamic navigation header sections and DOM element target invariants', () => {
-    expect(NAV_SECTIONS.length).toBe(7);
+    expect(NAV_SECTIONS.length).toBe(8);
     const sectionIds = NAV_SECTIONS.map(s => s.id);
     expect(sectionIds).toEqual([
       'overview',
@@ -167,6 +167,7 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
       'experience',
       'competencies',
       'cognitive',
+      'community',
       'consulting'
     ]);
 
@@ -178,6 +179,7 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
       'experience-section',
       'competencies-section',
       'neurodiversity-section',
+      'community-section',
       'consulting-section'
     ]);
   });
@@ -327,10 +329,11 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
     expect(referrerOnly.traffic_source).toBe('app.revature.com');
     expect(referrerOnly.traffic_medium).toBe('referral');
 
-    expect(PORTFOLIO_SECTION_FUNNELS.length).toBe(7);
+    expect(PORTFOLIO_SECTION_FUNNELS.length).toBe(8);
     const fired = new Set<string>();
     const venturesSpec = PORTFOLIO_SECTION_FUNNELS[2];
     expect(dispatchSectionImpression(venturesSpec, 3, fired)).toBe(true);
     expect(dispatchSectionImpression(venturesSpec, 3, fired)).toBe(false);
+    expect(PORTFOLIO_SECTION_FUNNELS[6].funnelEvent).toBe('funnel_community_viewed');
   });
 });

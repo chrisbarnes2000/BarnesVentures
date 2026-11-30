@@ -52,6 +52,12 @@ Tracks due-diligence clicks across credentials and external ecosystems.
 - `oden_ecosystem_click` *(Filtered by `target_label`: `Unverifiable Online`, `ODEN System`, `ODEN-AI`, `GitHub`)*
 - `profile_contact_click` *(Filtered by `channel`: `linkedin`, `github`, `email`, `phone`, `youtube`, `discord`)*
 
+### Funnel 5: Community Hub (Substack Dispatches & Luma Live Sessions)
+Measures progression from Community section discovery into newsletter subscriptions and event RSVPs.
+1. `funnel_community_viewed` *(Scrolled into `#community-section`)*
+2. `community_substack_post_click` *(Opened a live RSS dispatch card)* **OR** `community_substack_subscribe` *(Clicked inline/direct Substack subscribe action)*
+3. `community_luma_rsvp_open` *(Opened inline Luma checkout widget or calendar link with `event_id`)*
+
 ---
 
 ## ⚙️ Quick Setup Steps

@@ -48,6 +48,11 @@ export const PORTFOLIO_SECTION_FUNNELS: readonly SectionFunnelSpec[] = [
     funnelEvent: 'funnel_neurodiversity_viewed'
   },
   {
+    elementId: 'community-section',
+    sectionKey: 'community',
+    funnelEvent: 'funnel_community_viewed'
+  },
+  {
     elementId: 'consulting-section',
     sectionKey: 'consulting',
     funnelEvent: 'funnel_consulting_viewed'

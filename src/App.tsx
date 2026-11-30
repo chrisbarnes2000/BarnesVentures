@@ -7,6 +7,7 @@ import { VenturesSection } from './components/VenturesSection';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { CompetenciesMatrix } from './components/CompetenciesMatrix';
 import { NeurodiversitySection } from './components/NeurodiversitySection';
+import { CommunitySection } from './components/CommunitySection';
 import { ConsultingSection } from './components/ConsultingSection';
 import { VentureDetailPage } from './components/VentureDetailPage';
 import { MirrorReviewPage } from './components/MirrorReviewPage';
@@ -363,6 +364,8 @@ export default function App() {
               <CompetenciesMatrix competencies={astroNightProfile.cvDetails.competencies} />
 
               <NeurodiversitySection accommodations={astroNightProfile.cvDetails.accommodations} />
+
+              <CommunitySection />
 
               <ConsultingSection />
             </div>

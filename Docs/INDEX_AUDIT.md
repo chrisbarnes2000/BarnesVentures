@@ -89,33 +89,41 @@
 | File Path | Total Lines | Target (<500 lines) | Status |
 | :--- | :--- | :--- | :--- |
 | `/src/components/MirrorReviewPage.tsx` | 403 lines | < 500 lines | **OPTIMAL** |
-| `/src/App.tsx` | 397 lines | < 500 lines | **OPTIMAL** |
+| `/src/App.tsx` | 400 lines | < 500 lines | **OPTIMAL** |
+| `/src/types.ts` | 389 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/ProfileHeroCard.tsx` | 387 lines | < 500 lines | **OPTIMAL** |
-| `/src/types.ts` | 342 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/VenturesSection.tsx` | 340 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/VentureDetailPage.tsx` | 328 lines | < 500 lines | **OPTIMAL** |
+| `/server/community.ts` | 312 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/ConsultingSection.tsx` | 296 lines | < 500 lines | **OPTIMAL** |
+| `/server/communityParsers.ts` | 274 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/ExperienceTimeline.tsx` | 238 lines | < 500 lines | **OPTIMAL** |
-| `/src/utils/funnels.ts` | 176 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/LumaEventsPanel.tsx` | 217 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/SubstackPanel.tsx` | 211 lines | < 500 lines | **OPTIMAL** |
+| `/src/utils/funnels.ts` | 181 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewLandingSection.tsx` | 169 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/SiteHeader.tsx` | 166 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/PrivacyPreferencesModal.tsx` | 165 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/SiteHeader.tsx` | 165 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewTextArchive.tsx` | 144 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewPdfViewer.tsx` | 125 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewDocSelector.tsx` | 118 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/CompetenciesMatrix.tsx` | 112 lines | < 500 lines | **OPTIMAL** |
+| `/src/utils/community.ts` | 112 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/analytics.ts` | 110 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/VentureLineagePanel.tsx` | 110 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/SiteFooter.tsx` | 106 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/NeurodiversitySection.tsx` | 101 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewPublishedSection.tsx` | 90 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/firebase.ts` | 90 lines | < 500 lines | **OPTIMAL** |
+| `/server.ts` | 82 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/seo.ts` | 81 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/ConsentBanner.tsx` | 75 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/consent.ts` | 72 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/CommunitySection.tsx` | 58 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/routing.ts` | 58 lines | < 500 lines | **OPTIMAL** |
-| `/server.ts` | 55 lines | < 500 lines | **OPTIMAL** |
-| `/tests/unit/portfolio.test.ts` | 336 lines | < 500 lines | **OPTIMAL** |
+| `/src/config.ts` | 18 lines | < 500 lines | **OPTIMAL** |
+| `/tests/unit/portfolio.test.ts` | 339 lines | < 500 lines | **OPTIMAL** |
+| `/tests/unit/community.test.ts` | 162 lines | < 500 lines | **OPTIMAL** |
 
 ---
 
@@ -123,14 +131,14 @@
 
 | Test Suite | Framework | Status | Metrics |
 | :--- | :--- | :--- | :--- |
-| `/tests/unit/portfolio.test.ts` | Vitest v5.0 | **PASSED** | 16 tests passed (100% pass rate in vitest) |
+| `/tests/unit/portfolio.test.ts` + `/tests/unit/community.test.ts` | Vitest v5.0 | **PASSED** | 22 tests passed across 2 suites (100% pass rate) |
 | - *Identity Invariants (Christopher Barnes & ex-Citi EQD)* | Vitest | **PASSED** | Validates 99.98% uptime, $2.5M+/day, pronouns, tagline |
 | - *ExperienceTimeline Industry Focus (No Venture Duplication)* | Vitest | **PASSED** | Validates 3 industry roles (Citi, Revature, New Harmony Cafe) without BarnesVentures duplication |
 | - *BarnesVentures 3-Branch Taxonomy, Routes & Live URLs* | Vitest | **PASSED** | Validates all 6 ventures, branches, external links, NorthWestSheds & RedLotus attribution |
 | - *Deterministic SPA Route Resolver & Slug Normalizer* | Vitest | **PASSED** | Validates `/`, `/mirror-review`, all 6 `/<Venture>` routes & fallback |
 | - *MirrorReview Editorial Dataset & Privacy Boundary* | Vitest | **PASSED** | Validates 10 grouped PDFs (Final Cover, Revision 1 & archive), B2B deal scope, 6 drafting phases & privacy exclusion |
 | - *AstroNight Gaming Matrix* | Vitest | **PASSED** | Validates Hytale, Minecraft, and Chess mappings |
-| - *Dynamic Header Navigation Invariants* | Vitest | **PASSED** | Validates 7 nav items and DOM target element associations |
+| - *Dynamic Header Navigation Invariants* | Vitest | **PASSED** | Validates 8 nav items (including `Community`) and DOM target element associations |
 | - *PDF & DOCX Reading Preference Scope* | Vitest | **PASSED** | Validates `#E2F0D9` and Georgia serif are scoped to PDF & DOCX document preferences |
 | - *Firebase Database ID Binding* | Vitest | **PASSED** | Validates Firestore SDK targets provisioned `firestoreDatabaseId` |
 | - *Back-to-Top & Scroll Progress Bounds* | Vitest | **PASSED** | Validates Overview exit threshold (`<= 88px`), subpage threshold, and bounded progress |
@@ -139,5 +147,6 @@
 | - *Kayla Glass (RedLotus) ODEN Attribution & Lineage Boundaries* | Vitest | **PASSED** | Validates `2026 – Present` Nexus timeline, `Present, don't conclude`, ecosystem URLs & methodology naming |
 | - *Route-Aware SEO Metadata Resolver* | Vitest | **PASSED** | Validates home, `/mirror-review`, and venture `<title>`, `<meta description>` bounds, and canonical paths |
 | - *Default-Denied 2-Tier Consent & Analytics Gating* | Vitest | **PASSED** | Validates default `denied` state, strict preference JSON parsing, and `syncAnalyticsConsent` gating |
-| - *Community UTM Attribution & Single-Shot Section Funnels* | Vitest | **PASSED** | Validates UTM/referrer normalization and deduplicated session section impressions |
+| - *Community UTM Attribution & Single-Shot Section Funnels* | Vitest | **PASSED** | Validates UTM/referrer normalization and deduplicated 8-section impressions including `funnel_community_viewed` |
+| - *Substack RSS, Luma ICS, SSRF Safety & Empty States (`community.test.ts`)* | Vitest | **PASSED** | Validates 6 specs for handle sanitization, HTML stripping, ICS parsing, `evt-*` inline RSVP widgets & clean empty states |
 

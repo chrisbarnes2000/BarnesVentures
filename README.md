@@ -41,7 +41,10 @@ Chris harnesses neurodivergent cognition (Dyslexia & Dyscalculia) as a system-th
    - Structured taxonomy across Reliability & SRE, DevOps & IaC, FinTech & FIX protocol, and Distributed Cloud Architecture.
    - Accessible `+10%` header text-size toggle, keyboard-first WCAG 2.1/2.2 AA compliance, and clear documentation of Chris's PDF & DOCX reading preferences (`#E2F0D9` soft-green background + Georgia serif typography).
 
-6. **Consulting & Advisory Portal (`#consulting-section`)**:
+6. **Community Hub — Substack & Luma (`#community-section`)**:
+   - Two-column Bento showcase uniting live **Substack** engineering dispatches (server-proxied RSS essay cards + official inline subscribe widget) with **Luma** live sessions and office hours (ICS/API calendar cards + native Luma inline RSVP checkout overlay), driven cleanly by `.env` handles with intentional empty states until connected.
+
+7. **Consulting & Advisory Portal (`#consulting-section`)**:
    - Inquiry form with optional **Company / Organization**, free-text **Focus Area / Topic** input, and persistent Google Cloud Firestore storage (`vetted_requests` collection bound to the provisioned named database ID).
 
 ---
@@ -56,9 +59,9 @@ Chris harnesses neurodivergent cognition (Dyslexia & Dyscalculia) as a system-th
 ## 🛠️ Tech Stack & Scripts
 
 - **Frontend**: React 19, TypeScript, Vite 6, Tailwind CSS 4, Lucide React, Motion.
-- **Backend**: Express.js (`server.ts`) with Vite dev middleware and `/api/health` + `/api/portfolio/ventures`.
+- **Backend**: Express.js (`server.ts`) with Vite dev middleware, `/api/health`, `/api/portfolio/ventures`, and `/api/community/{substack,luma,feed}`.
 - **Database & Hosting**: Google Cloud Firestore (`firebase-applet-config.json` + attribute-based `firestore.rules`).
-- **Testing & Verification**: Vitest unit invariants (`tests/unit/portfolio.test.ts`), `tsc --noEmit`, and production Vite/esbuild bundle.
+- **Testing & Verification**: Vitest unit invariants (`tests/unit/portfolio.test.ts`, `tests/unit/community.test.ts`), `tsc --noEmit`, and production Vite/esbuild bundle.
 
 ```bash
 # Install dependencies

@@ -16,6 +16,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
   { id: 'experience', label: 'Experience', elementId: 'experience-section' },
   { id: 'competencies', label: 'Competencies', elementId: 'competencies-section' },
   { id: 'cognitive', label: 'Cognitive', elementId: 'neurodiversity-section' },
+  { id: 'community', label: 'Community', elementId: 'community-section' },
   { id: 'consulting', label: 'Consulting', elementId: 'consulting-section' }
 ] as const;
 
@@ -76,7 +77,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
         <nav
           id="header-nav-bar"
           aria-label="Main Portfolio Navigation"
-          className="hidden lg:flex items-center gap-1 text-xs font-semibold p-1 rounded-xl transition-colors duration-200 bg-slate-950/70 border border-slate-800/90 text-slate-300 shadow-inner backdrop-blur-sm"
+          className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs font-semibold p-1 rounded-xl transition-colors duration-200 bg-slate-950/70 border border-slate-800/90 text-slate-300 shadow-inner backdrop-blur-sm"
         >
           {NAV_SECTIONS.map((section) => {
             const active = isNavItemActive(section.id);
@@ -90,7 +91,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
                   onSelectSection(section.id);
                 }}
                 aria-current={active ? 'page' : undefined}
-                className={`px-2.5 py-1.5 rounded-lg transition-colors duration-200 whitespace-nowrap shrink-0 border focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-900 outline-none ${
+                className={`px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors duration-200 whitespace-nowrap shrink-0 border focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-900 outline-none ${
                   active
                     ? 'bg-sky-500/20 text-sky-300 border-sky-500/40 shadow-sm font-bold'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border-transparent'
