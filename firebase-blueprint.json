@@ -8,14 +8,17 @@
         "email": {
           "type": "string",
           "format": "email",
+          "maxLength": 128,
           "description": "User's primary contact email address."
         },
         "fullName": {
           "type": "string",
+          "maxLength": 128,
           "description": "Full name of the requester."
         },
         "affiliation": {
           "type": "string",
+          "maxLength": 128,
           "description": "Professional or community affiliation (e.g., Citi SRE, FIRST Alumni, PTK Scholar)."
         },
         "status": {
@@ -25,6 +28,7 @@
         },
         "message": {
           "type": "string",
+          "maxLength": 2500,
           "description": "Optional statement detailing the reason or background for seeking vetting."
         },
         "linkSent": {
@@ -42,7 +46,7 @@
           "description": "The timestamp of last modification."
         }
       },
-      "required": ["email", "fullName", "status", "createdAt", "updatedAt"]
+      "required": ["email", "fullName", "status", "linkSent", "createdAt", "updatedAt"]
     },
     "investment_pod": {
       "title": "Investment Pod",
@@ -61,6 +65,417 @@
         "proposals": { "type": "array", "description": "List of active or closed trade proposals." }
       },
       "required": ["id", "name", "description", "focus", "membersCount", "simulatedBalance", "pnlPercentage", "portfolio", "proposals"]
+    },
+    "member_root": {
+      "title": "Member Gate Anchor",
+      "description": "Non-PII root anchor document for an authenticated Barnes Ventures member.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID owning this member anchor."
+        },
+        "trustPledgeAccepted": {
+          "type": "boolean",
+          "description": "Whether the member accepted the Trusting Member Pledge."
+        },
+        "verified16Plus": {
+          "type": "boolean",
+          "description": "Summary boolean indicating active 16+ ID.me verification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last server update timestamp."
+        }
+      },
+      "required": ["ownerUid", "trustPledgeAccepted", "verified16Plus", "createdAt", "updatedAt"]
+    },
+    "member_passport": {
+      "title": "16+ Member Confirmation Record",
+      "description": "Owner-isolated private record holding Google identity, Trust Pledge, and server-signed ID.me 16+ confirmation token (zero raw ID numbers or DOB stored).",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID matching parent member root."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 128,
+          "description": "Verified Google account email address."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Google account display name."
+        },
+        "trustPledgeAccepted": {
+          "type": "boolean",
+          "description": "Indicates the member accepted the 16+ Trusting Member Pledge."
+        },
+        "pledgeAcceptedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp when pledge was accepted."
+        },
+        "idmeStatus": {
+          "type": "string",
+          "enum": ["unverified", "verified_16_plus", "revoked"],
+          "description": "ID.me 16+ verification state."
+        },
+        "idmeEnvironment": {
+          "type": "string",
+          "enum": ["sandbox", "production"],
+          "description": "ID.me verification environment used."
+        },
+        "idmePolicyHandle": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "ID.me policy handle or OIDC scope label."
+        },
+        "idmeSubjectHash": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "SHA-256 salted digest of ID.me subject identifier."
+        },
+        "idmeAssertionToken": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Server-signed HMAC-SHA256 portable 16+ verification token."
+        },
+        "idmeVerifiedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp when ID.me verification succeeded."
+        },
+        "ventureOptIns": {
+          "type": "object",
+          "description": "Optional legacy compatibility map of venture slugs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last server update timestamp."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "email",
+        "displayName",
+        "trustPledgeAccepted",
+        "idmeStatus",
+        "idmePolicyHandle",
+        "idmeSubjectHash",
+        "idmeAssertionToken",
+        "ventureOptIns",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "venture_api_client": {
+      "title": "6-Venture API Client Credential Registry",
+      "description": "Admin-only API key digest and rotation metadata per Barnes Ventures consuming application (zero plaintext API secrets stored).",
+      "type": "object",
+      "properties": {
+        "ventureSlug": {
+          "type": "string",
+          "enum": [
+            "rapportverse",
+            "ascend-ats",
+            "mentra-collective",
+            "minibarnmaster",
+            "lifecreatesart",
+            "oden-nexus"
+          ],
+          "description": "Canonical venture identifier."
+        },
+        "projectName": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Display name of the venture application."
+        },
+        "keyPrefix": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Masked non-secret key identifier prefix."
+        },
+        "keyHash": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "SHA-256 hex digest of the active API key (or empty string when revoked)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "revoked", "unissued"],
+          "description": "Current operational status of the venture API client."
+        },
+        "rotatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Admin UID that issued, rotated, or revoked the key."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last server update timestamp."
+        }
+      },
+      "required": [
+        "ventureSlug",
+        "projectName",
+        "keyPrefix",
+        "keyHash",
+        "status",
+        "rotatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "venture_api_log": {
+      "title": "Venture Confirmation & Key Audit Log",
+      "description": "Admin-only audit log entry recording venture API confirmation calls and key lifecycle changes.",
+      "type": "object",
+      "properties": {
+        "logId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Unique audit log identifier."
+        },
+        "ventureSlug": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Calling venture slug or unknown."
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "CONFIRMED_16_PLUS",
+            "UNVERIFIED_OR_EXPIRED",
+            "DENIED_INVALID_KEY",
+            "KEY_ISSUED",
+            "KEY_ROTATED",
+            "KEY_REVOKED"
+          ],
+          "description": "Outcome verdict for the confirmation request or key change."
+        },
+        "httpStatus": {
+          "type": "integer",
+          "description": "HTTP response code returned by the API broker."
+        },
+        "memberRef": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Masked non-PII ID.me subject reference or none."
+        },
+        "latencyMs": {
+          "type": "number",
+          "description": "Measured server execution latency in milliseconds."
+        },
+        "actorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Authenticated admin UID logging the event."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of audit entry creation."
+        }
+      },
+      "required": [
+        "logId",
+        "ventureSlug",
+        "verdict",
+        "httpStatus",
+        "memberRef",
+        "latencyMs",
+        "actorUid",
+        "createdAt"
+      ]
+    },
+    "venture_sync_target": {
+      "title": "BarnesVentures Ecosystem SYNC Target Registry",
+      "description": "Admin-only registry tracking BarnesVentures, all 6 core ventures, and upcoming ventures with AidBase form IDs and sync versions.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Canonical venture or hub slug."
+        },
+        "projectName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Display name of the venture or hub."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "upcoming"],
+          "description": "Operational rollout stage in the SYNC roster."
+        },
+        "branchLabel": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Portfolio branch label."
+        },
+        "routePath": {
+          "type": "string",
+          "maxLength": 96,
+          "description": "Portfolio canonical route path."
+        },
+        "liveUrl": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Downstream venture live deployment URL."
+        },
+        "aidbaseFormId": {
+          "type": "string",
+          "maxLength": 96,
+          "description": "Public AidBase Ticket Form ID assigned to this venture."
+        },
+        "referencePrefix": {
+          "type": "string",
+          "maxLength": 48,
+          "description": "AidBase referenceID prefix identifying feedback origin."
+        },
+        "syncVersion": {
+          "type": "string",
+          "maxLength": 48,
+          "description": "Last GoldenSource sync schema version."
+        },
+        "lastSyncedIso": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ISO timestamp of most recent sync or relay."
+        },
+        "hasOpenQuestions": {
+          "type": "boolean",
+          "description": "Whether unresolved downstream questions exist."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Verified admin UID updating the target."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last server update timestamp."
+        }
+      },
+      "required": [
+        "slug",
+        "projectName",
+        "status",
+        "branchLabel",
+        "routePath",
+        "liveUrl",
+        "aidbaseFormId",
+        "referencePrefix",
+        "syncVersion",
+        "lastSyncedIso",
+        "hasOpenQuestions",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "venture_sync_relay": {
+      "title": "GoldenSource Inter-Venture Q&A & Follow-Up Prompt Relay",
+      "description": "Admin-only log of downstream questions, GoldenSource answers, and follow-up sync prompts across 7+ dev environments.",
+      "type": "object",
+      "properties": {
+        "relayId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique relay thread identifier."
+        },
+        "ventureSlug": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Source or target venture slug."
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["downstream_question", "goldensource_reply", "broadcast_sync"],
+          "description": "Direction of the sync relay."
+        },
+        "questionSummary": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Short summary of the downstream question or status packet."
+        },
+        "rawReturnPacket": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Raw return prompt or questions submitted from downstream dev env."
+        },
+        "resolvedFollowUpPrompt": {
+          "type": "string",
+          "maxLength": 24000,
+          "description": "Generated GoldenSource follow-up prompt ready to paste back."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "answered", "applied"],
+          "description": "Relay resolution status."
+        },
+        "actorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Admin UID or authenticated venture slug."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last server update timestamp."
+        }
+      },
+      "required": [
+        "relayId",
+        "ventureSlug",
+        "direction",
+        "questionSummary",
+        "rawReturnPacket",
+        "resolvedFollowUpPrompt",
+        "status",
+        "actorUid",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -71,6 +486,30 @@
     "/pods/{podId}": {
       "schema": "investment_pod",
       "description": "Collection of community investment pods with real-time portfolio tracking and proposals."
+    },
+    "/members/{userId}": {
+      "schema": "member_root",
+      "description": "Non-PII root anchor document per authenticated member."
+    },
+    "/members/{userId}/private/{docId}": {
+      "schema": "member_passport",
+      "description": "Owner-isolated private passport document containing ID.me 16+ confirmation token."
+    },
+    "/venture_api_clients/{ventureSlug}": {
+      "schema": "venture_api_client",
+      "description": "Admin-only registry storing hashed API keys per Barnes Ventures consuming platform."
+    },
+    "/venture_api_logs/{logId}": {
+      "schema": "venture_api_log",
+      "description": "Admin-only audit log recording confirmation requests and key rotations."
+    },
+    "/venture_sync_targets/{targetSlug}": {
+      "schema": "venture_sync_target",
+      "description": "Admin-only extensible registry of BarnesVentures + downstream dev environments and AidBase form IDs."
+    },
+    "/venture_sync_relays/{relayId}": {
+      "schema": "venture_sync_relay",
+      "description": "Admin-only Q&A relay log and generated follow-up sync prompts across 7+ dev environments."
     }
   }
 }

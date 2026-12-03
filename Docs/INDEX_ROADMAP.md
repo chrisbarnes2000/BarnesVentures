@@ -58,8 +58,9 @@ In accordance with `AGENTS.md` and safety-critical engineering policies:
 
 ---
 
-### Milestone 3: AidBase Integration, SRE Runbook Simulator & Venture Sandboxes (Planned)
-- [ ] **AidBase Knowledge & Support Connection**: Replace the retired interim advisor with a native AidBase support integration.
+### Milestone 3: AidBase Integration, GoldenSource SYNC Hub & Venture Sandboxes (In Progress - v2.5.4)
+- [x] **AidBase API v1 & Unified Feedback Form Bridge**: Connected server-side AidBase REST API v1 (`AIDBASE_API_KEY`, `AIDBASE_TICKET_FORM_ID`, `AIDBASE_WEBHOOK_SECRET`), masked webhook telemetry, and per-venture `<ab-create-ticket>` / Hosted Portal links.
+- [x] **BarnesVentures GoldenSource SYNC Hub & 7+ Q&A Relay**: Added Chris-only GoldenSource SYNC Hub (`server/goldenSource.ts`, `server/syncRelay.ts`), scoped Master Sync Prompt generator, `x-venture-api-key` manifest/relay endpoints, and public TOS/Privacy/Careers backlinks.
 - [ ] **Interactive Terminal Sandbox**: Web-based xterm-styled terminal demonstrating automated Python algorithmic trade validation and FIX message parser.
 - [ ] **Simulated Chaos Engineering Scenario**: Interactive failure injection scenario (e.g. simulated exchange disconnect) showing automated failover handling and telemetry alerts.
 - [ ] **Direct Calendar Booking Integration**: Optional modal integration for scheduling direct 30-minute SRE reliability consultations.

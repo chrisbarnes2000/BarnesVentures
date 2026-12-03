@@ -4,8 +4,117 @@
 
 ---
 
+## [2.5.4] - 2026-12-02
+### BarnesVentures GoldenSource SYNC Hub, 7+ Venture Relay & AidBase API Connection (`v2.5.4`)
+- **AidBase REST API v1 Bridge & Feedback Form Registry (`server/aidbase.ts`, `server.ts`, `.env.example`, `src/config.ts`)**:
+  - Added server-only AidBase integration (`AIDBASE_API_KEY`, `AIDBASE_TICKET_FORM_ID`, `AIDBASE_WEBHOOK_SECRET`) with `"n/a"` placeholder env guards (`sanitizeEnvCredential`), strict `https://api.aidbase.ai` host verification (`isValidAidBaseApiUrl`), bounded 6.5s status probes (`GET /api/ventures/admin/aidbase/status`), constant-time webhook verification (`POST /api/aidbase/webhook` supporting AidBase `ticket_form_id`, `session_data.reference_id`, header/Bearer/query secret, and PII masking into a 50-entry telemetry ring), and per-venture public `<ab-create-ticket>` / Hosted Portal generators (`buildAidBaseEmbedSnippet`, `buildAidBaseHostedUrl`).
+  - Added public `/api/public/ecosystem-links` returning canonical BarnesVentures Privacy, Terms of Service, Careers, and public Hub AidBase Hosted Feedback URL; wired external feedback portal launch button into `src/components/ConsultingSection.tsx`.
+- **GoldenSource Manifest Compiler, Master Sync Prompt Builder & 7+ Q&A Relay (`server/goldenSource.ts`, `server/syncRelay.ts`, `server.ts`)**:
+  - Built strict path-confined reader over `/Docs/*` and canonical brand/copy/attribution/16+ gate specs (`compileGoldenSourceManifest`) plus scoped Master Sync Prompt generator (`buildMasterSyncPrompt` across `'all'` or single venture slugs with mandatory `SYNC RETURN PACKET`).
+  - Implemented extensible 7+ target registry (`barnesventures` hub + `RapportVerse`, `Ascend ATS`, `MiniBarnMaster`, `LifeCreatesArt`, `Mentra Collective`, `ODEN Nexus`, plus upcoming ventures up to 24 targets) and deterministic Q&A Follow-Up Prompt resolver (`resolveDownstreamQuestionToFollowUp`).
+  - Mounted Chris-only admin endpoints (`/api/ventures/admin/sync-hub/*`) and `x-venture-api-key`-authenticated downstream endpoints (`GET /api/ventures/sync-manifest`, `GET /api/ventures/sync-relay`, `POST /api/ventures/sync-relay`).
+- **Firestore Schema, Eight-Pillars Security Rules & Modular Types (`firebase-blueprint.json`, `firestore.rules`, `security_spec.md`, `src/syncHubTypes.ts`, `src/types.ts`)**:
+  - Added `venture_sync_targets/{targetSlug}` and `venture_sync_relays/{relayId}` locked to verified `Chris.Barnes.2000@me.com` (`isAdmin()`), validated with `@firebase/eslint-plugin-security-rules` (0 warnings/errors), and deployed via `fax.DeployRules`.
+  - Extracted SYNC Hub and AidBase TypeScript interfaces into `src/syncHubTypes.ts` and bumped `package.json` & `STATIC_CONFIG.APP_VERSION` to `2.5.4`.
+- **Admin GoldenSource SYNC Hub UI & Public Backlink Alignment (`src/components/GoldenSourceSyncTab.tsx`, `src/components/SyncPromptAndRelayPanels.tsx`, `src/components/MemberControlModal.tsx`, `src/utils/syncHubClient.ts`, `src/data/legalData.ts`, `src/components/LegalDocumentsPage.tsx`, `src/data/careersData.ts`, `src/components/CareersDemoPage.tsx`)**:
+  - Added Chris-only 3rd tab (`GoldenSource SYNC Hub`) inside `MemberControlModal.tsx` with AidBase live connection status/webhook telemetry, editable 7+ venture roster + "Add Upcoming Venture" form, scoped Master Sync Prompt builder (copy/download `.md`), and Inter-Venture Q&A Follow-Up Relay workspace.
+  - Added public readable canonical BarnesVentures governance backlinks (`https://barnesventures.site/Privacy-Policy`, `/Terms-of-Service`, `/Careers`) and AidBase compliance matrix entries across legal and careers portals.
+- **Automated Tests & Docs (`tests/unit/syncHub.test.ts`, `Docs/*`)**:
+  - Added 6 Vitest specs covering AidBase URL/form sanitization, placeholder env guards, constant-time webhook PII masking, extensible 7+ manifest compilation, scoped Master Prompt generation, deterministic Q&A relay, `x-venture-api-key` endpoint boundaries, and legal/careers canonical backlinks (40/40 tests passing across 5 suites; max module size 485 lines).
+
+---
+
+## [2.5.3] - 2026-12-02
+### Separated Footer Architecture & Demo Careers, Collaborations & Affiliates Portal (`v2.5.3`)
+- **Separated Footer Groups (`src/components/SiteFooter.tsx`)**:
+  - Refactored the bottom footer strip into a clean 3-column grid separating **BarnesVentures Identity**, **Company & Legal** (`Careers & Affiliates (Demo)`, `Privacy Policy`, `Terms of Service`, `Cookie Preferences`), and **Socials & Contact** (`GitHub`, `LinkedIn`, `Revature`, `Chris.Barnes.2000@me.com`).
+- **Demo `/Careers`, Collaborations & Affiliates Portal (`src/data/careersData.ts`, `src/components/CareersDemoPage.tsx`, `src/utils/routing.ts`, `src/utils/seo.ts`, `src/config.ts`, `public/sitemap.xml`)**:
+  - Added canonical `/Careers` route (plus `/careers`, `/collaborate`, `/affiliates`, `/jobs` aliases), SEO tags, sitemap entry, and `STATIC_CONFIG.CAREERS` bounds (`APP_VERSION = '2.5.3'`, `package.json` `2.5.3`).
+  - Built 3 engagement tracks (`Co-Builder & Technical Collaboration`, `Affiliate & Community Partner`, `Venture Sub-Position Waitlist (Demo)`), 6 pre-launch demo role previews mapped to each venture, and an interactive intake form with target venture, portfolio/channel URL, and track selectors persisting cleanly to Cloud Firestore `vetted_requests` via `handleFirestoreError`.
+  - Wired `<CareersDemoPage />` inside `src/App.tsx` and added a direct cross-link from `src/components/ConsultingSection.tsx`.
+- **Header Brand Crest & Synchronized Venture Action Footers (`src/components/SiteHeader.tsx`, `src/components/VenturesSection.tsx`, `public/assets/aistudio/BarnesVenturesLogo1_crest_512.png`)**:
+  - Cropped the `BV` shield crest tightly out of `BarnesVenturesLogo1_75a29f38.png` into a clean `512x512` seamless asset (`BarnesVenturesLogo1_crest_512.png`) and updated `SiteHeader.tsx` (`bg-white p-0.5` inside the existing `w-10 h-10` container with `BV` image-error fallback) so the crest remains legible at header scale.
+  - Synchronized action footer geometry (`div:nth-of-type(2)`) across all 6 venture cards in `VenturesSection.tsx` with matched `grid-cols-2` primary `min-h-[44px]` buttons (`Dedicated Page` and `Live App`), uniform `min-h-[40px]` secondary link/metadata rows, and aligned `md:min-h-[156px]` footer blocks.
+- **Tests & Audit (`tests/unit/portfolio.test.ts`, `Docs/INDEX_AUDIT.md`, `Docs/STRUCTURE.md`)**:
+  - Added Vitest coverage for `/Careers` routing, canonical paths, SEO metadata, all 6 venture role previews, and bounded Firestore intake message serialization (34/34 tests passing across 4 suites; max module size 483 lines).
+
+---
+
+## [2.5.2] - 2026-12-02
+### Public Privacy Policy, Terms of Service, GDPR Self-Service Controls & Placeholder Env Guard (`v2.5.2`)
+- **Placeholder Environment Variable Guard (`server/idmeCrypto.ts`, `server/idme.ts`, `server/ventureApi.ts`)**:
+  - Added `sanitizeEnvCredential` treating pending placeholder values (`"n/a"`, `"na"`, `"none"`, `"null"`, `"undefined"`, `"pending"`, `"tbd"`, `"placeholder"`, `"example"`, `"changeme"`, `"todo"`, `<...>`, `[...]`) as empty across `IDME_CLIENT_ID`, `IDME_CLIENT_SECRET`, `IDME_POLICY_HANDLE`, `IDME_SCOPE`, `IDME_SIGNING_SECRET`, `IDME_ENVIRONMENT`, and `VENTURE_API_KEY_*` secrets so the Member Gate remains cleanly in setup-checklist mode while ID.me portal access is pending.
+- **Public Google OAuth Legal Routes & SEO (`src/config.ts`, `src/utils/routing.ts`, `src/utils/seo.ts`, `public/sitemap.xml`, `package.json`)**:
+  - Bumped `package.json` & `STATIC_CONFIG.APP_VERSION` to `2.5.2` and added `STATIC_CONFIG.LEGAL` constants (`EFFECTIVE_DATE`, `CONTROLLER_NAME`, `CONTROLLER_EMAIL`, `JURISDICTION`, `PRIVACY_PATH: '/Privacy-Policy'`, `TERMS_PATH: '/Terms-of-Service'`, `MEMBER_RETENTION_DAYS: 30`).
+  - Added canonical `/Privacy-Policy` (`/privacy-policy`, `/privacy`) and `/Terms-of-Service` (`/terms-of-service`, `/terms`, `/tos`) SPA routes in `src/utils/routing.ts`, route-aware SEO metadata in `src/utils/seo.ts`, and sitemap entries in `public/sitemap.xml`.
+- **GDPR, SOC 2, Google OAuth & 16+ ID.me Legal Pages + Self-Service Controls (`src/data/legalData.ts`, `src/components/LegalDocumentsPage.tsx`, `src/components/LegalPrivacyControls.tsx`, `src/utils/memberVault.ts`)**:
+  - Authored `PRIVACY_DOCUMENT`, `TERMS_DOCUMENT`, and `PRIVACY_COMPLIANCE_MATRIX` covering only the BarnesVentures.site portfolio and 16+ Member Gate, highlighting Google OAuth Limited Use, GDPR Art. 15–22 rights, SOC 2 security controls, and zero raw PII storage.
+  - Built `buildPrivacyDataExportPayload` (structured JSON export of Consent Mode preferences, Google account summary, and Member Gate passport status) and `deleteMemberGateAccountAndData` (atomic `members/{uid}/private/passport` + `members/{uid}` deletion plus `deleteUser` with `reauthenticateWithPopup` fallback).
+  - Mounted `LegalDocumentsPage` in `src/App.tsx` and added crawlable `<a href="/Privacy-Policy">` and `<a href="/Terms-of-Service">` links across `SiteFooter.tsx`, `ConsentBanner.tsx`, `PrivacyPreferencesModal.tsx`, and `MemberGateTab.tsx`.
+- **Automated Tests & Audit (`tests/unit/portfolio.test.ts`, `tests/unit/memberVault.test.ts`, `Docs/INDEX_AUDIT.md`, `Docs/STRUCTURE.md`)**:
+  - Added specs verifying `/Privacy-Policy` and `/Terms-of-Service` route normalization/SEO, `"n/a"` placeholder credential rejection, and signed-in/signed-out GDPR JSON export structure (33/33 tests passing across 4 suites; max file size 483 lines).
+
+---
+
+## [2.5.1] - 2026-12-02
+### Top-Nav 16+ Member Gate Modal & 6-Venture Confirmation API Control Center (`v2.5.1`)
+- **Architecture Reversal (Base-Page Nav Modal vs. Hidden Section Drawer)**:
+  - Removed the hidden URL/keyboard reveal trigger and `MemberVaultPanel` / `MemberPassportMatrix` drawer from `#community-section` (`src/components/CommunitySection.tsx`, `src/App.tsx`), restoring `CommunitySection` to Substack RSS dispatches + Luma live events.
+  - Added a persistent **Member Gate** Quick Action trigger (`#btn-open-member-modal`) in `src/components/SiteHeader.tsx` alongside Sensory Preferences (preserving the 8-item `NAV_SECTIONS` header bar) launching `src/components/MemberControlModal.tsx` on `/` and all venture subpages.
+- **6-Venture REST Confirmation API & Cryptographic Key Management (`server/ventureApi.ts`, `server/firebaseTokenVerify.ts`, `server.ts`, `.env.example`, `src/config.ts`)**:
+  - Added `POST /api/ventures/confirm-member` accepting `x-venture-api-key` + `{ token }` for the 6 ventures (`rapportverse`, `ascend-ats`, `mentra-collective`, `minibarnmaster`, `lifecreatesart`, `oden-nexus`), validating keys via SHA-256 + `crypto.timingSafeEqual` and verifying HMAC-signed 16+ ID.me assertions.
+  - Built `verifyAdminFirebaseBearer` (`server/firebaseTokenVerify.ts`) using Google X.509 RSA-SHA256 public certificate verification enforcing `aud`/`iss`, token expiry, `email === 'Chris.Barnes.2000@me.com'`, and `email_verified === true` on admin routes (`GET /api/ventures/admin/state`, `POST /api/ventures/admin/sync`, `POST /api/ventures/admin/keys/rotate`, `POST /api/ventures/admin/keys/revoke`).
+  - Added configurable env placeholders (`VENTURE_API_KEY_*`) in `.env.example` and bumped `package.json` & `STATIC_CONFIG.APP_VERSION` to `2.5.1`.
+- **Two-Tab Member Gate & Chris-Only Admin Console (`src/components/MemberGateTab.tsx`, `src/components/VentureApiControlTab.tsx`, `src/utils/ventureApiClient.ts`, `src/utils/memberVault.ts`)**:
+  - Public **16+ Member Gate** tab provides Google Sign-In, Trusting Member Pledge, ID.me OAuth popup verification, copyable portable 16+ confirmation token, and SRE setup checklist.
+  - Admin **6-Venture API Control Center** tab (visible strictly to verified `Chris.Barnes.2000@me.com`) renders per-venture key Issue / Rotate / Revoke with one-time plaintext reveal, copyable `curl` snippet, live `POST /api/ventures/confirm-member` endpoint tester, and filterable audit log table synced with Firestore.
+- **Firestore Blueprint, Security Rules & Test Suite (`firebase-blueprint.json`, `security_spec.md`, `firestore.rules`, `tests/unit/memberVault.test.ts`, `Docs/*`)**:
+  - Added `venture_api_clients` and `venture_api_logs` collections restricted to verified `Chris.Barnes.2000@me.com` in `firestore.rules` (validated via ESLint 0 errors/0 warnings and deployed via `DeployRules`).
+  - Rewrote `tests/unit/memberVault.test.ts` (6 specs covering ID.me PKCE/age/HMAC, all 6 venture key hashes, REST confirmation verdicts `200`/`401`/`422`, and admin auth boundaries; 31/31 tests passing across 4 suites; max module size 483 lines).
+- **Firestore Permission & Packaging Hardening (`firestore.rules`, `src/utils/memberVault.ts`, `package.json`)**:
+  - Normalized `isAdmin()`, `vetted_requests`, and `members/{userId}/private/passport` email checks with `.lower()` to match lowercase Firebase Auth tokens (`chris.barnes.2000@me.com`).
+  - Guarded `allow get` on missing parent `members/{userId}` documents prior to batch creation, separated `OperationType.GET` vs `OperationType.WRITE` diagnostics in `ensureAndLoadMemberPassport`, removed duplicate `vite` devDependency from `package.json`, re-verified ESLint (0 warnings/errors), re-deployed rules (`DeployRules`), and restarted dev server cleanly.
+
+---
+
+## [2.5.0] - 2026-12-01
+### Hidden 16+ Firebase Member Vault & ID.me Cross-Venture Passport (`v2.5.0`)
+- **ID.me OAuth 2.0 / OIDC Backend Broker & Crypto Verification (`server/idmeCrypto.ts`, `server/idme.ts`, `server.ts`, `.env.example`, `src/config.ts`)**:
+  - Added `resolveIdMeEnvironment`, `getIdMeBaseOrigin`, `resolveAppOrigin`, `isValidIdMeProviderUrl`, `createPkcePair`, `hashIdMeSubject`, `evaluateAge16Plus`, `signVerificationAssertion`, and `verifyVerificationAssertion` enforcing PKCE `S256`, HTTPS ID.me host allowlists (`api.idmelabs.com`, `api.id.me`), exact 16+ age threshold evaluation, zero PII persistence, and HMAC-SHA256 verification receipts.
+  - Mounted `GET /api/idme/status`, `GET /api/idme/auth-url`, `POST /api/idme/verify-assertion`, and `GET /auth/idme/callback` (+ trailing slash) in `server.ts` using XSS-escaped `window.opener.postMessage` popup handoff.
+  - Added configurable env placeholders (`IDME_ENVIRONMENT`, `IDME_CLIENT_ID`, `IDME_CLIENT_SECRET`, `IDME_SCOPE`, `IDME_POLICY_HANDLE`) in `.env.example` and bounded runtime constants in `STATIC_CONFIG.MEMBER_VAULT` (`APP_VERSION = '2.5.0'`).
+- **Firebase Schema, Eight-Pillars Rules & Deployment (`firebase-blueprint.json`, `security_spec.md`, `eslint.config.mjs`, `firestore.rules`)**:
+  - Modeled `member_root` (`/members/{userId}`) and owner-isolated `member_passport` (`/members/{userId}/private/{docId}`) in `firebase-blueprint.json` and `security_spec.md`.
+  - Installed `@firebase/eslint-plugin-security-rules`, authored Eight-Pillars rules locking private passports to `docId == 'passport'` + `email_verified` owner/admin + `Trust Pledge -> ID.me Verified` state transitions, hardened legacy `pods` / `vetted_requests` rules to pass ESLint with 0 warnings/0 errors, and deployed rules via Firebase `DeployRules`.
+- **Hidden Community Member Vault & 6-Venture Passport (`src/components/CommunitySection.tsx`, `src/components/MemberVaultPanel.tsx`, `src/components/MemberPassportMatrix.tsx`, `src/utils/memberVault.ts`, `src/types.ts`, `src/App.tsx`)**:
+  - Wired unobtrusive `?members=1` / `?vault=1` / `#member-vault` and `Ctrl+Shift+M` / `Alt+Shift+M` reveal mechanics inside `#community-section` with `Escape` hide controls and `sessionStorage` state sync.
+  - Built Google `signInWithPopup`, Trusting Member Pledge checkbox, ID.me popup verification launcher, unconfigured SRE callback URL setup guide, atomic Firestore `writeBatch` sync (`handleFirestoreError` + `serverTimestamp()`), and 6-venture opt-in passport matrix (`RapportVerse`, `Ascend ATS`, `Mentra Collective`, `MiniBarnMaster`, `LifeCreatesArt`, `ODEN Nexus`).
+- **Tests, Funnels & Documentation (`tests/unit/memberVault.test.ts`, `Docs/INDEX_ANALYTICS_FUNNELS.md`, `Docs/STRUCTURE.md`, `Docs/INDEX_AUDIT.md`)**:
+  - Added 5 Vitest specs in `tests/unit/memberVault.test.ts` validating hidden triggers, PKCE/allowlist checks, 16+ birthday boundaries, HMAC tamper/expiry checks, and 6-venture passport mapping (30/30 tests passing across 4 suites; max module size 451 lines).
+  - Documented Funnel 6 (`member_vault_unlocked` -> `member_google_signin` -> `idme_verification_started` -> `idme_verification_completed` -> `member_venture_passport_open`).
+
+---
+
+## [2.4.9] - 2026-12-01
+### Interactive Canvas & D3 Contextual Section Backgrounds (`v2.4.9`)
+- **Bounded Visualization Math & Topology Builders (`src/utils/visualizations.ts`, `tests/unit/visualizations.test.ts`)**:
+  - Added `VISUALIZATION_LIMITS`, `computeCanvasFrameDpr`, `clampPointerNorm`, `buildVentureConstellationData`, and `buildCompetencyRadarData` with deterministic bounds (`<= 44` particles, `<= 140` D3 simulation ticks, clamped DPR `<= 2`).
+  - Added 3 Vitest specs in `tests/unit/visualizations.test.ts` validating pointer clamping, D3 force-layout bounds, and empirically grounded radial competency scaling (25/25 total tests passing).
+- **Dynamic Canvas Engine (`src/components/SectionDynamicCanvas.tsx`)**:
+  - Created reusable `<SectionDynamicCanvas />` supporting `'editorial-wave'`, `'throughput-pulse'`, `'advisory-uplink'`, and `'inquiry-mesh'` modes with pointer reactivity, `ResizeObserver` (`border-box` + `rAF` scheduling), deterministic teardown, and `prefersReducedMotion()` static fallback.
+- **D3 Visualizations (`src/components/VenturesConstellationBg.tsx`, `src/components/CompetenciesRadarViz.tsx`)**:
+  - Added `VenturesConstellationBg` using D3 `forceSimulation`, `forceLink`, `forceManyBody`, `forceCollide`, `forceX`, and `forceY` synced to `#ventures-section` branch tabs and venture card hover/focus state.
+  - Added `CompetenciesRadarViz` using D3 `scaleLinear` and `lineRadial` (`curveLinearClosed`) with keyboard-accessible domain buttons synchronized with competency cards.
+- **Targeted Focus Mode Section Refinements (`MirrorReviewLandingSection.tsx`, `VenturesSection.tsx`, `ExperienceTimeline.tsx`, `CompetenciesMatrix.tsx`, `ConsultingSection.tsx`)**:
+  - Replaced flat `.bento-card` / `.bg-slate-900` `!important` surfaces across `#mirror-review-section`, `#ventures-section`, `#experience-section`, `#competencies-section`, `#consulting-section`, and `#inquiry-form` with contextual deep-slate atmospheric gradients, frosted translucent glass panels (`backdrop-blur-md`), interactive hover/focus telemetry resonance, and zero-pill metadata formatting.
+  - Synced `package.json` and `STATIC_CONFIG.APP_VERSION` (`src/config.ts`) to `2.4.9`, and updated `Docs/STRUCTURE.md` and `Docs/INDEX_AUDIT.md`.
+
+---
+
 ## [2.4.8] - 2026-11-30
 ### Luma Events & Substack Community Hub Integration (`v2.4.8`)
+- **Substack & Discord Invite Package Logo (`public/assets/aistudio/substack_discord_logo_1200x800.png`)**:
+  - Generated 3:2 dark-slate blueprint vector badge asset combining an editorial bookmark dispatch ribbon, orbital constellation node geometry, and community chat crest in `#0F172A` / `#38BDF8` / `#10B981`, normalized to exact `1200 x 800` px PNG and JPEG outputs.
 - **Server-Side Feed Proxy & Safety Parsers (`server.ts`, `server/community.ts`, `server/communityParsers.ts`, `src/config.ts`, `.env.example`)**:
   - Mounted `GET /api/community/substack`, `GET /api/community/luma`, and `GET /api/community/feed` alongside `STATIC_CONFIG` bounds (`APP_VERSION = '2.4.8'`).
   - Implemented zero-dependency RSS XML (`parseSubstackRssXml`) and RFC 5545 iCalendar (`parseLumaIcsFeed`) parsers with HTML/script tag stripping, handle sanitization (`sanitizeSubstackHandle`, `sanitizeLumaCalendarId`), `https://` + `lu.ma`/`substack.com` host allowlists rejecting internal/private networks, 6.5s timeouts, and 5-minute TTL caching.

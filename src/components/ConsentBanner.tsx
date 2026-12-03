@@ -1,18 +1,21 @@
 import React from 'react';
 import { ShieldCheck, SlidersHorizontal } from 'lucide-react';
+import { STATIC_CONFIG } from '../config';
 
 interface ConsentBannerProps {
   visible: boolean;
   onAcceptAnalytics: () => void;
   onEssentialOnly: () => void;
   onOpenPreferences: () => void;
+  onNavigate?: (path: string) => void;
 }
 
 export const ConsentBanner: React.FC<ConsentBannerProps> = ({
   visible,
   onAcceptAnalytics,
   onEssentialOnly,
-  onOpenPreferences
+  onOpenPreferences,
+  onNavigate
 }) => {
   if (!visible) {
     return null;
@@ -29,14 +32,39 @@ export const ConsentBanner: React.FC<ConsentBannerProps> = ({
         <div className="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center shrink-0">
           <ShieldCheck className="w-5 h-5 text-sky-400" aria-hidden="true" />
         </div>
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <h2 className="text-sm font-bold text-slate-100">
             Privacy &amp; Telemetry Preferences
           </h2>
           <p className="text-xs text-slate-300 leading-relaxed">
             This portfolio uses <strong>Essential</strong> functionality (navigation &amp;
             consulting requests) and optional <strong>Analytics</strong> (Google/Firebase &amp;
-            Vemetric) to understand traffic. No ad tracking or data selling.
+            Vemetric) to understand traffic. No ad tracking or data selling.{' '}
+            <a
+              href={STATIC_CONFIG.LEGAL.PRIVACY_PATH}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate(STATIC_CONFIG.LEGAL.PRIVACY_PATH);
+                }
+              }}
+              className="text-sky-300 hover:text-sky-200 underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-sky-400 rounded outline-none"
+            >
+              Privacy Policy
+            </a>{' '}
+            ·{' '}
+            <a
+              href={STATIC_CONFIG.LEGAL.TERMS_PATH}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate(STATIC_CONFIG.LEGAL.TERMS_PATH);
+                }
+              }}
+              className="text-sky-300 hover:text-sky-200 underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-sky-400 rounded outline-none"
+            >
+              Terms of Service
+            </a>
           </p>
         </div>
       </div>

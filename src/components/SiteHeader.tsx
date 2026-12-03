@@ -1,5 +1,5 @@
-import React from 'react';
-import { Sliders } from 'lucide-react';
+import React, { useState } from 'react';
+import { ShieldCheck, Sliders } from 'lucide-react';
 import { AppRoute } from '../utils/routing';
 import { trackAnalyticsEvent } from '../utils/analytics';
 
@@ -30,6 +30,7 @@ interface SiteHeaderProps {
   onToggleLargeText: () => void;
   onToggleSensoryMenu: () => void;
   onCloseSensoryMenu: () => void;
+  onOpenMemberModal: () => void;
 }
 
 export const SiteHeader: React.FC<SiteHeaderProps> = ({
@@ -41,8 +42,11 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
   onNavigateHome,
   onToggleLargeText,
   onToggleSensoryMenu,
-  onCloseSensoryMenu
+  onCloseSensoryMenu,
+  onOpenMemberModal
 }) => {
+  const [logoLoadFailed, setLogoLoadFailed] = useState<boolean>(false);
+
   const isNavItemActive = (sectionId: string): boolean => {
     if (activeRoute.page === 'mirror-review') return sectionId === 'mirror-review';
     if (activeRoute.page === 'venture') return sectionId === 'ventures';
@@ -63,10 +67,24 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
           aria-label="Return to BarnesVentures home"
         >
           <div
-            className="w-8 h-8 rounded-lg bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center font-mono font-black text-slate-950 text-xs shadow-md shrink-0"
+            className={`w-10 h-10 rounded-lg border border-slate-700/80 flex items-center justify-center shadow-md shrink-0 overflow-hidden ${
+              logoLoadFailed
+                ? 'bg-gradient-to-tr from-sky-500 to-indigo-600 font-mono font-black text-slate-950 text-xs'
+                : 'bg-white p-0.5'
+            }`}
             aria-hidden="true"
           >
-            BV
+            {logoLoadFailed ? (
+              'BV'
+            ) : (
+              <img
+                src="/assets/aistudio/BarnesVenturesLogo1_crest_512.png"
+                alt=""
+                referrerPolicy="no-referrer"
+                onError={() => setLogoLoadFailed(true)}
+                className="w-full h-full object-contain"
+              />
+            )}
           </div>
           <span className="font-bold text-sm sm:text-base tracking-tight text-slate-100 whitespace-nowrap shrink-0">
             BarnesVentures
@@ -105,6 +123,17 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
 
         {/* Quick Actions */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            id="btn-open-member-modal"
+            type="button"
+            onClick={onOpenMemberModal}
+            aria-label="Open 16+ Member Gate and 6-Venture API Control Center"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-500/40 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
+          >
+            <ShieldCheck className="w-4 h-4 text-sky-400 shrink-0" aria-hidden="true" />
+            <span>Member Gate</span>
+          </button>
+
           <div className="relative">
             <button
               type="button"
@@ -112,7 +141,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
               aria-haspopup="true"
               aria-label="Sensory and accessibility preferences menu"
               onClick={onToggleSensoryMenu}
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
               title="Sensory & Accessibility Preferences"
             >
               <Sliders className="w-4 h-4" aria-hidden="true" />

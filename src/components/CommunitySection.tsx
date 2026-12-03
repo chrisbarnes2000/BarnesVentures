@@ -2,8 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Radio } from 'lucide-react';
 import type { CommunityFeedPayload } from '../types';
 import { createInitialCommunityPayload, loadCommunityFeed } from '../utils/community';
-import { SubstackPanel } from './SubstackPanel';
 import { LumaEventsPanel } from './LumaEventsPanel';
+import { SubstackPanel } from './SubstackPanel';
 
 export const CommunitySection: React.FC = () => {
   const [payload, setPayload] = useState<CommunityFeedPayload>(() => createInitialCommunityPayload());

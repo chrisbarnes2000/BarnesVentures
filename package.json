@@ -1,7 +1,7 @@
 {
   "name": "barnesventures",
   "private": true,
-  "version": "2.4.8",
+  "version": "2.5.4",
   "description": "BarnesVentures — SRE, DevOps & Distributed Systems Portfolio and Founder Ventures Hub for Christopher (Chris) Barnes (AstroNight).",
   "homepage": "https://barnesventures.site",
   "author": "Christopher (Chris) Barnes <Chris.Barnes.2000@me.com>",
@@ -27,7 +27,9 @@
   "dependencies": {
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.1.14",
+    "@types/d3": "^7.4.3",
     "@vitejs/plugin-react": "^5.0.4",
+    "d3": "^7.9.2",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
     "firebase": "^12.15.0",
@@ -38,14 +40,15 @@
     "vite": "^6.2.3"
   },
   "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
+    "eslint": "^10.16.0",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
-    "vite": "^6.2.3",
     "vitest": "^5.0.1"
   }
 }

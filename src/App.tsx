@@ -11,11 +11,14 @@ import { CommunitySection } from './components/CommunitySection';
 import { ConsultingSection } from './components/ConsultingSection';
 import { VentureDetailPage } from './components/VentureDetailPage';
 import { MirrorReviewPage } from './components/MirrorReviewPage';
+import { LegalDocumentsPage } from './components/LegalDocumentsPage';
+import { CareersDemoPage } from './components/CareersDemoPage';
 import { SiteHeader, NAV_SECTIONS } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { PageBackgroundFlow } from './components/PageBackgroundFlow';
 import { BackToTopButton } from './components/BackToTopButton';
 import { ConsentBanner } from './components/ConsentBanner';
+import { MemberControlModal } from './components/MemberControlModal';
 import { PrivacyPreferencesModal } from './components/PrivacyPreferencesModal';
 import { AppRoute, resolveRoute, getCanonicalPath } from './utils/routing';
 import { shouldShowBackToTop, prefersReducedMotion } from './utils/scroll';
@@ -57,6 +60,7 @@ export default function App() {
     return stored;
   });
   const [privacyModalOpen, setPrivacyModalOpen] = useState<boolean>(false);
+  const [memberModalOpen, setMemberModalOpen] = useState<boolean>(false);
   const communityLandingSentRef = useRef<boolean>(false);
 
   const mainRef = useRef<HTMLElement | null>(null);
@@ -163,6 +167,13 @@ export default function App() {
         });
       } else if (activeRoute.page === 'mirror-review') {
         trackAnalyticsEvent('mr_hub_viewed', { landing_path: canonical });
+      } else if (
+        activeRoute.page === 'privacy-policy' ||
+        activeRoute.page === 'terms-of-service'
+      ) {
+        trackAnalyticsEvent('legal_page_viewed', { document: activeRoute.page });
+      } else if (activeRoute.page === 'careers') {
+        trackAnalyticsEvent('careers_demo_viewed', { landing_path: canonical });
       }
     }
   }, [activeRoute, consentPreferences?.analytics]);
@@ -292,6 +303,11 @@ export default function App() {
         onToggleLargeText={() => setLargeText(!largeText)}
         onToggleSensoryMenu={() => setSensoryMenuOpen(!sensoryMenuOpen)}
         onCloseSensoryMenu={() => setSensoryMenuOpen(false)}
+        onOpenMemberModal={() => {
+          setSensoryMenuOpen(false);
+          trackAnalyticsEvent('member_gate_opened', { source: 'header_nav' });
+          setMemberModalOpen(true);
+        }}
       />
 
       <div className="relative">
@@ -316,6 +332,23 @@ export default function App() {
             <VentureDetailPage
               venture={activeVenture}
               allVentures={founderVentures}
+              onNavigate={navigateTo}
+            />
+          )}
+
+          {(activeRoute.page === 'privacy-policy' ||
+            activeRoute.page === 'terms-of-service') && (
+            <LegalDocumentsPage
+              mode={activeRoute.page}
+              consentPreferences={consentPreferences}
+              onNavigate={navigateTo}
+              onOpenPrivacyPreferences={() => setPrivacyModalOpen(true)}
+            />
+          )}
+
+          {activeRoute.page === 'careers' && (
+            <CareersDemoPage
+              ventures={founderVentures}
               onNavigate={navigateTo}
             />
           )}
@@ -367,7 +400,7 @@ export default function App() {
 
               <CommunitySection />
 
-              <ConsultingSection />
+              <ConsultingSection onNavigate={navigateTo} />
             </div>
           )}
         </main>
@@ -387,6 +420,7 @@ export default function App() {
         onAcceptAnalytics={() => handleSaveConsent(true)}
         onEssentialOnly={() => handleSaveConsent(false)}
         onOpenPreferences={() => setPrivacyModalOpen(true)}
+        onNavigate={navigateTo}
       />
 
       <PrivacyPreferencesModal
@@ -394,6 +428,16 @@ export default function App() {
         initialAnalyticsEnabled={Boolean(consentPreferences?.analytics)}
         onSavePreferences={handleSaveConsent}
         onClose={() => setPrivacyModalOpen(false)}
+        onNavigate={navigateTo}
+      />
+
+      <MemberControlModal
+        isOpen={memberModalOpen}
+        onClose={() => setMemberModalOpen(false)}
+        onNavigate={(path) => {
+          setMemberModalOpen(false);
+          navigateTo(path);
+        }}
       />
     </div>
   );

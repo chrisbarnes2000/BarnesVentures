@@ -9,7 +9,16 @@ service cloud.firestore {
 
     // 2. Globally Reusable Primitives
     function isValidId(id) {
-      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAllowedVentureSlug(slug) {
+      return slug == 'rapportverse'
+        || slug == 'ascend-ats'
+        || slug == 'mentra-collective'
+        || slug == 'minibarnmaster'
+        || slug == 'lifecreatesart'
+        || slug == 'oden-nexus';
     }
 
     function incoming() {
@@ -24,10 +33,25 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isEmailVerified() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isEmailVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email is string && request.auth.token.email.lower() == 'chris.barnes.2000@me.com')
+      );
+    }
+
     // 3. Entity-Specific Schema Validation
     function isValidVettedRequest(data) {
       return data.keys().hasAll(['email', 'fullName', 'affiliation', 'status', 'linkSent', 'createdAt', 'updatedAt'])
-        && data.keys().size() >= 7 && data.keys().size() <= 8
+        && data.keys().hasOnly(['email', 'fullName', 'affiliation', 'message', 'status', 'linkSent', 'createdAt', 'updatedAt'])
         && data.email is string
         && data.email.size() >= 3
         && data.email.size() <= 128
@@ -36,67 +60,550 @@ service cloud.firestore {
         && data.fullName.size() <= 128
         && data.affiliation is string
         && data.affiliation.size() <= 128
-        && (!data.keys().hasAny(['message']) || data.message is string)
+        && (!data.keys().hasAny(['message']) || (data.message is string && data.message.size() <= 2500))
         && (data.status == 'PENDING' || data.status == 'APPROVED' || data.status == 'REJECTED')
         && data.linkSent is bool;
     }
 
+    function isValidMemberRoot(data) {
+      return data.keys().hasAll(['ownerUid', 'trustPledgeAccepted', 'verified16Plus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'trustPledgeAccepted', 'verified16Plus', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerUid)
+        && data.trustPledgeAccepted is bool
+        && data.verified16Plus is bool;
+    }
+
+    function isValidVentureOptIns(optIns) {
+      return optIns is map
+        && optIns.keys().hasOnly([
+          'rapportverse',
+          'ascend-ats',
+          'mentra-collective',
+          'minibarnmaster',
+          'lifecreatesart',
+          'oden-nexus'
+        ])
+        && optIns.size() <= 6
+        && (!('rapportverse' in optIns) || optIns.rapportverse is bool)
+        && (!('ascend-ats' in optIns) || optIns['ascend-ats'] is bool)
+        && (!('mentra-collective' in optIns) || optIns['mentra-collective'] is bool)
+        && (!('minibarnmaster' in optIns) || optIns.minibarnmaster is bool)
+        && (!('lifecreatesart' in optIns) || optIns.lifecreatesart is bool)
+        && (!('oden-nexus' in optIns) || optIns['oden-nexus'] is bool);
+    }
+
+    function isValidMemberPassport(data) {
+      return data.keys().hasAll([
+          'ownerUid',
+          'email',
+          'displayName',
+          'trustPledgeAccepted',
+          'idmeStatus',
+          'idmePolicyHandle',
+          'idmeSubjectHash',
+          'idmeAssertionToken',
+          'ventureOptIns',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid',
+          'email',
+          'displayName',
+          'trustPledgeAccepted',
+          'pledgeAcceptedAt',
+          'idmeStatus',
+          'idmeEnvironment',
+          'idmePolicyHandle',
+          'idmeSubjectHash',
+          'idmeAssertionToken',
+          'idmeVerifiedAt',
+          'ventureOptIns',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerUid)
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 128
+        && data.displayName is string
+        && data.displayName.size() <= 128
+        && data.trustPledgeAccepted is bool
+        && (data.idmeStatus == 'unverified' || data.idmeStatus == 'verified_16_plus' || data.idmeStatus == 'revoked')
+        && (!data.keys().hasAny(['idmeEnvironment']) || (
+          data.idmeEnvironment == null || data.idmeEnvironment == 'sandbox' || data.idmeEnvironment == 'production'
+        ))
+        && data.idmePolicyHandle is string
+        && data.idmePolicyHandle.size() <= 128
+        && data.idmeSubjectHash is string
+        && data.idmeSubjectHash.size() <= 128
+        && data.idmeAssertionToken is string
+        && data.idmeAssertionToken.size() <= 1024
+        && isValidVentureOptIns(data.ventureOptIns)
+        && (
+          data.idmeStatus != 'verified_16_plus' || (
+            data.trustPledgeAccepted == true
+            && data.idmeSubjectHash.size() >= 16
+            && data.idmeAssertionToken.size() >= 32
+          )
+        );
+    }
+
+    function isValidVentureApiClient(data, ventureSlug) {
+      return data.keys().hasAll([
+          'ventureSlug',
+          'projectName',
+          'keyPrefix',
+          'keyHash',
+          'status',
+          'rotatedByUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ventureSlug',
+          'projectName',
+          'keyPrefix',
+          'keyHash',
+          'status',
+          'rotatedByUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ventureSlug == ventureSlug
+        && isAllowedVentureSlug(data.ventureSlug)
+        && data.projectName is string
+        && data.projectName.size() >= 2
+        && data.projectName.size() <= 64
+        && data.keyPrefix is string
+        && data.keyPrefix.size() <= 32
+        && data.keyHash is string
+        && data.keyHash.size() <= 128
+        && (data.status == 'active' || data.status == 'revoked' || data.status == 'unissued')
+        && (data.status != 'active' || (data.keyHash.size() == 64 && data.keyPrefix.size() >= 6))
+        && isValidId(data.rotatedByUid);
+    }
+
+    function isValidVentureApiLog(data, docId) {
+      return data.keys().hasAll([
+          'logId',
+          'ventureSlug',
+          'verdict',
+          'httpStatus',
+          'memberRef',
+          'latencyMs',
+          'actorUid',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'logId',
+          'ventureSlug',
+          'verdict',
+          'httpStatus',
+          'memberRef',
+          'latencyMs',
+          'actorUid',
+          'createdAt'
+        ])
+        && data.logId == docId
+        && isValidId(data.logId)
+        && data.ventureSlug is string
+        && data.ventureSlug.size() >= 2
+        && data.ventureSlug.size() <= 64
+        && (
+          data.verdict == 'CONFIRMED_16_PLUS' ||
+          data.verdict == 'UNVERIFIED_OR_EXPIRED' ||
+          data.verdict == 'DENIED_INVALID_KEY' ||
+          data.verdict == 'KEY_ISSUED' ||
+          data.verdict == 'KEY_ROTATED' ||
+          data.verdict == 'KEY_REVOKED'
+        )
+        && data.httpStatus is int
+        && data.httpStatus >= 200
+        && data.httpStatus <= 599
+        && data.memberRef is string
+        && data.memberRef.size() >= 2
+        && data.memberRef.size() <= 64
+        && data.latencyMs is number
+        && data.latencyMs >= 0
+        && data.latencyMs <= 60000
+        && isValidId(data.actorUid);
+    }
+
+    function isValidVentureSyncTarget(data, targetSlug) {
+      return data.keys().hasAll([
+          'slug',
+          'projectName',
+          'status',
+          'branchLabel',
+          'routePath',
+          'liveUrl',
+          'aidbaseFormId',
+          'referencePrefix',
+          'syncVersion',
+          'lastSyncedIso',
+          'hasOpenQuestions',
+          'updatedByUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'slug',
+          'projectName',
+          'status',
+          'branchLabel',
+          'routePath',
+          'liveUrl',
+          'aidbaseFormId',
+          'referencePrefix',
+          'syncVersion',
+          'lastSyncedIso',
+          'hasOpenQuestions',
+          'updatedByUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.slug == targetSlug
+        && isValidId(data.slug)
+        && data.slug.size() <= 64
+        && data.projectName is string
+        && data.projectName.size() >= 2
+        && data.projectName.size() <= 80
+        && (data.status == 'active' || data.status == 'upcoming')
+        && data.branchLabel is string
+        && data.branchLabel.size() <= 64
+        && data.routePath is string
+        && data.routePath.size() <= 96
+        && data.liveUrl is string
+        && data.liveUrl.size() <= 256
+        && data.aidbaseFormId is string
+        && data.aidbaseFormId.size() <= 96
+        && data.referencePrefix is string
+        && data.referencePrefix.size() <= 48
+        && data.syncVersion is string
+        && data.syncVersion.size() <= 48
+        && data.lastSyncedIso is string
+        && data.lastSyncedIso.size() <= 64
+        && data.hasOpenQuestions is bool
+        && isValidId(data.updatedByUid);
+    }
+
+    function isValidVentureSyncRelay(data, docId) {
+      return data.keys().hasAll([
+          'relayId',
+          'ventureSlug',
+          'direction',
+          'questionSummary',
+          'rawReturnPacket',
+          'resolvedFollowUpPrompt',
+          'status',
+          'actorUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'relayId',
+          'ventureSlug',
+          'direction',
+          'questionSummary',
+          'rawReturnPacket',
+          'resolvedFollowUpPrompt',
+          'status',
+          'actorUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.relayId == docId
+        && isValidId(data.relayId)
+        && data.ventureSlug is string
+        && data.ventureSlug.size() >= 2
+        && data.ventureSlug.size() <= 64
+        && (
+          data.direction == 'downstream_question' ||
+          data.direction == 'goldensource_reply' ||
+          data.direction == 'broadcast_sync'
+        )
+        && data.questionSummary is string
+        && data.questionSummary.size() <= 256
+        && data.rawReturnPacket is string
+        && data.rawReturnPacket.size() <= 4000
+        && data.resolvedFollowUpPrompt is string
+        && data.resolvedFollowUpPrompt.size() <= 24000
+        && (data.status == 'open' || data.status == 'answered' || data.status == 'applied')
+        && isValidId(data.actorUid);
+    }
+
     // 4. Match Block for Vetted Requests
     match /vetted_requests/{requestId} {
-      allow get: if isValidId(requestId) && (
-        !isSignedIn() || 
-        (isSignedIn() && (
-          // Own request check or admin
-          resource.data.email == request.auth.token.email ||
-          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-        ))
+      allow get: if isValidId(requestId) && isEmailVerified() && (
+        (request.auth.token.email is string && resource.data.email.lower() == request.auth.token.email.lower()) ||
+        isAdmin()
       );
 
-      allow list: if isSignedIn() && (
-        resource.data.email == request.auth.token.email ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      allow list: if isEmailVerified() && (
+        (request.auth.token.email is string && resource.data.email.lower() == request.auth.token.email.lower()) ||
+        isAdmin()
       );
 
-      // On creation: force PENDING status, no link pre-sent, matching request time
-      allow create: if isValidId(requestId) 
+      allow create: if isValidId(requestId)
         && isValidVettedRequest(incoming())
         && incoming().status == 'PENDING'
         && incoming().linkSent == false
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
 
-      // On update: restrict non-admins from modifying status or linkSent
       allow update: if isValidId(requestId)
         && isValidVettedRequest(incoming())
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && (
-          // If self-update: cannot change status, or createdAt, but can change linkSent to true
           (
             incoming().status == existing().status &&
             (incoming().linkSent == existing().linkSent || (existing().linkSent == false && incoming().linkSent == true)) &&
             incoming().email == existing().email &&
             incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'affiliation', 'message', 'linkSent', 'updatedAt'])
           ) ||
-          // Admin override
-          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          isAdmin()
         );
 
-      allow delete: if isValidId(requestId) && (
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-      );
+      allow delete: if isValidId(requestId) && isAdmin();
     }
 
-    // 5. Match Block for Community Investment Pods & Votes
+    // 5. Match Block for Legacy Community Investment Pods (Hardened)
     match /pods/{podId} {
-      allow read: if true;
-      allow write: if true; // Allow all users (including guest and authenticated) to collaborate, join pods, add proposals, and vote
+      allow get: if isValidId(podId) && isSignedIn();
+      allow list: if isSignedIn() && (resource.data.isUserMember == true || isAdmin());
+      allow write: if isValidId(podId) && isAdmin();
     }
 
-    // Admins Collection (Pre-configured or for administrative roles)
+    // 6. Admins Collection (Pre-configured administrative roles)
     match /admins/{adminId} {
-      allow read: if isSignedIn();
-      allow write: if false; // Only manageable via Cloud Console
+      allow get: if isValidId(adminId) && (isVerifiedOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+
+    // 7. 16+ Member Gate Anchors & Owner-Isolated Private Records
+    match /members/{userId} {
+      allow get: if isValidId(userId) && (isVerifiedOwner(userId) || isAdmin());
+      allow list: if isSignedIn() && (
+        resource.data.ownerUid == request.auth.uid || isAdmin()
+      );
+
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidMemberRoot(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isValidMemberRoot(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isVerifiedOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['trustPledgeAccepted', 'verified16Plus', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidId(userId) && (isVerifiedOwner(userId) || isAdmin());
+
+      match /private/{docId} {
+        allow get: if isValidId(userId)
+          && docId == 'passport'
+          && (
+            isAdmin() ||
+            (
+              isVerifiedOwner(userId) && (
+                !exists(/databases/$(database)/documents/members/$(userId)) ||
+                get(/databases/$(database)/documents/members/$(userId)).data.ownerUid == request.auth.uid
+              )
+            )
+          );
+
+        allow list: if isSignedIn() && (
+          resource.data.ownerUid == request.auth.uid || isAdmin()
+        );
+
+        allow create: if isValidId(userId)
+          && docId == 'passport'
+          && isVerifiedOwner(userId)
+          && isValidMemberPassport(incoming())
+          && incoming().ownerUid == request.auth.uid
+          && request.auth.token.email is string
+          && incoming().email.lower() == request.auth.token.email.lower()
+          && incoming().idmeStatus == 'unverified'
+          && incoming().idmeAssertionToken == ''
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && getAfter(/databases/$(database)/documents/members/$(userId)).data.ownerUid == request.auth.uid;
+
+        allow update: if isValidId(userId)
+          && docId == 'passport'
+          && isValidMemberPassport(incoming())
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().email == existing().email
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && get(/databases/$(database)/documents/members/$(userId)).data.ownerUid == userId
+          && (
+            isAdmin() ||
+            (
+              isVerifiedOwner(userId) && (
+                (
+                  incoming().trustPledgeAccepted == true &&
+                  incoming().pledgeAcceptedAt == request.time &&
+                  incoming().diff(existing()).affectedKeys().hasOnly(['trustPledgeAccepted', 'pledgeAcceptedAt', 'updatedAt'])
+                ) ||
+                (
+                  existing().trustPledgeAccepted == true &&
+                  incoming().trustPledgeAccepted == true &&
+                  incoming().idmeStatus == 'verified_16_plus' &&
+                  incoming().idmeVerifiedAt == request.time &&
+                  incoming().diff(existing()).affectedKeys().hasOnly([
+                    'idmeStatus',
+                    'idmeEnvironment',
+                    'idmePolicyHandle',
+                    'idmeSubjectHash',
+                    'idmeAssertionToken',
+                    'idmeVerifiedAt',
+                    'updatedAt'
+                  ])
+                ) ||
+                (
+                  incoming().diff(existing()).affectedKeys().hasOnly(['ventureOptIns', 'updatedAt'])
+                ) ||
+                (
+                  incoming().idmeStatus == 'revoked' &&
+                  incoming().idmeAssertionToken == '' &&
+                  incoming().diff(existing()).affectedKeys().hasOnly(['idmeStatus', 'idmeAssertionToken', 'updatedAt'])
+                )
+              )
+            )
+          );
+
+        allow delete: if isValidId(userId)
+          && docId == 'passport'
+          && (isVerifiedOwner(userId) || isAdmin());
+      }
+    }
+
+    // 8. Admin-Only 6-Venture API Client Credential Registry
+    match /venture_api_clients/{ventureSlug} {
+      allow get: if isValidId(ventureSlug) && isAllowedVentureSlug(ventureSlug) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(ventureSlug)
+        && isAllowedVentureSlug(ventureSlug)
+        && isAdmin()
+        && isValidVentureApiClient(incoming(), ventureSlug)
+        && incoming().rotatedByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(ventureSlug)
+        && isAllowedVentureSlug(ventureSlug)
+        && isAdmin()
+        && isValidVentureApiClient(incoming(), ventureSlug)
+        && incoming().ventureSlug == existing().ventureSlug
+        && incoming().createdAt == existing().createdAt
+        && incoming().rotatedByUid == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'keyPrefix',
+          'keyHash',
+          'status',
+          'rotatedByUid',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // 9. Admin-Only 6-Venture API Request & Rotation Audit Logs
+    match /venture_api_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(logId)
+        && isAdmin()
+        && isValidVentureApiLog(incoming(), logId)
+        && incoming().actorUid == request.auth.uid
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // 10. Admin-Only GoldenSource SYNC Target Registry (7+ Ventures & Upcoming)
+    match /venture_sync_targets/{targetSlug} {
+      allow get: if isValidId(targetSlug) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(targetSlug)
+        && isAdmin()
+        && isValidVentureSyncTarget(incoming(), targetSlug)
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(targetSlug)
+        && isAdmin()
+        && isValidVentureSyncTarget(incoming(), targetSlug)
+        && incoming().slug == existing().slug
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'projectName',
+          'status',
+          'branchLabel',
+          'routePath',
+          'liveUrl',
+          'aidbaseFormId',
+          'referencePrefix',
+          'syncVersion',
+          'lastSyncedIso',
+          'hasOpenQuestions',
+          'updatedByUid',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // 11. Admin-Only GoldenSource Inter-Venture Q&A & Follow-Up Prompt Relays
+    match /venture_sync_relays/{relayId} {
+      allow get: if isValidId(relayId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(relayId)
+        && isAdmin()
+        && isValidVentureSyncRelay(incoming(), relayId)
+        && incoming().actorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(relayId)
+        && isAdmin()
+        && isValidVentureSyncRelay(incoming(), relayId)
+        && incoming().relayId == existing().relayId
+        && incoming().ventureSlug == existing().ventureSlug
+        && incoming().createdAt == existing().createdAt
+        && incoming().actorUid == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'resolvedFollowUpPrompt',
+          'actorUid',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
     }
   }
 }

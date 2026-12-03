@@ -9,6 +9,35 @@ import {
   fetchLumaFeed,
   fetchSubstackFeed
 } from "./server/community";
+import {
+  handleGetIdMeAuthUrl,
+  handleGetIdMeStatus,
+  handleIdMeCallback,
+  handleVerifyIdMeAssertion
+} from "./server/idme";
+import {
+  handleAdminGetVentureState,
+  handleAdminRevokeVentureKey,
+  handleAdminRotateVentureKey,
+  handleAdminSyncVentureClients,
+  handlePostVentureConfirmMember
+} from "./server/ventureApi";
+import {
+  getPublicHubAidBaseConfig,
+  handleAdminGetAidBaseStatus,
+  handlePostAidBaseWebhook
+} from "./server/aidbase";
+import {
+  handleAdminGenerateMasterPrompt,
+  handleAdminGetSyncHubState,
+  handleAdminHydrateSyncHub,
+  handleAdminResolveRelay,
+  handleAdminUpdateRelayStatus,
+  handleAdminUpsertSyncTarget,
+  handleVentureGetSyncManifest,
+  handleVentureGetSyncRelays,
+  handleVenturePostSyncRelay
+} from "./server/syncRelay";
 
 dotenv.config();
 
@@ -56,6 +85,71 @@ app.get("/api/community/feed", async (_req, res) => {
   const payload = await fetchCombinedCommunityFeed();
   res.json(payload);
 });
+
+// 4. API & OAuth Callback: ID.me 16+ Member Verification
+app.get("/api/idme/status", handleGetIdMeStatus);
+app.get("/api/idme/auth-url", handleGetIdMeAuthUrl);
+app.post("/api/idme/verify-assertion", handleVerifyIdMeAssertion);
+app.get(["/auth/idme/callback", "/auth/idme/callback/"], (req, res) => {
+  void handleIdMeCallback(req, res);
+});
+
+// 5. API: 6-Venture Member Confirmation & Admin Control Center
+app.post("/api/ventures/confirm-member", handlePostVentureConfirmMember);
+app.get("/api/ventures/admin/state", (req, res) => {
+  void handleAdminGetVentureState(req, res);
+});
+app.post("/api/ventures/admin/sync", (req, res) => {
+  void handleAdminSyncVentureClients(req, res);
+});
+app.post("/api/ventures/admin/keys/rotate", (req, res) => {
+  void handleAdminRotateVentureKey(req, res);
+});
+app.post("/api/ventures/admin/keys/revoke", (req, res) => {
+  void handleAdminRevokeVentureKey(req, res);
+});
+
+// 6. API: Public Ecosystem Backlinks & AidBase Webhook/Status
+app.get("/api/public/ecosystem-links", (_req, res) => {
+  const canonical = STATIC_CONFIG.SYNC_HUB.CANONICAL_ORIGIN;
+  const aidbase = getPublicHubAidBaseConfig();
+  res.json({
+    hub: canonical,
+    privacyPolicyUrl: `${canonical}${STATIC_CONFIG.LEGAL.PRIVACY_PATH}`,
+    termsOfServiceUrl: `${canonical}${STATIC_CONFIG.LEGAL.TERMS_PATH}`,
+    careersUrl: `${canonical}${STATIC_CONFIG.CAREERS.CAREERS_PATH}`,
+    mirrorReviewUrl: `${canonical}/mirror-review`,
+    aidbase
+  });
+});
+app.post("/api/aidbase/webhook", handlePostAidBaseWebhook);
+app.get("/api/ventures/admin/aidbase/status", (req, res) => {
+  void handleAdminGetAidBaseStatus(req, res);
+});
+
+// 7. API: GoldenSource SYNC Hub (Chris-Only Admin & Key-Authenticated Downstream Venture Relay)
+app.get("/api/ventures/admin/sync-hub/state", (req, res) => {
+  void handleAdminGetSyncHubState(req, res);
+});
+app.post("/api/ventures/admin/sync-hub/sync", (req, res) => {
+  void handleAdminHydrateSyncHub(req, res);
+});
+app.post("/api/ventures/admin/sync-hub/targets", (req, res) => {
+  void handleAdminUpsertSyncTarget(req, res);
+});
+app.post("/api/ventures/admin/sync-hub/master-prompt", (req, res) => {
+  void handleAdminGenerateMasterPrompt(req, res);
+});
+app.post("/api/ventures/admin/sync-hub/resolve-relay", (req, res) => {
+  void handleAdminResolveRelay(req, res);
+});
+app.post("/api/ventures/admin/sync-hub/relays/status", (req, res) => {
+  void handleAdminUpdateRelayStatus(req, res);
+});
+
+app.get("/api/ventures/sync-manifest", handleVentureGetSyncManifest);
+app.get("/api/ventures/sync-relay", handleVentureGetSyncRelays);
+app.post("/api/ventures/sync-relay", handleVenturePostSyncRelay);
 
 
 // Vite Middleware & Routing

@@ -341,6 +341,102 @@ export interface CommunityFeedPayload {
   fetchedAt: string;
 }
 
+export type IdMeEnvironment = 'sandbox' | 'production';
+export type IdMePassportStatus = 'unverified' | 'verified_16_plus' | 'revoked';
+
+export interface IdMeConfigStatus {
+  configured: boolean;
+  environment: IdMeEnvironment;
+  policyHandle: string;
+  scope: string;
+  redirectUri: string;
+  devCallbackUrl: string;
+  sharedCallbackUrl: string;
+  minimumAge: number;
+}
+
+export interface IdMeSignedAssertion {
+  subHash: string;
+  age16PlusVerified: boolean;
+  environment: IdMeEnvironment;
+  policyHandle: string;
+  issuedAt: string;
+  expiresAt: string;
+  token: string;
+}
+
+export interface MemberPassportRecord {
+  ownerUid: string;
+  email: string;
+  displayName: string;
+  trustPledgeAccepted: boolean;
+  pledgeAcceptedAt?: unknown;
+  idmeStatus: IdMePassportStatus;
+  idmeEnvironment: IdMeEnvironment | null;
+  idmePolicyHandle: string;
+  idmeSubjectHash: string;
+  idmeAssertionToken: string;
+  idmeVerifiedAt?: unknown;
+  ventureOptIns: Record<string, boolean>;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export type VentureApiSlug =
+  | 'rapportverse'
+  | 'ascend-ats'
+  | 'mentra-collective'
+  | 'minibarnmaster'
+  | 'lifecreatesart'
+  | 'oden-nexus';
+
+export type VentureKeyStatus = 'active' | 'revoked' | 'unissued';
+
+export type VentureApiLogVerdict =
+  | 'CONFIRMED_16_PLUS'
+  | 'UNVERIFIED_OR_EXPIRED'
+  | 'DENIED_INVALID_KEY'
+  | 'KEY_ISSUED'
+  | 'KEY_ROTATED'
+  | 'KEY_REVOKED';
+
+export interface VentureApiClientRecord {
+  ventureSlug: VentureApiSlug;
+  projectName: string;
+  keyPrefix: string;
+  keyHash: string;
+  status: VentureKeyStatus;
+  envConfigured?: boolean;
+  rotatedByUid: string;
+  updatedAtIso?: string;
+}
+
+export interface VentureApiLogEntry {
+  logId: string;
+  ventureSlug: string;
+  verdict: VentureApiLogVerdict;
+  httpStatus: number;
+  memberRef: string;
+  latencyMs: number;
+  actorUid: string;
+  timestampIso: string;
+}
+
+export interface VentureConfirmResponse {
+  confirmed: boolean;
+  minimumAge: number;
+  confirmedByVenture: VentureApiSlug | 'unknown';
+  ventureName?: string;
+  memberRef: string;
+  environment?: IdMeEnvironment;
+  policyHandle?: string;
+  issuedAt?: string;
+  expiresAt?: string;
+  latencyMs: number;
+  reason?: string;
+}
+
+export * from './syncHubTypes';
 
 // Retain minimal types if referenced elsewhere
 export interface Holding {

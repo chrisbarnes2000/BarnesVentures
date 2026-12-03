@@ -2,6 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { astroNightProfile, founderVentures } from '../../src/data/mockData';
 import { mirrorReviewFeature } from '../../src/data/mirrorReviewData';
 import { mirrorReviewTextOutputs } from '../../src/data/mirrorReviewTexts';
+import { PRIVACY_DOCUMENT, TERMS_DOCUMENT } from '../../src/data/legalData';
+import {
+  buildCareersVettedMessage,
+  CAREERS_ENGAGEMENT_TRACKS,
+  VENTURE_ROLE_PREVIEWS
+} from '../../src/data/careersData';
 import { NAV_SECTIONS } from '../../src/App';
 import { resolveRoute, getCanonicalPath, normalizePathname } from '../../src/utils/routing';
 import { shouldShowBackToTop, computeScrollProgress } from '../../src/utils/scroll';
@@ -335,5 +341,62 @@ describe('Authoritative Persona & BarnesVentures Portfolio Invariants', () => {
     expect(dispatchSectionImpression(venturesSpec, 3, fired)).toBe(true);
     expect(dispatchSectionImpression(venturesSpec, 3, fired)).toBe(false);
     expect(PORTFOLIO_SECTION_FUNNELS[6].funnelEvent).toBe('funnel_community_viewed');
+  });
+
+  it('resolves Google OAuth legal routes, canonical casing, SEO metadata & portfolio-only legal scope', () => {
+    expect(resolveRoute('/Privacy-Policy')).toEqual({ page: 'privacy-policy' });
+    expect(resolveRoute('/privacy-policy/')).toEqual({ page: 'privacy-policy' });
+    expect(resolveRoute('/privacy')).toEqual({ page: 'privacy-policy' });
+    expect(resolveRoute('/Terms-of-Service')).toEqual({ page: 'terms-of-service' });
+    expect(resolveRoute('/terms-of-service/')).toEqual({ page: 'terms-of-service' });
+    expect(resolveRoute('/terms')).toEqual({ page: 'terms-of-service' });
+    expect(resolveRoute('/tos')).toEqual({ page: 'terms-of-service' });
+
+    expect(getCanonicalPath({ page: 'privacy-policy' })).toBe('/Privacy-Policy');
+    expect(getCanonicalPath({ page: 'terms-of-service' })).toBe('/Terms-of-Service');
+
+    const privacyMeta = getRouteSeoMetadata({ page: 'privacy-policy' });
+    expect(privacyMeta.title).toContain('Privacy Policy');
+    expect(privacyMeta.canonicalPath).toBe('/Privacy-Policy');
+    expect(privacyMeta.description).toContain('GDPR');
+
+    const termsMeta = getRouteSeoMetadata({ page: 'terms-of-service' });
+    expect(termsMeta.title).toContain('Terms of Service');
+    expect(termsMeta.canonicalPath).toBe('/Terms-of-Service');
+
+    expect(PRIVACY_DOCUMENT.chapters.length).toBe(7);
+    expect(TERMS_DOCUMENT.chapters.length).toBe(7);
+    expect(PRIVACY_DOCUMENT.scopeSummary).toContain('BarnesVentures.site Portfolio & 16+ Member Gate only');
+  });
+
+  it('resolves Demo /Careers routes, 6-venture role previews & bounded collaboration/affiliate intake message', () => {
+    expect(resolveRoute('/Careers')).toEqual({ page: 'careers' });
+    expect(resolveRoute('/careers/')).toEqual({ page: 'careers' });
+    expect(resolveRoute('/collaborate')).toEqual({ page: 'careers' });
+    expect(resolveRoute('/affiliates')).toEqual({ page: 'careers' });
+    expect(resolveRoute('/jobs')).toEqual({ page: 'careers' });
+    expect(getCanonicalPath({ page: 'careers' })).toBe('/Careers');
+
+    const careersMeta = getRouteSeoMetadata({ page: 'careers' });
+    expect(careersMeta.title).toContain('Careers');
+    expect(careersMeta.canonicalPath).toBe('/Careers');
+
+    expect(CAREERS_ENGAGEMENT_TRACKS.map((t) => t.id)).toEqual([
+      'collaboration',
+      'affiliate',
+      'venture-sub-position'
+    ]);
+    expect(VENTURE_ROLE_PREVIEWS).toHaveLength(6);
+
+    const formatted = buildCareersVettedMessage({
+      track: 'affiliate',
+      ventureTarget: 'Ascend ATS',
+      portfolioUrl: 'https://github.com/ChrisBarnes2000',
+      proposal: 'Interested in neurodivergent-friendly career coaching affiliate referrals.'
+    });
+    expect(formatted).toContain('[Careers Demo Intake]');
+    expect(formatted).toContain('Affiliate & Community Partner');
+    expect(formatted).toContain('Venture Target: Ascend ATS');
+    expect(formatted.length).toBeLessThanOrEqual(2400);
   });
 });

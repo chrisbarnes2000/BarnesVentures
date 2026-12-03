@@ -58,6 +58,13 @@ Measures progression from Community section discovery into newsletter subscripti
 2. `community_substack_post_click` *(Opened a live RSS dispatch card)* **OR** `community_substack_subscribe` *(Clicked inline/direct Substack subscribe action)*
 3. `community_luma_rsvp_open` *(Opened inline Luma checkout widget or calendar link with `event_id`)*
 
+### Funnel 6: Top-Nav 16+ Member Gate & 6-Venture Confirmation API
+Tracks Member Gate opens from the header navigation bar, Google authentication, ID.me 16+ verification, and confirmation token usage.
+1. `member_gate_opened` *(Opened `MemberControlModal` from header navigation Quick Actions)*
+2. `member_google_signin` *(Completed Google account sign-in)*
+3. `idme_verification_started` *(Initiated ID.me OAuth 2.0 / OIDC verification popup)*
+4. `idme_verification_completed` *(Verified 16+ eligibility and issued signed portable assertion token in Firestore)*
+
 ---
 
 ## ⚙️ Quick Setup Steps
