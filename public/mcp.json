@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "barnesventures-goldensource": {
+      "command": "npx",
+      "args": ["tsx", "server.ts"],
+      "env": {
+        "CANONICAL_ORIGIN": "https://barnesventures.site"
+      },
+      "description": "BarnesVentures GoldenSource SYNC Hub MCP server providing manifest sync, 16+ confirmation verification, AidBase ticket forms, and Q&A relay endpoints."
+    }
+  }
+}

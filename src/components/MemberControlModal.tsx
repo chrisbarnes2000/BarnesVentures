@@ -32,6 +32,7 @@ export const MemberControlModal: React.FC<MemberControlModalProps> = ({
   onNavigate
 }) => {
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const scrollBodyRef = useRef<HTMLDivElement | null>(null);
   const [activeTab, setActiveTab] = useState<PortalTab>('member-gate');
   const [user, setUser] = useState<User | null>(() => auth.currentUser);
   const [passport, setPassport] = useState<MemberPassportRecord | null>(null);
@@ -53,6 +54,13 @@ export const MemberControlModal: React.FC<MemberControlModalProps> = ({
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
   }, [isOpen, onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (scrollBodyRef.current) {
+      scrollBodyRef.current.scrollTop = 0;
+    }
+  }, [isOpen, activeTab]);
 
   useEffect(() => {
     if (!isAdmin && (activeTab === 'api-control' || activeTab === 'sync-hub')) {
@@ -205,7 +213,7 @@ export const MemberControlModal: React.FC<MemberControlModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-sm overflow-y-auto"
       role="presentation"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -215,121 +223,128 @@ export const MemberControlModal: React.FC<MemberControlModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="member-control-modal-title"
-        className="w-full max-w-4xl rounded-2xl border border-slate-700 bg-[#0b1528] shadow-2xl p-5 sm:p-6 space-y-5 my-6"
+        className="w-full max-w-4xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col overflow-hidden rounded-2xl border border-slate-700 bg-[#0b1528] shadow-2xl my-auto"
       >
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
-          <div className="space-y-1">
-            <div className="text-[11px] font-mono font-semibold text-sky-400">
-              BarnesVentures · 16+ Member Gate &amp; 6-Venture Confirmation API
+        <div className="shrink-0 px-5 sm:px-6 pt-5 pb-3 border-b border-slate-800 space-y-4 bg-[#0b1528]">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
+            <div className="space-y-1">
+              <div className="text-[11px] font-mono font-semibold text-sky-400">
+                BarnesVentures · 16+ Member Gate &amp; 6-Venture Confirmation API
+              </div>
+              <h3 id="member-control-modal-title" className="text-xl font-bold text-slate-100">
+                Member Verification &amp; API Control Center
+              </h3>
             </div>
-            <h3 id="member-control-modal-title" className="text-xl font-bold text-slate-100">
-              Member Verification &amp; API Control Center
-            </h3>
+
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={onClose}
+              aria-label="Close Member Verification & API Control Center"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700 hover:border-slate-500 bg-[#081120] text-xs font-semibold text-slate-200 whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+              <span>Close</span>
+            </button>
           </div>
 
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close Member Verification & API Control Center"
-            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700 hover:border-slate-500 bg-[#081120] text-xs font-semibold text-slate-200 whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none"
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-            <span>Close</span>
-          </button>
+          {/* Segmented Tabs (Admin tab visible only to verified Chris.Barnes.2000@me.com) */}
+          <div className="flex flex-wrap items-center gap-2" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'member-gate'}
+              onClick={() => setActiveTab('member-gate')}
+              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none ${
+                activeTab === 'member-gate'
+                  ? 'bg-sky-500/20 text-sky-300 border-sky-500/50'
+                  : 'bg-[#081120] text-slate-300 border-slate-800 hover:border-slate-700'
+              }`}
+            >
+              16+ Member Gate
+            </button>
+
+            {isAdmin && user && (
+              <>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'api-control'}
+                  onClick={() => setActiveTab('api-control')}
+                  className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-emerald-400 outline-none ${
+                    activeTab === 'api-control'
+                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
+                      : 'bg-[#081120] text-slate-300 border-slate-800 hover:border-slate-700'
+                  }`}
+                >
+                  6-Venture API Control Center
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'sync-hub'}
+                  onClick={() => setActiveTab('sync-hub')}
+                  className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none ${
+                    activeTab === 'sync-hub'
+                      ? 'bg-sky-500/20 text-sky-300 border-sky-500/50'
+                      : 'bg-[#081120] text-slate-300 border-slate-800 hover:border-slate-700'
+                  }`}
+                >
+                  GoldenSource SYNC Hub
+                </button>
+              </>
+            )}
+          </div>
         </div>
 
-        {/* Segmented Tabs (Admin tab visible only to verified Chris.Barnes.2000@me.com) */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'member-gate'}
-            onClick={() => setActiveTab('member-gate')}
-            className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none ${
-              activeTab === 'member-gate'
-                ? 'bg-sky-500/20 text-sky-300 border-sky-500/50'
-                : 'bg-[#081120] text-slate-300 border-slate-800 hover:border-slate-700'
-            }`}
-          >
-            16+ Member Gate
-          </button>
+        <div
+          ref={scrollBodyRef}
+          className="flex-1 min-h-0 overflow-y-auto px-5 sm:px-6 py-4 space-y-4"
+        >
+          <div aria-live="polite" className="space-y-2">
+            {errorMessage && (
+              <div role="alert" className="rounded-xl border border-rose-500/45 bg-rose-950/30 px-4 py-3 flex items-start gap-2 text-xs text-rose-200">
+                <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{errorMessage}</span>
+              </div>
+            )}
+            {statusMessage && (
+              <div role="status" className="rounded-xl border border-emerald-500/40 bg-emerald-950/25 px-4 py-3 flex items-start gap-2 text-xs text-emerald-200">
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{statusMessage}</span>
+              </div>
+            )}
+          </div>
 
-          {isAdmin && user && (
-            <>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'api-control'}
-                onClick={() => setActiveTab('api-control')}
-                className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-emerald-400 outline-none ${
-                  activeTab === 'api-control'
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
-                    : 'bg-[#081120] text-slate-300 border-slate-800 hover:border-slate-700'
-                }`}
-              >
-                6-Venture API Control Center
-              </button>
+          {activeTab === 'member-gate' && (
+            <MemberGateTab
+              user={user}
+              passport={passport}
+              idmeStatus={idmeStatus}
+              pledgeChecked={pledgeChecked}
+              loadingPassport={loadingPassport}
+              verifyingIdMe={verifyingIdMe}
+              onGoogleSignIn={() => void handleGoogleSignIn()}
+              onSignOut={() => void signOut(auth)}
+              onPledgeChange={(accepted) => void handlePledgeChange(accepted)}
+              onStartIdMe={() => void handleStartIdMe()}
+              onRevokeReceipt={() => void handleRevokeReceipt()}
+              onNavigate={onNavigate}
+            />
+          )}
 
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'sync-hub'}
-                onClick={() => setActiveTab('sync-hub')}
-                className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-sky-400 outline-none ${
-                  activeTab === 'sync-hub'
-                    ? 'bg-sky-500/20 text-sky-300 border-sky-500/50'
-                    : 'bg-[#081120] text-slate-300 border-slate-800 hover:border-slate-700'
-                }`}
-              >
-                GoldenSource SYNC Hub
-              </button>
-            </>
+          {activeTab === 'api-control' && isAdmin && user && (
+            <VentureApiControlTab
+              user={user}
+              activeMemberToken={passport?.idmeAssertionToken || ''}
+            />
+          )}
+
+          {activeTab === 'sync-hub' && isAdmin && user && (
+            <GoldenSourceSyncTab user={user} />
           )}
         </div>
-
-        <div aria-live="polite" className="space-y-2">
-          {errorMessage && (
-            <div role="alert" className="rounded-xl border border-rose-500/45 bg-rose-950/30 px-4 py-3 flex items-start gap-2 text-xs text-rose-200">
-              <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{errorMessage}</span>
-            </div>
-          )}
-          {statusMessage && (
-            <div role="status" className="rounded-xl border border-emerald-500/40 bg-emerald-950/25 px-4 py-3 flex items-start gap-2 text-xs text-emerald-200">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{statusMessage}</span>
-            </div>
-          )}
-        </div>
-
-        {activeTab === 'member-gate' && (
-          <MemberGateTab
-            user={user}
-            passport={passport}
-            idmeStatus={idmeStatus}
-            pledgeChecked={pledgeChecked}
-            loadingPassport={loadingPassport}
-            verifyingIdMe={verifyingIdMe}
-            onGoogleSignIn={() => void handleGoogleSignIn()}
-            onSignOut={() => void signOut(auth)}
-            onPledgeChange={(accepted) => void handlePledgeChange(accepted)}
-            onStartIdMe={() => void handleStartIdMe()}
-            onRevokeReceipt={() => void handleRevokeReceipt()}
-            onNavigate={onNavigate}
-          />
-        )}
-
-        {activeTab === 'api-control' && isAdmin && user && (
-          <VentureApiControlTab
-            user={user}
-            activeMemberToken={passport?.idmeAssertionToken || ''}
-          />
-        )}
-
-        {activeTab === 'sync-hub' && isAdmin && user && (
-          <GoldenSourceSyncTab user={user} />
-        )}
       </div>
     </div>
   );

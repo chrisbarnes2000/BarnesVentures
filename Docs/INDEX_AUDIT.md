@@ -95,6 +95,7 @@
 | `/src/components/ConsultingSection.tsx` | 427 lines | < 500 lines | **OPTIMAL** |
 | `/server/syncRelay.ts` | 418 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/SectionDynamicCanvas.tsx` | 415 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/GoldenSourceSyncTab.tsx` | 412 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MirrorReviewPage.tsx` | 402 lines | < 500 lines | **OPTIMAL** |
 | `/tests/unit/portfolio.test.ts` | 402 lines | < 500 lines | **OPTIMAL** |
 | `/server/ventureApi.ts` | 401 lines | < 500 lines | **OPTIMAL** |
@@ -103,11 +104,10 @@
 | `/server/idme.ts` | 380 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/VenturesSection.tsx` | 366 lines | < 500 lines | **OPTIMAL** |
 | `/server/goldenSource.ts` | 352 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/MemberControlModal.tsx` | 336 lines | < 500 lines | **OPTIMAL** |
+| `/src/components/MemberControlModal.tsx` | 351 lines | < 500 lines | **OPTIMAL** |
 | `/src/utils/memberVault.ts` | 336 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/VentureDetailPage.tsx` | 328 lines | < 500 lines | **OPTIMAL** |
 | `/src/components/MemberGateTab.tsx` | 327 lines | < 500 lines | **OPTIMAL** |
-| `/src/components/GoldenSourceSyncTab.tsx` | 323 lines | < 500 lines | **OPTIMAL** |
 | `/tests/unit/memberVault.test.ts` | 316 lines | < 500 lines | **OPTIMAL** |
 | `/src/data/legalData.ts` | 315 lines | < 500 lines | **OPTIMAL** |
 | `/server/community.ts` | 312 lines | < 500 lines | **OPTIMAL** |

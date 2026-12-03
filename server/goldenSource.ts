@@ -248,6 +248,7 @@ export function buildMasterSyncPrompt(params: {
     `**App Release**: v${manifest.appVersion} · Generated ${manifest.generatedAtIso}`,
     '',
     'You are syncing a downstream BarnesVentures application with the **BarnesVentures GoldenSource**.',
+    '**MCP & Skillset Integration Directive**: Before executing sync tasks, instruct your AI agent or IDE to load the BarnesVentures Skill (`SKILL.md` from `https://barnesventures.site/skills/barnesventures-golden-source-sync/SKILL.md` or local `/public/skills/barnesventures-golden-source-sync/SKILL.md`) and configure the Model Context Protocol server (`/public/mcp.json`) so the agent can query `GET /api/ventures/sync-manifest` and submit Q&A packets automatically.',
     'Do not overwrite domain-specific product features; align shared branding, copy, attributions, 16+ verification, AidBase feedback forms, and public legal/careers backlinks below.',
     '',
     '## Target Portfolio Specification',
